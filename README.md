@@ -16,4 +16,6 @@ Arbeitsumgebung für KI-generierte TikTok-Videos mit Claude Code. Das Repo enth�
    cd tools/short-video-maker && docker compose --env-file ../../.env up -d
 7. Optional: MoneyPrinterTurbo einrichten nach tools/moneyprinter-setup.md.
 
+Hinweis zu Skill-Medien: Die .gitignore schließt MP4, MOV, WAV und MP3 aus. Dadurch fehlen in einem frischen Klon die Audio- und Beispieldateien einiger Skills (vor allem directing-stickman-videos und video-shotcraft). Mit npx skills experimental_install stellt der skills-CLI sie aus der skills-lock.json wieder her. Für das Plugin video (video-analyzer) wird yt-dlp benötigt.
+
 Der Ablauf pro Video und die Regeln stehen in CLAUDE.md. Fertige Videos landen in output/ und werden nicht versioniert, der Ordner wird bei Bedarf mit mkdir output angelegt.

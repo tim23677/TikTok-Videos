@@ -3,7 +3,9 @@
     "hyperframes@hyperframes": true,
     "remotion@remotion": true,
     "ffmpeg-skill@ffmpeg-skill": true,
-    "fal-ai@luminary-lane-tools": true
+    "fal-ai@luminary-lane-tools": true,
+    "makemyclip-editor@makemyclip": true,
+    "video@mcp-video-analyzer": true
   },
   "extraKnownMarketplaces": {
     "hyperframes": {
@@ -28,6 +30,18 @@
       "source": {
         "source": "github",
         "repo": "raveenb/fal-mcp-server"
+      }
+    },
+    "makemyclip": {
+      "source": {
+        "source": "github",
+        "repo": "MakeMyClip/editor"
+      }
+    },
+    "mcp-video-analyzer": {
+      "source": {
+        "source": "github",
+        "repo": "guimatheus92/mcp-video-analyzer"
       }
     }
   }

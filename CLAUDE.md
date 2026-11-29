@@ -32,6 +32,16 @@ short-video-maker (http://localhost:3123/mcp/sse) läuft nur, wenn der Docker-Co
 
 Das Plugin fal-ai startet außerdem die Server playwright, memory, allpepper-memory-bank, sequential-thinking und fal-ai-docker aus der .mcp.json seines Quell-Repos. Sie sind für dieses Projekt nicht nötig.
 
+## Zusätzliche kostenlose Werkzeuge
+
+Recherche: Das Plugin video (MCP-Server video-analyzer, Befehl /video) liest Transkript, Frames und Zeitleiste aus YouTube-, TikTok- und Instagram-Videos. Es braucht yt-dlp auf dem Rechner, für eigene Transkription zusätzlich einen Whisper-Backend. Die Skills viral-reverse-engineering, trend-jacking, competitor-analysis, audience-research, content-research-and-sourcing und idea-generation-and-ideation ergänzen Schritt 1.
+
+Skripte und Texte: hook-writer, tiktok-script, short-form-video-script, scripting-and-storyboarding, caption-writer, hashtag-strategy, content-calendar und tiktok-growth ergänzen Schritt 2. Einige dieser Skills verweisen auf den Dienst WoopSocial und auf Skills wie brand-profile, die hier nicht installiert sind. Diese Verweise ignorieren.
+
+Schnitt und Untertitel: Das Plugin makemyclip-editor schneidet Stille und Wiederholungen heraus, schneidet per Transkript und erzeugt Untertitel lokal ohne Key. Die Skills caption-styles, edit-footage-with-code, short-form-ffmpeg-cookbook, footage-effects, transition-craft, title-design, kinetic-type-art, motion-formats, social-overlays, video-asset-sources, video-moodboard, media-download und media-judge ergänzen die Schritte 5 und 6. media-judge prüft ein fertiges Video vor dem Posten.
+
+Faceless-Videos ohne Videomodell: directing-stickman-videos (Strichmännchen) und video-shotcraft (Produktvideos mit Remotion).
+
 ## Arbeitsweise
 
 Vor dem Erzeugen kostenpflichtiger Medien (fal, ElevenLabs, ugc-video-generation) nenne ich kurz, was erzeugt wird und was es etwa kostet, und warte bei größeren Mengen auf meine Bestätigung. Zwischenstände speichere ich im Projektordner des jeweiligen Videos.
