@@ -1,11 +1,14 @@
 # short-video-maker (gyoridavid): schnelle Faceless-Kurzvideos mit lokalem MCP-Server.
 # Start (im Ordner tools/short-video-maker):
 #   docker compose --env-file ../../.env up -d
+# Ohne PEXELS_API_KEY startet der Server nicht (kostenlos: https://www.pexels.com/api/).
 # MCP-Endpunkt: http://localhost:3123/mcp/sse   Web-UI: http://localhost:3123
 services:
   short-video-maker:
     image: gyoridavid/short-video-maker:latest-tiny
     container_name: short-video-maker
+    # Direkter Start statt pnpm start (corepack lädt sonst die neueste pnpm-Version, die im Image nicht läuft).
+    command: ["node", "dist/index.js"]
     environment:
       - LOG_LEVEL=info
       # Wird aus der .env im Repo-Root gelesen (siehe --env-file oben), nie hier eintragen.
