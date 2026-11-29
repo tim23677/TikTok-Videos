@@ -1,3 +1,6 @@
 [submodule "tools/MoneyPrinterTurbo"]
 	path = tools/MoneyPrinterTurbo
 	url = https://github.com/harry0703/MoneyPrinterTurbo.git
+[submodule "tools/automated-video-generator"]
+	path = tools/automated-video-generator
+	url = https://github.com/itspremkumar/automated-video-generator.git

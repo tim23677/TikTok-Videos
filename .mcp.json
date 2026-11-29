@@ -8,9 +8,12 @@
       "type": "http",
       "url": "https://api.elevenlabs.io/v1/mcp"
     },
-    "short-video-maker": {
-      "type": "sse",
-      "url": "http://localhost:3123/mcp/sse"
+    "automated-video-generator": {
+      "command": "sh",
+      "args": [
+        "-c",
+        "cd tools/automated-video-generator && exec npx tsx src/mcp-server.ts"
+      ]
     }
   }
 }

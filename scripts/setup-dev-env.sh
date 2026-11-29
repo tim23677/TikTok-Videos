@@ -41,6 +41,14 @@ step "Python-Umgebung (.venv) mit moviepy, edge-tts, requests, kokoro-onnx"
 # HyperFrames sucht kokoro-onnx im System-Python
 python3 -m pip install -q kokoro-onnx soundfile 2>&1 | grep -vE "notice|WARNING" | tail -1
 
+step "automated-video-generator (Submodul): Abhängigkeiten und .env ohne Keys"
+AVG="$ROOT/tools/automated-video-generator"
+[ -f "$AVG/package.json" ] || git -C "$ROOT" submodule update --init tools/automated-video-generator
+if [ -f "$AVG/package.json" ]; then
+  (cd "$AVG" && npm install --no-audit --no-fund 2>&1 | tail -1)
+  [ -f "$AVG/.env" ] || printf 'OPENVERSE_ENABLED=true\nMEDIA_VERIFICATION_ENABLED=false\nPEXELS_API_KEY=\nPIXABAY_API_KEY=\n' > "$AVG/.env"
+fi
+
 step "Umgebungsdatei scripts/env.sh schreiben"
 cat > "$ROOT/scripts/env.sh" <<ENV
 # Von scripts/setup-dev-env.sh erzeugt. Einlesen mit: source scripts/env.sh
