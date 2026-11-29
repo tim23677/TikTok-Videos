@@ -16,6 +16,12 @@ Abweichung von CLAUDE.md: Länge 60 s statt 20 bis 45 s, auf ausdrücklichen Wun
 - Ton: Klangteppich, Fahrtgeräusche und Akzente per numpy (build/audio.py), Sidechain unter der Stimme, loudnorm.
 - Blender, fal, ElevenLabs: nicht verwendet (Blender nicht installiert, fal-official und elevenlabs nicht autorisiert, keine Kosten entstanden).
 
+## Prüfung (media-judge, unabhängiger Agent plus eigene Nachmessung)
+- Behoben: Flacker-Übergang bei 5,8 s, Voyager-Zähler sprang auf 0,1 cm, Kameraflüge mit Sprung bei Abflug und Ankunft (Jupiter 23,8 s, Proxima), Titel von Frame 0 an sichtbar und im Loop-Ende identisch, Stimme für Voyager phonetisch (Woijädscher), Text größer und aus den Randzonen.
+- Bewusst belassen: OCR-Rechtschreibtreffer (deutsche Wörter gegen englisches Wörterbuch), Kontrasttreffer beim Ein- und Ausblenden der Labels, Safe-Zone-Treffer (Tool sperrt untere 34 %, Untertitel enden bei y 1416 von 1920).
+- Nicht gemessen: Banding (libvmaf fehlt, Hintergrund ist reines Schwarz), echte Aussprache (nur per Whisper gegengehört, nicht abgehört), echter TikTok-Encoder.
+- Lautheit -14,3 LUFS, True Peak -1,5 dBFS.
+
 ## Neu erzeugen
 cd build && npm i && python3 tts.py && python3 audio.py && node capture.cjs frames 0 1800 3 frames
 ffmpeg -framerate 30 -i frames/f%05d.jpg -i mix.wav -c:v libx264 -preset slow -crf 17 -pix_fmt yuv420p -c:a aac -b:a 192k -movflags +faststart -t 60 ../../../output/2026-11-29-sonnensystem-massstab.mp4

@@ -10,6 +10,7 @@ const EX0 = 0.045, EY0 = 0.085, WIDE_H = 12.0, WIDE_CY = EARTH_Y / 2 + 0.146 * 1
 const ease = u => { u = Math.min(1, Math.max(0, u)); return u * u * u * (u * (u * 6 - 15) + 10); };
 const lerp = (a, b, u) => a + (b - a) * u;
 const lerpLog = (a, b, u) => a * Math.pow(b / a, u);
+const f3 = u => 1 - Math.pow(1 - clamp01(u), 3);
 const clamp01 = u => Math.min(1, Math.max(0, u));
 
 /* ---------- Renderer ---------- */
@@ -121,21 +122,29 @@ function earthState(t) {
   const w = ease((t - 8.6) / 3.4); return { x: EX0 * (1 - w), y: lerpLog(EY0, EARTH_Y, w) };
 }
 const hookCam = t => ({ cx: 0, cy: 0.0, H: 0.148 * (1 + 0.006 * t) });
+function flight(t, t0, dur, cy0, cy1, H0, H1, B, a = 0.15, b = 0.85) {
+  const s = clamp01((t - t0) / dur), g = 1 - (1 - s) * (1 - s), pc = ease((s - a) / (b - a));
+  return { cx: 0, cy: lerpLog(cy0, cy1, pc), H: lerpLog(H0, H1, ease(s)) * (1 + B * Math.pow(Math.sin(Math.PI * g), 2)) };
+}
+function warp(t, t0, dur, cy0, cy1, H0, H1) {
+  const s = clamp01((t - t0) / dur);
+  return { cx: 0, cy: lerpLog(cy0, cy1, ease(s / 0.75)), H: lerpLog(H0, H1, ease((s - 0.55) / 0.45)) };
+}
 function camAt(t) {
   if (t >= T_CUT) return hookCam(t - T_CUT);
   if (t < 5.3) return hookCam(t);
-  if (t < 6.4) { const u = ease((t - 5.3) / 1.1); return { cx: EX0 * u, cy: lerp(0.0, EY0, u), H: lerpLog(0.148 * 1.032, 0.00235, u) }; }
+  if (t < 6.4) { const u = ease((t - 5.3) / 1.1); return { cx: EX0 * f3(u), cy: lerp(0.0, EY0, f3(u)), H: lerpLog(0.148 * 1.032, 0.00235, u) }; }
   if (t < 8.6) return { cx: EX0, cy: EY0, H: 0.00235 * (1 - 0.05 * (t - 6.4) / 2.2) };
   if (t < 12.0) { const w = ease((t - 8.6) / 3.4), e = lerpLog(EY0, EARTH_Y, w); const cy0 = e * (1 - 0.5 * w), H = Math.max(lerpLog(0.00223, WIDE_H, w), 1.45 * (e - cy0) + 0.0008); return { cx: EX0 * (1 - w), cy: cy0 + 0.146 * H * w, H }; }
   if (t < 16.4) { const H = WIDE_H * (1 + 0.012 * (t - 12.0)); return { cx: 0, cy: EARTH_Y / 2 + 0.146 * H, H }; }
-  if (t < 18.4) { const u = ease((t - 16.4) / 2.0); return { cx: 0, cy: lerpLog(WIDE_CY, JUP_Y, u), H: lerpLog(WIDE_H * 1.05, 0.0215, u) * (1 + 18 * Math.pow(Math.sin(Math.PI * u), 2)) }; }
+  if (t < 18.4) return flight(t, 16.4, 2.0, WIDE_CY, JUP_Y, WIDE_H * 1.05, 0.0215, 18, 0, 0.85);
   if (t < 23.8) return { cx: 0, cy: JUP_Y, H: lerp(0.0215, 0.0185, (t - 18.4) / 5.4) };
-  if (t < 25.6) { const u = ease((t - 23.8) / 1.8); return { cx: 0, cy: lerpLog(JUP_Y, NEP_Y, u), H: lerpLog(0.0185, 0.0157, u) * (1 + 30 * Math.pow(Math.sin(Math.PI * u), 2)) }; }
+  if (t < 25.6) return flight(t, 23.8, 1.8, JUP_Y, NEP_Y, 0.0185, 0.0157, 30);
   if (t < 32.2) return { cx: 0, cy: NEP_Y, H: lerp(0.0157, 0.0140, (t - 25.6) / 6.6) };
-  if (t < 34.4) { const u = ease((t - 32.2) / 2.2); return { cx: 0, cy: lerpLog(NEP_Y, VOY_Y, u), H: lerpLog(0.014, 2.0, u) * (1 + 6 * Math.pow(Math.sin(Math.PI * u), 2)) }; }
+  if (t < 34.4) return flight(t, 32.2, 2.2, NEP_Y, VOY_Y, 0.014, 2.0, 6);
   if (t < 36.0) return { cx: 0, cy: VOY_Y, H: 2.0 };
-  if (t < 46.5) { const u = ease((t - 36.0) / 8.0); return { cx: 0, cy: lerpLog(VOY_Y, 856, u), H: lerpLog(2.0, 2834, u) }; }
-  if (t < 48.8) { const u = ease((t - 46.5) / 2.3); return { cx: 0, cy: lerpLog(856, PRX_Y, u), H: lerpLog(2834, 0.0685, u) }; }
+  if (t < 46.5) { const u = ease((t - 36.0) / 8.0); return { cx: 0, cy: lerpLog(VOY_Y, 725, u), H: lerpLog(2.0, 3027, u) }; }
+  if (t < 48.8) return warp(t, 46.5, 2.3, 725, PRX_Y, 3027, 0.0685);
   return { cx: 0, cy: PRX_Y, H: lerp(0.0685, 0.060, clamp01((t - 48.8) / 6.2)) };
 }
 function pulseState(t) {
@@ -177,14 +186,14 @@ const LIGHTS = [[16.4, 18.4, 'Licht: 8 min 19 s'], [18.6, 23.8, 'Licht: 43 min']
 let lastSub = null, lastTag = null, lastLight = null;
 function updateDom(t, cam) {
   const hookLike = t < T_HOOK_END || t >= T_CUT;
-  const chipA = t < 5.0 ? clamp01(Math.min(t / 0.3, (5.0 - t) / 0.3)) : (t >= T_CUT ? clamp01(Math.min((t - T_CUT) / 0.3, (59.6 - t) / 0.3)) : 0);
+  const chipA = t < 5.0 ? clamp01((5.0 - t) / 0.3) : (t >= T_CUT ? 1 : 0);
   op(el.chip, chipA); op(el.scale, 0.9);
   // Abstand
   let dm = null;
   if (t >= 8.6 && t < 16.4) dm = earthState(t).y;
   else if (t >= 16.4 && t < 34.4) dm = cam.cy;
   else if (t >= 34.4 && t < 36) dm = VOY_Y;
-  else if (t >= 36 && t < 46.5) { const p = pulseState(t); dm = p ? p.y : (t < 37 ? 0.0 : VOY_Y); if (t < 37) dm = VOY_Y; }
+  else if (t >= 36 && t < 46.5) dm = VOY_Y;
   else if (t >= 46.5 && t < 48.8) dm = lerpLog(VOY_Y, PRX_Y, ease((t - 46.5) / 2.3));
   else if (t >= 48.8 && t < T_CUT) dm = PRX_Y;
   const showD = dm !== null ? win(t, 8.6, 55.9, 0.4) : 0;
@@ -192,7 +201,7 @@ function updateDom(t, cam) {
   op(el.dist, showD); op(el.distsub, showD * .9);
   // Lichtzeit
   let lt = null, la = 0; const p = pulseState(t);
-  if (p) { lt = 'Licht: ' + fmtLight(p.sec); la = 1; }
+  if (p) { lt = 'Licht: ' + (p.kind === 'v' ? de(p.sec / 3600, 1) + ' h' : fmtLight(p.sec)); la = 1; }
   else { for (const L of LIGHTS) if (t >= L[0] && t <= L[1]) { lt = L[2]; la = win(t, L[0], L[1], 0.3); } }
   if (lt && t >= 34.4 && t < 36.9) lt = null;
   if (lt !== null && lt !== lastLight) { el.light.textContent = lt; lastLight = lt; } op(el.light, lt ? la : 0);
@@ -218,15 +227,15 @@ function updateDom(t, cam) {
 /* ---------- Rendern ---------- */
 const v3 = new THREE.Vector3();
 function placeBody(b, wx, wy, cam, wpp, opts) {
-  const dz = cam.H / TAN, rx = wx - cam.cx, ry = wy - cam.cy, vis = Math.abs(ry) < cam.H * 1.6 && Math.abs(rx) < cam.H;
+  const dz = cam.H / TAN, rx = wx - cam.cx, ry = wy - cam.cy, vis = Math.abs(ry) < cam.H * 1.6 + b.r * 3.0 && Math.abs(rx) < cam.H + b.r * 3.0;
   const pr = b.r / wpp; // Pixelradius
   const all = [b.halo, b.core, b.ring, b.mesh].filter(Boolean);
   if (!vis) { all.forEach(o => o.visible = false); return; }
   if (b.mesh) { b.mesh.visible = pr > 0.8; b.mesh.position.set(rx, ry, -dz); b.mesh.scale.setScalar(b.r); }
   const small = pr < 4; const a = opts.alpha ?? 1;
   b.halo.visible = true; b.halo.position.set(rx, ry, -dz);
-  const hpx = b === B.sun ? Math.max(2.6 * pr * 2, 150) : (small ? 56 + 14 * Math.sin(opts.t * 3 + wy) : pr * 2 * 1.9);
-  b.halo.scale.setScalar(hpx * wpp); b.halo.material.opacity = (small ? .55 : .28) * a * (b === B.sun ? 1.1 : 1);
+  const hpx = b === B.sun ? Math.max(2.6 * pr * 2, 150) : (small ? 56 + 14 * Math.sin(opts.t * 3 + wy) : pr * 2 * 1.5);
+  b.halo.scale.setScalar(hpx * wpp); b.halo.material.opacity = (small ? .55 : .12) * a * (b === B.sun ? 1.1 : 1);
   b.core.visible = small || b === B.sun; b.core.position.set(rx, ry, -dz);
   b.core.scale.setScalar((b === B.sun ? Math.max(pr * 2.0, 38) : 20) * wpp); b.core.material.opacity = (b === B.sun ? .75 : .95) * a;
   if (b.ring) { const ringOn = small && opts.ring; b.ring.visible = ringOn; if (ringOn) { b.ring.position.set(rx, ry, -dz); const k = 1 + .12 * Math.sin(opts.t * 4.2); b.ring.scale.setScalar(78 * k * wpp); b.ring.material.opacity = .85 * (opts.ringA ?? 1) * a; } }
@@ -248,7 +257,7 @@ function frame(t) {
   starCam.rotation.set(0.02 * Math.log10(cam.cy + 1.0) + 0.002 * t, 0.003 * t, 0);
   const es = earthState(t), rf = ringFlags(t);
   // Sonne
-  B.sun.y = 0; sunMesh.visible = R_SUN / wpp > 0.8 && Math.abs(0 - cam.cy) < cam.H * 3;
+  B.sun.y = 0; sunMesh.visible = R_SUN / wpp > 0.8 && Math.abs(0 - cam.cy) - R_SUN < cam.H * 1.3 && Math.abs(cam.cx) - R_SUN < cam.H * 0.8;
   sunMesh.position.set(-cam.cx, -cam.cy, -dz); sunMesh.scale.setScalar(R_SUN);
   placeBody(B.sun, 0, 0, cam, wpp, { t, alpha: 1 });
   // Erde (rückt in der Karte etwas zurück)
