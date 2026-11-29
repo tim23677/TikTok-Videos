@@ -1,0 +1,9 @@
+frames/
+stills/
+node_modules/
+*.wav
+*.mp3
+sheet*.png
+crop*.png
+render.log
+qa_*.png
