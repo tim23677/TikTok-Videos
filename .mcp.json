@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "fal-official": {
+      "type": "http",
+      "url": "https://mcp.fal.ai/mcp-relay"
+    },
+    "elevenlabs": {
+      "type": "http",
+      "url": "https://api.elevenlabs.io/v1/mcp"
+    },
+    "short-video-maker": {
+      "type": "sse",
+      "url": "http://localhost:3123/mcp/sse"
+    }
+  }
+}

@@ -1,0 +1,28 @@
+# Zugangsdaten
+.env
+.env.*
+!.env.example
+config.toml
+.claude/settings.local.json
+
+# Erzeugte Dateien
+output/
+node_modules/
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+
+# Medien (nur Musik unter assets/music/ wird versioniert)
+*.mp4
+*.mov
+*.wav
+*.mp3
+!assets/music/
+!assets/music/**/*.wav
+!assets/music/**/*.mp3
+
+# Lokale Arbeitsdaten von Tools und Plugins
+tools/short-video-maker/videos/
+.server-memory/
+.memory-bank/

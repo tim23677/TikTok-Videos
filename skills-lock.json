@@ -1,0 +1,222 @@
+{
+  "version": 2,
+  "skills": {
+    "TikTok Ad Creative Generation": {
+      "source": "eachlabs/skills",
+      "commit": "7f1f4ff847078e6eb4dc8de9ee8252302571b953",
+      "sourceType": "github",
+      "skillPath": "skills/tiktok-ad-creative-generation/SKILL.md",
+      "computedHash": "9db5e03c788399b1efa207d4ddc81a1793b7b3b49fa6e0ac59131ee38023089f"
+    },
+    "UGC Video Generation": {
+      "source": "eachlabs/skills",
+      "commit": "7f1f4ff847078e6eb4dc8de9ee8252302571b953",
+      "sourceType": "github",
+      "skillPath": "skills/ugc-video-generation/SKILL.md",
+      "computedHash": "6f67404eecc36c801b45042f1bab4790913e6e21bd8d7ef6d61a89774afa4365"
+    },
+    "acestep": {
+      "source": "digitalsamba/claude-code-video-toolkit",
+      "commit": "463f7be001e51cbb7f28f848cd323541acff8ad8",
+      "sourceType": "github",
+      "skillPath": ".claude/skills/acestep/SKILL.md",
+      "computedHash": "f14011ed0d3ce462cb4b508eb6a4f12eeaeb537b3f4080e318ac7dd7035370a7"
+    },
+    "blender": {
+      "source": "digitalsamba/claude-code-video-toolkit",
+      "commit": "463f7be001e51cbb7f28f848cd323541acff8ad8",
+      "sourceType": "github",
+      "skillPath": ".claude/skills/blender/SKILL.md",
+      "computedHash": "7f4ee7abe538a544db7a2277b87d62ae5948eb88c84540ca45ca45159b985407"
+    },
+    "elevenlabs": {
+      "source": "digitalsamba/claude-code-video-toolkit",
+      "commit": "463f7be001e51cbb7f28f848cd323541acff8ad8",
+      "sourceType": "github",
+      "skillPath": ".claude/skills/elevenlabs/SKILL.md",
+      "computedHash": "540f6ae3ad668172ee7dca020910028ab2e6d70f77c44e4274448775fe07f3dc"
+    },
+    "ffmpeg": {
+      "source": "digitalsamba/claude-code-video-toolkit",
+      "commit": "463f7be001e51cbb7f28f848cd323541acff8ad8",
+      "sourceType": "github",
+      "skillPath": ".claude/skills/ffmpeg/SKILL.md",
+      "computedHash": "ff8e85c81bac9a0bc655b94893f06e60e34c42f3faa98ee60e2cdd51a0215013"
+    },
+    "ideogram4": {
+      "source": "digitalsamba/claude-code-video-toolkit",
+      "commit": "463f7be001e51cbb7f28f848cd323541acff8ad8",
+      "sourceType": "github",
+      "skillPath": ".claude/skills/ideogram4/SKILL.md",
+      "computedHash": "6b35b8e4d50b249922f1c7b4948627f52ceac2e3522d8c10872cf8590dd8851e"
+    },
+    "ltx2": {
+      "source": "digitalsamba/claude-code-video-toolkit",
+      "commit": "463f7be001e51cbb7f28f848cd323541acff8ad8",
+      "sourceType": "github",
+      "skillPath": ".claude/skills/ltx2/SKILL.md",
+      "computedHash": "231bf542f4df632999bd8bd5553fa1fb0db9686ee4339178e6c91d18657f3551"
+    },
+    "moviepy": {
+      "source": "digitalsamba/claude-code-video-toolkit",
+      "commit": "463f7be001e51cbb7f28f848cd323541acff8ad8",
+      "sourceType": "github",
+      "skillPath": ".claude/skills/moviepy/SKILL.md",
+      "computedHash": "75bd7debc471dfd86da2389c11f8feef5437e00f3b652d603ab14aed3c747bdb"
+    },
+    "parody-short": {
+      "source": "digitalsamba/claude-code-video-toolkit",
+      "commit": "463f7be001e51cbb7f28f848cd323541acff8ad8",
+      "sourceType": "github",
+      "skillPath": ".claude/skills/parody-short/SKILL.md",
+      "computedHash": "e614713501108712927b8fde7186588a7e3b4cd59af2987040472f9192fa5aa7"
+    },
+    "playwright-recording": {
+      "source": "digitalsamba/claude-code-video-toolkit",
+      "commit": "463f7be001e51cbb7f28f848cd323541acff8ad8",
+      "sourceType": "github",
+      "skillPath": ".claude/skills/playwright-recording/SKILL.md",
+      "computedHash": "c3c91dcf435e40fe7594007e5294a0ea7f60e442262761d8c19ddec98e3b7612"
+    },
+    "qwen-edit": {
+      "source": "digitalsamba/claude-code-video-toolkit",
+      "commit": "463f7be001e51cbb7f28f848cd323541acff8ad8",
+      "sourceType": "github",
+      "skillPath": ".claude/skills/qwen-edit/SKILL.md",
+      "computedHash": "e67203739765c40332aff409b2c05cf27e79cc983b02ae73e0443a77b5ae2d28"
+    },
+    "remotion": {
+      "source": "digitalsamba/claude-code-video-toolkit",
+      "commit": "463f7be001e51cbb7f28f848cd323541acff8ad8",
+      "sourceType": "github",
+      "skillPath": ".claude/skills/remotion/SKILL.md",
+      "computedHash": "640d273ad0e863ecaebc2fa7a499ccdd0a34a7c3f95b3f1298fc04b43884752b"
+    },
+    "remotion-best-practices": {
+      "source": "digitalsamba/claude-code-video-toolkit",
+      "commit": "463f7be001e51cbb7f28f848cd323541acff8ad8",
+      "sourceType": "github",
+      "skillPath": ".claude/skills/remotion-official/SKILL.md",
+      "computedHash": "ba92ffa92cef11ae3e2ab1daf3a0acb9b76340d7aff40d2174509f8da5862154"
+    },
+    "repurpose-tiktok": {
+      "source": "agricidaniel/claude-repurpose",
+      "commit": "669187e2b69ef3c854d149657b7fb2483263dab4",
+      "sourceType": "github",
+      "skillPath": "skills/repurpose-tiktok/SKILL.md",
+      "computedHash": "8a33aef438bb9c3afba33bb6c02155b79a17684e2615e564d13190ec851e6ef0"
+    },
+    "runpod": {
+      "source": "digitalsamba/claude-code-video-toolkit",
+      "commit": "463f7be001e51cbb7f28f848cd323541acff8ad8",
+      "sourceType": "github",
+      "skillPath": ".claude/skills/runpod/SKILL.md",
+      "computedHash": "e8341029e7398a503b269d9b434fd814f91324e05cf009209eda064eb657f616"
+    },
+    "synthetic-ui-demo": {
+      "source": "digitalsamba/claude-code-video-toolkit",
+      "commit": "463f7be001e51cbb7f28f848cd323541acff8ad8",
+      "sourceType": "github",
+      "skillPath": ".claude/skills/synthetic-ui-demo/SKILL.md",
+      "computedHash": "b733b1b040891be9bce068bd6237a2c2f07526c42f0adf225e7a4a4af0cd3702"
+    },
+    "tiktok-marketing": {
+      "source": "sergebulaev/tiktok-skills",
+      "commit": "ba2f7002620e63c81e40605f066e2b65d877c3c1",
+      "sourceType": "github",
+      "skillPath": "SKILL.md",
+      "computedHash": "7ec7ba5a1ae91c09dd9ae5d615b84f4b1561e013ceb20514136c8b52edd2d137"
+    },
+    "tt-audience-insights": {
+      "source": "sergebulaev/tiktok-skills",
+      "commit": "ba2f7002620e63c81e40605f066e2b65d877c3c1",
+      "sourceType": "github",
+      "skillPath": "skills/tt-audience-insights/SKILL.md",
+      "computedHash": "c650c3c404c2b148a8e912e970330ef0c792a936c25df7ef7f9ab6b04e8eaf68"
+    },
+    "tt-caption-writer": {
+      "source": "sergebulaev/tiktok-skills",
+      "commit": "ba2f7002620e63c81e40605f066e2b65d877c3c1",
+      "sourceType": "github",
+      "skillPath": "skills/tt-caption-writer/SKILL.md",
+      "computedHash": "b69b520f4c9a80afaf70e0b7a7ca189733ceb69fe808bc25cea3f3d6ec9432e2"
+    },
+    "tt-content-planner": {
+      "source": "sergebulaev/tiktok-skills",
+      "commit": "ba2f7002620e63c81e40605f066e2b65d877c3c1",
+      "sourceType": "github",
+      "skillPath": "skills/tt-content-planner/SKILL.md",
+      "computedHash": "c46c3d7792d60b416430e20d075949b7bd7ac88913b8ac8a6fd8c974a6b654ef"
+    },
+    "tt-hook-scripter": {
+      "source": "sergebulaev/tiktok-skills",
+      "commit": "ba2f7002620e63c81e40605f066e2b65d877c3c1",
+      "sourceType": "github",
+      "skillPath": "skills/tt-hook-scripter/SKILL.md",
+      "computedHash": "b560d3ee159d8a4d09e21c9e2f131ad3652ba0268a90edda94c0e01195bcfbe8"
+    },
+    "tt-humanizer": {
+      "source": "sergebulaev/tiktok-skills",
+      "commit": "ba2f7002620e63c81e40605f066e2b65d877c3c1",
+      "sourceType": "github",
+      "skillPath": "skills/tt-humanizer/SKILL.md",
+      "computedHash": "b98bdd4c2cde7d6bdfd81d62258af2eefeb0bb0881dac635110306a9ecfc13ff"
+    },
+    "tt-profile-optimizer": {
+      "source": "sergebulaev/tiktok-skills",
+      "commit": "ba2f7002620e63c81e40605f066e2b65d877c3c1",
+      "sourceType": "github",
+      "skillPath": "skills/tt-profile-optimizer/SKILL.md",
+      "computedHash": "14b350b993562dd0eaf29eef77e993431f03bbc33941ea4141546e5d8f2be025"
+    },
+    "tt-repurposer": {
+      "source": "sergebulaev/tiktok-skills",
+      "commit": "ba2f7002620e63c81e40605f066e2b65d877c3c1",
+      "sourceType": "github",
+      "skillPath": "skills/tt-repurposer/SKILL.md",
+      "computedHash": "4a38aae8f63df77617eab292a8c59f9d3d867bc6f2e45fe5f202e90b383ae429"
+    },
+    "tt-trend-mapper": {
+      "source": "sergebulaev/tiktok-skills",
+      "commit": "ba2f7002620e63c81e40605f066e2b65d877c3c1",
+      "sourceType": "github",
+      "skillPath": "skills/tt-trend-mapper/SKILL.md",
+      "computedHash": "27b659e8e7a5c78c4eeca4deb94bca854b365f2127b3bdfb73f254af01067a3c"
+    },
+    "upload-post": {
+      "source": "Upload-Post/upload-post-skill",
+      "commit": "4ac6fadb25f2fe7fc24fbed938a5e14e7971830d",
+      "sourceType": "github",
+      "skillPath": "SKILL.md",
+      "computedHash": "2d18389bbaea727fff805558054da30e5fe68dae332c538c7da16dff35c5b650"
+    },
+    "video-design": {
+      "source": "digitalsamba/claude-code-video-toolkit",
+      "commit": "463f7be001e51cbb7f28f848cd323541acff8ad8",
+      "sourceType": "github",
+      "skillPath": ".claude/skills/video-design/SKILL.md",
+      "computedHash": "666b4fee1e52853ad477038d3b8dcf5832cccc38618e7ca872532f59f8679f2d"
+    },
+    "video_toolkit": {
+      "source": "digitalsamba/claude-code-video-toolkit",
+      "commit": "463f7be001e51cbb7f28f848cd323541acff8ad8",
+      "sourceType": "github",
+      "skillPath": "skills/video-toolkit/SKILL.md",
+      "computedHash": "c020cd1fe216c248aeba447b1e68de89ea0de6f4297cb25d7aa0f75a6584274d"
+    },
+    "viral-tiktok-content": {
+      "source": "vyralcontent/content-skills",
+      "commit": "349e495d97029a3e6303a7510e3f39c73f36d8fe",
+      "sourceType": "github",
+      "skillPath": "skills/viral-tiktok-content/SKILL.md",
+      "computedHash": "12ba2c6fa6abab84a1e5c2f47c258ca4ab2dd5cf4fd3b59ffe38000f47a83e03"
+    },
+    "youtube-stats": {
+      "source": "digitalsamba/claude-code-video-toolkit",
+      "commit": "463f7be001e51cbb7f28f848cd323541acff8ad8",
+      "sourceType": "github",
+      "skillPath": ".claude/skills/youtube-stats/SKILL.md",
+      "computedHash": "3da38a585df3b16d6cb434d4af69325b425441f7bad464160d7e7253d76a752e"
+    }
+  }
+}

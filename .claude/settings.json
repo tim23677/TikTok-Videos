@@ -1,0 +1,34 @@
+{
+  "enabledPlugins": {
+    "hyperframes@hyperframes": true,
+    "remotion@remotion": true,
+    "ffmpeg-skill@ffmpeg-skill": true,
+    "fal-ai@luminary-lane-tools": true
+  },
+  "extraKnownMarketplaces": {
+    "hyperframes": {
+      "source": {
+        "source": "github",
+        "repo": "heygen-com/hyperframes"
+      }
+    },
+    "remotion": {
+      "source": {
+        "source": "github",
+        "repo": "remotion-dev/claude-code-plugin"
+      }
+    },
+    "ffmpeg-skill": {
+      "source": {
+        "source": "github",
+        "repo": "kajisho5/ffmpeg-skill"
+      }
+    },
+    "luminary-lane-tools": {
+      "source": {
+        "source": "github",
+        "repo": "raveenb/fal-mcp-server"
+      }
+    }
+  }
+}

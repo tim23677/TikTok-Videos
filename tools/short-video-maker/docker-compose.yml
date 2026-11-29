@@ -1,0 +1,18 @@
+# short-video-maker (gyoridavid): schnelle Faceless-Kurzvideos mit lokalem MCP-Server.
+# Start (im Ordner tools/short-video-maker):
+#   docker compose --env-file ../../.env up -d
+# MCP-Endpunkt: http://localhost:3123/mcp/sse   Web-UI: http://localhost:3123
+services:
+  short-video-maker:
+    image: gyoridavid/short-video-maker:latest-tiny
+    container_name: short-video-maker
+    environment:
+      - LOG_LEVEL=info
+      # Wird aus der .env im Repo-Root gelesen (siehe --env-file oben), nie hier eintragen.
+      - PEXELS_API_KEY=${PEXELS_API_KEY}
+    ports:
+      - "3123:3123"
+    volumes:
+      # Erzeugte Videos erscheinen hier (per .gitignore ausgeschlossen).
+      - ./videos:/app/data/videos
+    restart: unless-stopped
