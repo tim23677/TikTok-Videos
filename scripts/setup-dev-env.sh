@@ -49,6 +49,13 @@ if [ -f "$AVG/package.json" ]; then
   [ -f "$AVG/.env" ] || printf 'OPENVERSE_ENABLED=true\nMEDIA_VERIFICATION_ENABLED=false\nPEXELS_API_KEY=\nPIXABAY_API_KEY=\n' > "$AVG/.env"
 fi
 
+step "Blender 5.3 (portabel, kostenlos) für die Blender-Skills und blenderwright"
+BL="$HOME/.local/blender"
+if [ ! -x "$BL/blender-5.3.0-linux-x64/blender" ]; then
+  mkdir -p "$BL" && curl -sS -L https://download.blender.org/release/Blender5.3/blender-5.3.0-linux-x64.tar.xz | tar -xJ -C "$BL"
+fi
+[ -x "$BL/blender-5.3.0-linux-x64/blender" ] && ln -sf "$BL/blender-5.3.0-linux-x64/blender" "$BIN/blender"
+
 step "Umgebungsdatei scripts/env.sh schreiben"
 cat > "$ROOT/scripts/env.sh" <<ENV
 # Von scripts/setup-dev-env.sh erzeugt. Einlesen mit: source scripts/env.sh

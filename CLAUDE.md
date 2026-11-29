@@ -42,6 +42,14 @@ Schnitt und Untertitel: Das Plugin makemyclip-editor schneidet Stille und Wieder
 
 Faceless-Videos ohne Videomodell: directing-stickman-videos (Strichmännchen) und video-shotcraft (Produktvideos mit Remotion).
 
+## 3D und realistischere Optik (kostenlos)
+
+Blender: Das Plugin blender-agent-skills (28 Skills für Modellieren, Rigging, Licht, Materialien, Animation, Rendern) und der bereits vorhandene Skill blender steuern Blender 5.3. Der MCP-Server blenderwright (gepinnt auf 3.1.1) braucht ein laufendes Blender mit dem blenderwright-Addon, sonst bleibt er ohne Verbindung. Ohne GPU rendert Blender mit Cycles nur auf der CPU und braucht entsprechend lange. Für 9:16-Clips die Auflösung klein halten und wenig Samples verwenden.
+
+Three.js im Browser: threejs-animation, particle-system, shader-glsl, das Plugin threejs-product-showcases (3D-Drehteller, Mockups mit Screenshot oder Video), threejs-animatic, code-3d-explainer und code-path-traced-film. Sie rendern per Code und brauchen weder Blender noch eine GPU, die Optik ist stilisiert und nicht fotorealistisch.
+
+Fotorealistisches KI-Video ist nicht kostenlos. Der Skill ltx2 braucht eine eigene GPU oder RunPod, die Hosted-Anbieter (fal, Runway) rechnen pro Generierung ab. Das nur nach meiner Bestätigung nutzen.
+
 ## Arbeitsweise
 
 Vor dem Erzeugen kostenpflichtiger Medien (fal, ElevenLabs, ugc-video-generation) nenne ich kurz, was erzeugt wird und was es etwa kostet, und warte bei größeren Mengen auf meine Bestätigung. Zwischenstände speichere ich im Projektordner des jeweiligen Videos.

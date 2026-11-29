@@ -5,7 +5,9 @@
     "ffmpeg-skill@ffmpeg-skill": true,
     "fal-ai@luminary-lane-tools": true,
     "makemyclip-editor@makemyclip": true,
-    "video@mcp-video-analyzer": true
+    "video@mcp-video-analyzer": true,
+    "blender-agent-skills@blender-agent-skills": true,
+    "threejs-product-showcases@threejs-product-skills": true
   },
   "extraKnownMarketplaces": {
     "hyperframes": {
@@ -42,6 +44,18 @@
       "source": {
         "source": "github",
         "repo": "guimatheus92/mcp-video-analyzer"
+      }
+    },
+    "blender-agent-skills": {
+      "source": {
+        "source": "github",
+        "repo": "EL4CTEO/blender-skills"
+      }
+    },
+    "threejs-product-skills": {
+      "source": {
+        "source": "github",
+        "repo": "gyoridavid/threejs-product-skills"
       }
     }
   }

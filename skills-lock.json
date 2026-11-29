@@ -71,6 +71,20 @@
       "skillPath": "skills/captions-and-clipping/SKILL.md",
       "computedHash": "e9ff94125b6a124b72750a78d6cc627b5d4e50f22b62b9360c91d22f99d5db27"
     },
+    "code-3d-explainer": {
+      "source": "vargHQ/skills",
+      "commit": "55ac28d4b4f336f9235df38d1d7aa639e4bec942",
+      "sourceType": "github",
+      "skillPath": "code-3d-explainer/SKILL.md",
+      "computedHash": "a65e5c547b2dfcaa4e81255adea8b7c6cfbc0c1cf8f0ea36f6770c34e09f3d58"
+    },
+    "code-path-traced-film": {
+      "source": "vargHQ/skills",
+      "commit": "55ac28d4b4f336f9235df38d1d7aa639e4bec942",
+      "sourceType": "github",
+      "skillPath": "code-path-traced-film/SKILL.md",
+      "computedHash": "97a805c41186dd6ebc8e324338843585c63401e79ca2c9d694534b23e9865478"
+    },
     "competitor-analysis": {
       "source": "social-media-skills/skills",
       "commit": "f28cef2b7067ec64e79c9d85421c022c06659e03",
@@ -218,6 +232,13 @@
       "skillPath": ".claude/skills/parody-short/SKILL.md",
       "computedHash": "e614713501108712927b8fde7186588a7e3b4cd59af2987040472f9192fa5aa7"
     },
+    "particle-system": {
+      "source": "iart-ai/webgl-animation-skills",
+      "commit": "0041933813688c357804f7b13dcb85095c5a3210",
+      "sourceType": "github",
+      "skillPath": "skills/particle-system/SKILL.md",
+      "computedHash": "e901340854fb896307236638e7333ac23c21483c6cdf79613daec658169f64b7"
+    },
     "platform-specs-and-validation": {
       "source": "social-media-skills/skills",
       "commit": "f28cef2b7067ec64e79c9d85421c022c06659e03",
@@ -281,6 +302,13 @@
       "skillPath": "skills/scripting-and-storyboarding/SKILL.md",
       "computedHash": "f55df8d155f893b5750198918c4d7cbd6e4556cfec47bc7a7f4a5273e4c68abb"
     },
+    "shader-glsl": {
+      "source": "iart-ai/webgl-animation-skills",
+      "commit": "0041933813688c357804f7b13dcb85095c5a3210",
+      "sourceType": "github",
+      "skillPath": "skills/shader-glsl/SKILL.md",
+      "computedHash": "916275255903d5b259a36ef5d71ba010629e37d61325c0cc52b8e2d462c9ef92"
+    },
     "short-form-ffmpeg-cookbook": {
       "source": "vargHQ/skills",
       "commit": "55ac28d4b4f336f9235df38d1d7aa639e4bec942",
@@ -308,6 +336,20 @@
       "sourceType": "github",
       "skillPath": ".claude/skills/synthetic-ui-demo/SKILL.md",
       "computedHash": "b733b1b040891be9bce068bd6237a2c2f07526c42f0adf225e7a4a4af0cd3702"
+    },
+    "threejs-animatic": {
+      "source": "vargHQ/skills",
+      "commit": "55ac28d4b4f336f9235df38d1d7aa639e4bec942",
+      "sourceType": "github",
+      "skillPath": "threejs-animatic/SKILL.md",
+      "computedHash": "977384560c43a09999ae6ec8fe896a3f3a0a12c38f34888d26d4cdf57c5bc0b9"
+    },
+    "threejs-animation": {
+      "source": "iart-ai/webgl-animation-skills",
+      "commit": "0041933813688c357804f7b13dcb85095c5a3210",
+      "sourceType": "github",
+      "skillPath": "skills/threejs-animation/SKILL.md",
+      "computedHash": "0ba8eea2da421691a047a1a3e4b4d328f513e5a7685edd3da7674b69895afc78"
     },
     "tiktok-growth": {
       "source": "social-media-skills/skills",
