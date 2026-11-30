@@ -22,7 +22,9 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 export function findTtsRunner(env = process.env) {
   if (env.TTS_PYTHON) return { cmd: env.TTS_PYTHON, args: [] };
   const probe = (cmd, args) => spawnSync(cmd, [...args, '-c', 'import edge_tts'], { stdio: 'ignore' }).status === 0;
-  for (const [cmd, args] of [['python3', []], ['python', []], ['py', ['-3']]]) {
+  // Unter Windows ist "python3" meist nur ein Platzhalter des Microsoft Store und lässt sich nicht sauber aus Node starten.
+  const candidates = process.platform === 'win32' ? [['python', []], ['py', ['-3']]] : [['python3', []], ['python', []]];
+  for (const [cmd, args] of candidates) {
     if (probe(cmd, args)) return { cmd, args };
   }
   const uvCandidates = ['uv', path.join(process.env.APPDATA || '', 'Python/Python312/Scripts/uv.exe'), path.join(process.env.HOME || '', '.local/bin/uv')];

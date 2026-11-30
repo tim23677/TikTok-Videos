@@ -147,7 +147,7 @@ async def main():
     ap.add_argument("--captions", help="Ausgabe-JSON (statt --out-dir)")
     ap.add_argument("--voice", default="de-DE-ChristophNeural", help="Standardstimme, z. B. de-DE-KatjaNeural, en-US-GuyNeural")
     ap.add_argument("--voices", help='JSON: Stimme je Figur, z. B. {"robo":"de-DE-ConradNeural"}')
-    ap.add_argument("--rate", default="+5%", help="Sprechtempo, z. B. +10%% oder -5%%")
+    ap.add_argument("--rate", default="+10%", help="Sprechtempo, z. B. +10%% oder -5%%")
     ap.add_argument("--lead", type=float, default=0.3, help="Stille vor dem ersten Beat (s)")
     ap.add_argument("--gap", type=float, default=0.25, help="Standardpause zwischen Beats (s)")
     ap.add_argument("--tail", type=float, default=1.2, help="Stille nach dem letzten Beat (s)")

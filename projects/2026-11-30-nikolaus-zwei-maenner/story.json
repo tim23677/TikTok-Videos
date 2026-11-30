@@ -1,0 +1,202 @@
+{
+  "title": "Der Nikolaus war zwei Männer",
+  "idea": {
+    "topic": "Die Figur des heiligen Nikolaus ist vermutlich aus zwei Männern namens Nikolaus verschmolzen: Nikolaus von Myra (4. Jh.) und Nikolaus von Sion (6. Jh.).",
+    "sources": [
+      "https://www.uni-hamburg.de/newsroom/im-fokus/2019/1206-nikolaus-legende.html",
+      "https://www.uibk.ac.at/de/geschichte-ekw/datenbanken/feste-und-braeuche/nikolaus/",
+      "https://www.evangelisch.de/inhalte/193863/05-12-2021/das-wissen-wir-ueber-den-nikolaus",
+      "https://www.evangelisch.de/inhalte/209091/05-12-2022/beliebter-heiliger-nikolaus-der-menschenfreund",
+      "https://www.vaticannews.va/de/kirche/news/2023-12/heute-der-heilige-nikolaus-was-wir-ueber-ihn-wissen.html",
+      "https://en.wikipedia.org/wiki/Nicholas_of_Sion"
+    ]
+  },
+  "hook": {
+    "text": "Der Nikolaus war zwei Männer.",
+    "formula": "Widerspruch"
+  },
+  "setting": {
+    "environment": "room",
+    "lighting": "rim",
+    "bloom": 0.3,
+    "ambient": "snow",
+    "music": "mystery-drift",
+    "musicVolume": 0.16,
+    "accent": "#F2B544"
+  },
+  "characters": [
+    {
+      "id": "robo",
+      "preset": "robo",
+      "voice": "de-DE-ChristophNeural"
+    },
+    {
+      "id": "kid",
+      "preset": "kid",
+      "voice": "de-DE-TanjaNeural",
+      "pitch": "+15Hz"
+    }
+  ],
+  "beats": [
+    {
+      "speaker": "robo",
+      "text": "Der Nikolaus war zwei Männer.",
+      "emotion": "shock",
+      "reaction": {
+        "kid": "shock"
+      }
+    },
+    {
+      "speaker": "kid",
+      "text": "Wie bitte? Es gibt doch nur einen!",
+      "emotion": "shock",
+      "reaction": {
+        "robo": "think"
+      }
+    },
+    {
+      "speaker": "robo",
+      "text": "Vermutlich nicht. Am sechsten Dezember feiern wir ihn, aber wen genau?",
+      "emotion": "think"
+    },
+    {
+      "speaker": "robo",
+      "text": "Am Ende weißt du, woher die Legende mit den Schuhen kommt.",
+      "emotion": "point"
+    },
+    {
+      "speaker": "robo",
+      "text": "Der erste: Nikolaus von Myra. Bischof in der heutigen Südtürkei, viertes Jahrhundert.",
+      "emotion": "walk",
+      "chapter": true,
+      "move": {
+        "id": "robo",
+        "to": [
+          -1.3,
+          0.9
+        ]
+      }
+    },
+    {
+      "speaker": "robo",
+      "text": "Von ihm gibt es nichts Schriftliches aus seiner Zeit.",
+      "emotion": "shock",
+      "pause": 0.5,
+      "reaction": {
+        "kid": "shock"
+      }
+    },
+    {
+      "speaker": "robo",
+      "text": "Dann kommt ein zweiter Nikolaus. Auch aus der Gegend, zwei Jahrhunderte später.",
+      "emotion": "point",
+      "reaction": {
+        "kid": "think"
+      }
+    },
+    {
+      "speaker": "robo",
+      "text": "Nikolaus von Sion, in der heutigen Provinz Antalya.",
+      "emotion": "talk"
+    },
+    {
+      "speaker": "kid",
+      "text": "Moment. Zwei Männer, ein Name?",
+      "emotion": "shock",
+      "reaction": {
+        "robo": "think"
+      },
+      "cue": "flash",
+      "chapter": true
+    },
+    {
+      "speaker": "robo",
+      "text": "Nur über den zweiten gibt es eine Biografie aus der Zeit. Mit Wundern.",
+      "emotion": "point",
+      "reaction": {
+        "kid": "think"
+      }
+    },
+    {
+      "speaker": "robo",
+      "text": "Der aus Myra war aber bekannter.",
+      "emotion": "talk"
+    },
+    {
+      "speaker": "kid",
+      "text": "Und dann?",
+      "emotion": "think"
+    },
+    {
+      "speaker": "robo",
+      "text": "Die Wunder des Mannes aus Sion wurden wohl dem Bischof von Myra zugeschrieben.",
+      "emotion": "talk"
+    },
+    {
+      "speaker": "robo",
+      "text": "Forscher vermuten: Die zwei Geschichten wurden zu einer.",
+      "emotion": "celebrate",
+      "reaction": {
+        "kid": "shock"
+      },
+      "cue": "sparkles",
+      "pause": 0.4
+    },
+    {
+      "speaker": "kid",
+      "text": "Und die Sache mit dem Gold für arme Mädchen?",
+      "emotion": "think",
+      "chapter": true,
+      "reaction": {
+        "robo": "think"
+      },
+      "move": {
+        "id": "kid",
+        "to": [
+          0.4,
+          0.5
+        ]
+      }
+    },
+    {
+      "speaker": "robo",
+      "text": "Die Legende sagt: Der Nikolaus versteckte Gold im Haus ihres Vaters, als Mitgift.",
+      "emotion": "talk",
+      "cue": "sparkles"
+    },
+    {
+      "speaker": "robo",
+      "text": "Daraus soll der Brauch stammen. Kinder finden Geschenke in ihren Schuhen.",
+      "emotion": "point",
+      "reaction": {
+        "kid": "celebrate"
+      }
+    },
+    {
+      "speaker": "robo",
+      "text": "Der sechste Dezember gilt als Todestag des Nikolaus von Myra.",
+      "emotion": "think",
+      "reaction": {
+        "kid": "think"
+      }
+    },
+    {
+      "speaker": "robo",
+      "text": "Der Nikolaus war vermutlich zwei Männer.",
+      "emotion": "think",
+      "pause": 0.3,
+      "reaction": {
+        "kid": "shock"
+      }
+    },
+    {
+      "speaker": "kid",
+      "text": "Wurde dir mal etwas zugeschrieben, das ein anderer geleistet hat?",
+      "emotion": "talk"
+    }
+  ],
+  "meta": {
+    "loop": true,
+    "cta": "Wurde dir mal etwas zugeschrieben, das ein anderer geleistet hat?"
+  }
+}

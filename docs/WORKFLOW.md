@@ -53,7 +53,7 @@ Hinweis zur Bildqualität: Ohne GPU rechnet die 3D-Szene in verkleinerter Auflö
 
 | Problem | Ursache und Lösung |
 | --- | --- |
-| "Sprache zu kurz/lang" | Die Beats ergeben weniger als 60 oder mehr als 100 Sekunden. Beats ergänzen oder kürzen. Richtwert 2,6 Wörter pro Sekunde. `npm run validate-story` schätzt es vorab. |
+| "Sprache zu kurz/lang" | Die Beats ergeben weniger als 60 oder mehr als 100 Sekunden. Beats ergänzen oder kürzen. Richtwert 2,1 Wörter pro Sekunde (gemessen), also 125 bis 180 Wörter. `npm run validate-story` schätzt es vorab. |
 | Retention-Check unter 80 | Der Befehl nennt die Gründe (zu lange Einstellungen, Leerlauf, fehlende Schleife). In Skript oder Regie korrigieren. |
 | Video größer als 95 MB | Die Qualitätsprüfung meldet FAIL. Bitrate ist auf 5 Mbit/s begrenzt, 100 Sekunden bleiben deutlich darunter. Tritt es trotzdem auf, `--crf 24` beim Bauen. |
 | Stimme nicht erreichbar | edge-tts braucht Internet. In der Action läuft es meist, in Cloud-Sitzungen ist es je nach Netzwerkregeln gesperrt. |

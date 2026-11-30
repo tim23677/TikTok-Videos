@@ -12,7 +12,7 @@ Lies `projects/<name>/strategy.md`, `channel.json` (Figuren, Stimmen, Ton), `doc
 ## Schreibregeln
 
 - Deutsch, Du-Ansprache, kurze Sätze, höchstens 12 Wörter pro Satz, höchstens 2 Sätze und 24 Wörter pro Beat.
-- Zusammen 170 bis 250 Wörter (Ziel 60 bis 100 Sekunden). Prüfe mit `npm run validate-story -- projects/<name>`, das schätzt die Länge.
+- Zusammen 125 bis 180 Wörter (Ziel 60 bis 100 Sekunden, die Stimme spricht etwa 2,1 Wörter pro Sekunde). Prüfe mit `npm run validate-story -- projects/<name>`, das schätzt die Länge.
 - Kein "Hallo", keine Vorstellung. Der erste Beat ist der Hook-Satz.
 - Jeder Beat bringt neue Information oder eine neue Frage. Streiche Wiederholungen und Füllwörter.
 - Das letzte Beat greift den Hook wieder auf, dann eine echte Frage zum Kommentieren. Setze `meta.loop: true`.

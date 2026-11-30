@@ -66,7 +66,7 @@ Nie "folge mir für mehr" als Ende. Besser eine echte Frage, bei der Menschen ei
 ## 5. Sprache
 
 - Kurze Sätze, höchstens 12 Wörter. Ein Gedanke pro Beat, höchstens zwei Sätze pro Beat.
-- Sprechtempo etwa 2,6 Wörter pro Sekunde. 60 Sekunden entsprechen rund 160 Wörtern, 100 Sekunden rund 260.
+- Sprechtempo etwa 2,1 Wörter pro Sekunde, gemessen mit den Standardstimmen (deutsche Wörter sind lang). Inklusive Pausen entsprechen 60 Sekunden rund 125 Wörtern und 100 Sekunden höchstens rund 190. Ziel: 125 bis 180 Wörter.
 - Du-Ansprache, konkrete Zahlen und Namen, aktive Verben. Keine Füllwörter, keine Floskeln ("Heute möchte ich euch zeigen").
 - Aussprechbar schreiben: Abkürzungen ausschreiben, Fremdwörter vermeiden, wenn die Stimme sie falsch betont.
 - Fakten klar von Vermutungen trennen ("Vermutlich", "Historiker streiten darüber").

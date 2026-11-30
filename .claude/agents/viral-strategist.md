@@ -12,7 +12,7 @@ Lies `channel.json`, `docs/VIRAL-PLAYBOOK.md` (alle Abschnitte) und die gewählt
 ## Aufgaben
 
 1. **Fünf Hook-Varianten** nach verschiedenen Formeln aus dem Playbook (höchstens 9 Wörter). Wähle die stärkste und begründe in einem Satz.
-2. **Beat-Plan** für die Zielzeit (60 bis 100 Sekunden, Richtwert 170 bis 250 Wörter, 14 bis 26 Beats):
+2. **Beat-Plan** für die Zielzeit (60 bis 100 Sekunden, Richtwert 125 bis 180 Wörter, 12 bis 24 Beats):
    - Hook, Versprechen, offene Schleife 1
    - drei Wendepunkte mit je einer neuen Frage oder Überraschung
    - ein Musterbruch in der Mitte (Reaktion der zweiten Figur, Kapitelwechsel)

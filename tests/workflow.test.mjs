@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { composeScene, validateStory, estimateSeconds, hashString } from '../src/render/compose.mjs';
+import { composeScene, validateStory, estimateSeconds, hashString, WORDS_PER_SECOND } from '../src/render/compose.mjs';
 import { validateScene, normalizeScene } from '../src/render/scene.mjs';
 import { lintRetention } from '../src/qc/retention.mjs';
 import { makeSfx, renderSfxTrack, writeWav, SAMPLE_RATE } from '../src/render/sfx.mjs';
@@ -30,7 +30,7 @@ function fakeStory(overrides = {}) {
     ],
     beats: EMOTIONS.map((emotion, i) => ({
       speaker: i % 3 === 2 ? 'kid' : 'robo',
-      text: `Das ist Satz Nummer ${i} und er ist lang genug für einen Test.`,
+      text: `Das ist Satz Nummer ${i} und er ist kurz.`,
       emotion,
       ...(i === 3 ? { cue: 'flash', reaction: { kid: 'shock' } } : {}),
       ...(i === 12 ? { cue: 'confetti', chapter: true } : {}),
@@ -68,11 +68,11 @@ test('validateStory: gültige Story ohne Fehler, kaputte mit klaren Meldungen', 
   assert.ok(validateStory(fakeStory({ beats: [] })).some((x) => x.includes('Beats')));
 });
 
-test('estimateSeconds rechnet mit 2,6 Wörtern pro Sekunde plus Pausen', () => {
+test('estimateSeconds rechnet mit der gemessenen Sprechgeschwindigkeit plus Pausen', () => {
   const story = fakeStory();
   const est = estimateSeconds(story);
   assert.equal(est.words, story.beats.reduce((n, b) => n + b.text.split(' ').length, 0));
-  assert.ok(est.seconds > est.words / 2.6);
+  assert.ok(est.seconds > est.words / WORDS_PER_SECOND);
   assert.ok(est.seconds >= LIMITS.minDuration && est.seconds <= LIMITS.maxDuration, `${est.seconds}`);
 });
 

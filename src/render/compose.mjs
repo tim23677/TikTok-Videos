@@ -56,8 +56,11 @@ export function validateStory(story) {
   return errors;
 }
 
-/** Schätzt die Länge aus der Wortzahl, noch bevor die Sprache erzeugt wird (Richtwert 2,6 Wörter pro Sekunde). */
-export function estimateSeconds(story, { wordsPerSecond = 2.6, gap = 0.25, lead = 0.3, tail = 1.2 } = {}) {
+// Gemessen mit den Standardstimmen (edge-tts, Tempo +10 %): 196 Wörter ergaben 100,7 s inklusive Pausen, also etwa 2,1 Wörter pro Sekunde reine Sprechzeit.
+export const WORDS_PER_SECOND = 2.1;
+
+/** Schätzt die Länge aus der Wortzahl, noch bevor die Sprache erzeugt wird. */
+export function estimateSeconds(story, { wordsPerSecond = WORDS_PER_SECOND, gap = 0.25, lead = 0.3, tail = 1.2 } = {}) {
   const beats = story.beats || [];
   const words = beats.reduce((n, b) => n + (b.text || '').trim().split(/\s+/).filter(Boolean).length, 0);
   const pauses = beats.reduce((n, b, i) => n + (i ? b.pause ?? gap : 0), 0);
@@ -131,7 +134,7 @@ export function composeScene(story, tts, opts = {}) {
   const duration = r3(tts.duration);
   if (!opts.allowLength && (duration < min || duration > max)) {
     const words = story.beats.reduce((n, b) => n + b.text.split(/\s+/).length, 0);
-    throw new Error(`Die Sprache dauert ${duration.toFixed(0)} s (${words} Wörter), erlaubt sind ${min} bis ${max} s. ${duration < min ? 'Beats ergänzen oder verlängern' : 'Beats kürzen'}: Richtwert 2,6 Wörter pro Sekunde.`);
+    throw new Error(`Die Sprache dauert ${duration.toFixed(0)} s (${words} Wörter), erlaubt sind ${min} bis ${max} s. ${duration < min ? 'Beats ergänzen oder verlängern' : 'Beats kürzen'}: Richtwert ${WORDS_PER_SECOND.toString().replace('.', ',')} Wörter pro Sekunde.`);
   }
   if (tts.beats.length !== story.beats.length) throw new Error(`captions.json passt nicht zur story.json (${tts.beats.length} statt ${story.beats.length} Beats). Sprache neu erzeugen.`);
 

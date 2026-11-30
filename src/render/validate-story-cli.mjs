@@ -4,7 +4,7 @@
 
 import fs from 'node:fs';
 import path from 'node:path';
-import { validateStory, estimateSeconds } from './compose.mjs';
+import { validateStory, estimateSeconds, WORDS_PER_SECOND } from './compose.mjs';
 import { LIMITS } from '../lib/presets.js';
 
 const target = process.argv[2];
@@ -19,8 +19,8 @@ const est = estimateSeconds(story);
 const hookWords = (story.hook?.text || '').trim().split(/\s+/).filter(Boolean).length;
 const notes = [];
 if (hookWords > 9) notes.push(`Hook hat ${hookWords} Wörter (empfohlen höchstens 9).`);
-if (est.seconds < LIMITS.minDuration) notes.push(`Geschätzte Länge ${est.seconds} s ist kürzer als ${LIMITS.minDuration} s. Etwa ${Math.ceil((LIMITS.minDuration + 3 - est.seconds) * 2.6)} Wörter ergänzen.`);
-if (est.seconds > LIMITS.maxDuration) notes.push(`Geschätzte Länge ${est.seconds} s ist länger als ${LIMITS.maxDuration} s. Etwa ${Math.ceil((est.seconds - LIMITS.maxDuration + 3) * 2.6)} Wörter kürzen.`);
+if (est.seconds < LIMITS.minDuration) notes.push(`Geschätzte Länge ${est.seconds} s ist kürzer als ${LIMITS.minDuration} s. Etwa ${Math.ceil((LIMITS.minDuration + 3 - est.seconds) * WORDS_PER_SECOND)} Wörter ergänzen.`);
+if (est.seconds > LIMITS.maxDuration) notes.push(`Geschätzte Länge ${est.seconds} s ist länger als ${LIMITS.maxDuration} s. Etwa ${Math.ceil((est.seconds - LIMITS.maxDuration + 3) * WORDS_PER_SECOND)} Wörter kürzen.`);
 if (!story.meta?.loop) notes.push('meta.loop ist nicht gesetzt: das Ende sollte den Hook wieder aufgreifen.');
 if (!story.idea?.sources?.length) notes.push('idea.sources fehlt: Fakten brauchen Quellen.');
 const long = (story.beats || []).filter((b) => (b.text || '').split(/\s+/).length > 24);

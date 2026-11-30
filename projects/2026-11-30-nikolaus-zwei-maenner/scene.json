@@ -1,0 +1,2150 @@
+{
+  "title": "Der Nikolaus war zwei Männer",
+  "duration": 88.23,
+  "environment": "room",
+  "lighting": "rim",
+  "bloom": 0.3,
+  "endFade": 0.6,
+  "style": {
+    "accent": "#F2B544"
+  },
+  "hook": {
+    "text": "Der Nikolaus war zwei Männer.",
+    "duration": 2
+  },
+  "characters": [
+    {
+      "id": "robo",
+      "preset": "robo",
+      "position": [
+        -1,
+        0,
+        0.3
+      ],
+      "rotationY": 28,
+      "blinkOffset": 0.3,
+      "actions": [
+        {
+          "start": 0,
+          "end": 2.75,
+          "anim": "shock"
+        },
+        {
+          "start": 2.75,
+          "end": 12.42,
+          "anim": "think"
+        },
+        {
+          "start": 12.42,
+          "end": 16.37,
+          "anim": "point"
+        },
+        {
+          "start": 16.37,
+          "end": 17.87,
+          "anim": "walk",
+          "to": [
+            -1.3,
+            0.9
+          ]
+        },
+        {
+          "start": 17.87,
+          "end": 22.92,
+          "anim": "talk"
+        },
+        {
+          "start": 22.92,
+          "end": 26.53,
+          "anim": "shock"
+        },
+        {
+          "start": 26.53,
+          "end": 32.54,
+          "anim": "point"
+        },
+        {
+          "start": 32.54,
+          "end": 36.61,
+          "anim": "talk"
+        },
+        {
+          "start": 36.61,
+          "end": 40.72,
+          "anim": "think"
+        },
+        {
+          "start": 40.72,
+          "end": 46.15,
+          "anim": "point"
+        },
+        {
+          "start": 46.15,
+          "end": 48.94,
+          "anim": "talk"
+        },
+        {
+          "start": 48.94,
+          "end": 51.06,
+          "anim": "idle"
+        },
+        {
+          "start": 51.06,
+          "end": 55.92,
+          "anim": "talk"
+        },
+        {
+          "start": 55.92,
+          "end": 59.77,
+          "anim": "celebrate"
+        },
+        {
+          "start": 59.77,
+          "end": 63.33,
+          "anim": "think"
+        },
+        {
+          "start": 63.33,
+          "end": 69.22,
+          "anim": "talk"
+        },
+        {
+          "start": 69.22,
+          "end": 74.46,
+          "anim": "point"
+        },
+        {
+          "start": 74.46,
+          "end": 82.25,
+          "anim": "think"
+        },
+        {
+          "start": 82.25,
+          "end": 88.23,
+          "anim": "idle"
+        }
+      ]
+    },
+    {
+      "id": "kid",
+      "preset": "kid",
+      "position": [
+        1,
+        0,
+        0
+      ],
+      "rotationY": -28,
+      "blinkOffset": 1.2,
+      "actions": [
+        {
+          "start": 0,
+          "end": 6.7,
+          "anim": "shock"
+        },
+        {
+          "start": 6.7,
+          "end": 22.92,
+          "anim": "idle"
+        },
+        {
+          "start": 22.92,
+          "end": 26.53,
+          "anim": "shock"
+        },
+        {
+          "start": 26.53,
+          "end": 32.54,
+          "anim": "think"
+        },
+        {
+          "start": 32.54,
+          "end": 36.61,
+          "anim": "idle"
+        },
+        {
+          "start": 36.61,
+          "end": 40.72,
+          "anim": "shock"
+        },
+        {
+          "start": 40.72,
+          "end": 46.15,
+          "anim": "think"
+        },
+        {
+          "start": 46.15,
+          "end": 48.94,
+          "anim": "idle"
+        },
+        {
+          "start": 48.94,
+          "end": 51.06,
+          "anim": "think"
+        },
+        {
+          "start": 51.06,
+          "end": 55.92,
+          "anim": "idle"
+        },
+        {
+          "start": 55.92,
+          "end": 59.77,
+          "anim": "shock"
+        },
+        {
+          "start": 59.77,
+          "end": 61.27,
+          "anim": "walk",
+          "to": [
+            0.4,
+            0.5
+          ]
+        },
+        {
+          "start": 61.27,
+          "end": 63.33,
+          "anim": "talk"
+        },
+        {
+          "start": 63.33,
+          "end": 69.22,
+          "anim": "idle"
+        },
+        {
+          "start": 69.22,
+          "end": 74.46,
+          "anim": "celebrate"
+        },
+        {
+          "start": 74.46,
+          "end": 79.22,
+          "anim": "think"
+        },
+        {
+          "start": 79.22,
+          "end": 82.25,
+          "anim": "shock"
+        },
+        {
+          "start": 82.25,
+          "end": 88.23,
+          "anim": "talk"
+        }
+      ]
+    }
+  ],
+  "shots": [
+    {
+      "start": 0,
+      "end": 2.75,
+      "camera": "pushIn",
+      "from": [
+        -0.5,
+        1.785,
+        4.3999999999999995
+      ],
+      "to": [
+        -0.8,
+        1.7325,
+        3.3
+      ],
+      "target": [
+        -1,
+        1.5750000000000002,
+        0.3
+      ],
+      "fov": 36,
+      "shake": 0.15
+    },
+    {
+      "start": 2.75,
+      "end": 6.7,
+      "camera": "pushIn",
+      "from": [
+        -0.30000000000000004,
+        0.45,
+        4
+      ],
+      "to": [
+        0.19999999999999996,
+        0.75,
+        3.1
+      ],
+      "target": [
+        1,
+        1.2800000000000002,
+        0
+      ],
+      "fov": 42,
+      "shake": 0.1
+    },
+    {
+      "start": 6.7,
+      "end": 9.56,
+      "camera": "craneUp",
+      "from": [
+        -0.19999999999999996,
+        0.8,
+        5.8
+      ],
+      "to": [
+        -0.6,
+        2.7,
+        5.8
+      ],
+      "target": "robo",
+      "fov": 40
+    },
+    {
+      "start": 9.56,
+      "end": 12.42,
+      "camera": "orbit",
+      "from": [
+        0.6000000000000001,
+        1.5750000000000002,
+        4.6
+      ],
+      "target": "robo",
+      "degrees": 42,
+      "fov": 38
+    },
+    {
+      "start": 12.42,
+      "end": 16.37,
+      "camera": "dolly",
+      "from": [
+        -3.4,
+        1.3,
+        5.5
+      ],
+      "to": [
+        1.4,
+        1.6,
+        5.5
+      ],
+      "target": "robo",
+      "ease": "linear",
+      "fov": 42,
+      "shake": 0.2
+    },
+    {
+      "start": 16.37,
+      "end": 19.645,
+      "camera": "pullOut",
+      "from": [
+        0,
+        1.7,
+        7.550000000000001
+      ],
+      "to": [
+        0,
+        2.5,
+        10.55
+      ],
+      "target": [
+        0,
+        1.2,
+        0.15
+      ],
+      "fov": 48,
+      "transition": "fade"
+    },
+    {
+      "start": 19.645,
+      "end": 22.92,
+      "camera": "dolly",
+      "from": [
+        -3.4,
+        1.3,
+        5.5
+      ],
+      "to": [
+        1.4,
+        1.6,
+        5.5
+      ],
+      "target": "robo",
+      "ease": "linear",
+      "fov": 42,
+      "shake": 0.2
+    },
+    {
+      "start": 22.92,
+      "end": 26.53,
+      "camera": "pushIn",
+      "from": [
+        -0.5,
+        1.785,
+        4.3999999999999995
+      ],
+      "to": [
+        -0.8,
+        1.7325,
+        3.3
+      ],
+      "target": [
+        -1,
+        1.5750000000000002,
+        0.3
+      ],
+      "fov": 36,
+      "shake": 0.15
+    },
+    {
+      "start": 26.53,
+      "end": 29.535,
+      "camera": "orbit",
+      "from": [
+        0.6000000000000001,
+        1.5750000000000002,
+        4.6
+      ],
+      "target": "robo",
+      "degrees": 42,
+      "fov": 38
+    },
+    {
+      "start": 29.535,
+      "end": 32.54,
+      "camera": "pushIn",
+      "from": [
+        -0.5,
+        1.785,
+        4.3999999999999995
+      ],
+      "to": [
+        -0.8,
+        1.7325,
+        3.3
+      ],
+      "target": [
+        -1,
+        1.5750000000000002,
+        0.3
+      ],
+      "fov": 36,
+      "shake": 0.15
+    },
+    {
+      "start": 32.54,
+      "end": 36.61,
+      "camera": "dolly",
+      "from": [
+        -3.4,
+        1.3,
+        5.5
+      ],
+      "to": [
+        1.4,
+        1.6,
+        5.5
+      ],
+      "target": "robo",
+      "ease": "linear",
+      "fov": 42,
+      "shake": 0.2
+    },
+    {
+      "start": 36.61,
+      "end": 40.72,
+      "camera": "pullOut",
+      "from": [
+        0,
+        1.7,
+        7.550000000000001
+      ],
+      "to": [
+        0,
+        2.5,
+        10.55
+      ],
+      "target": [
+        0,
+        1.2,
+        0.15
+      ],
+      "fov": 48,
+      "transition": "flash",
+      "shake": 0.35
+    },
+    {
+      "start": 40.72,
+      "end": 43.435,
+      "camera": "orbit",
+      "from": [
+        0.6000000000000001,
+        1.5750000000000002,
+        4.6
+      ],
+      "target": "robo",
+      "degrees": 42,
+      "fov": 38
+    },
+    {
+      "start": 43.435,
+      "end": 46.15,
+      "camera": "pushIn",
+      "from": [
+        -0.5,
+        1.785,
+        4.3999999999999995
+      ],
+      "to": [
+        -0.8,
+        1.7325,
+        3.3
+      ],
+      "target": [
+        -1,
+        1.5750000000000002,
+        0.3
+      ],
+      "fov": 36,
+      "shake": 0.15
+    },
+    {
+      "start": 46.15,
+      "end": 48.94,
+      "camera": "orbit",
+      "from": [
+        0.6000000000000001,
+        1.5750000000000002,
+        4.6
+      ],
+      "target": "robo",
+      "degrees": 42,
+      "fov": 38
+    },
+    {
+      "start": 48.94,
+      "end": 51.06,
+      "camera": "craneUp",
+      "from": [
+        0.19999999999999996,
+        0.8,
+        5.5
+      ],
+      "to": [
+        0.6,
+        2.7,
+        5.5
+      ],
+      "target": "kid",
+      "fov": 40
+    },
+    {
+      "start": 51.06,
+      "end": 53.49,
+      "camera": "orbit",
+      "from": [
+        0.6000000000000001,
+        1.5750000000000002,
+        4.6
+      ],
+      "target": "robo",
+      "degrees": 42,
+      "fov": 38
+    },
+    {
+      "start": 53.49,
+      "end": 55.92,
+      "camera": "craneUp",
+      "from": [
+        -0.19999999999999996,
+        0.8,
+        5.8
+      ],
+      "to": [
+        -0.6,
+        2.7,
+        5.8
+      ],
+      "target": "robo",
+      "fov": 40
+    },
+    {
+      "start": 55.92,
+      "end": 59.77,
+      "camera": "pushIn",
+      "from": [
+        0.30000000000000004,
+        0.45,
+        4.3
+      ],
+      "to": [
+        -0.19999999999999996,
+        0.75,
+        3.4
+      ],
+      "target": [
+        -1,
+        1.6800000000000002,
+        0.3
+      ],
+      "fov": 42,
+      "shake": 0.1
+    },
+    {
+      "start": 59.77,
+      "end": 63.33,
+      "camera": "pullOut",
+      "from": [
+        0,
+        1.7,
+        7.550000000000001
+      ],
+      "to": [
+        0,
+        2.5,
+        10.55
+      ],
+      "target": [
+        0,
+        1.2,
+        0.15
+      ],
+      "fov": 48,
+      "transition": "fade"
+    },
+    {
+      "start": 63.33,
+      "end": 66.275,
+      "camera": "dolly",
+      "from": [
+        -3.4,
+        1.3,
+        5.5
+      ],
+      "to": [
+        1.4,
+        1.6,
+        5.5
+      ],
+      "target": "robo",
+      "ease": "linear",
+      "fov": 42,
+      "shake": 0.2
+    },
+    {
+      "start": 66.275,
+      "end": 69.22,
+      "camera": "pushIn",
+      "from": [
+        -0.5,
+        1.785,
+        4.3999999999999995
+      ],
+      "to": [
+        -0.8,
+        1.7325,
+        3.3
+      ],
+      "target": [
+        -1,
+        1.5750000000000002,
+        0.3
+      ],
+      "fov": 36,
+      "shake": 0.15
+    },
+    {
+      "start": 69.22,
+      "end": 71.84,
+      "camera": "dolly",
+      "from": [
+        -3.4,
+        1.3,
+        5.5
+      ],
+      "to": [
+        1.4,
+        1.6,
+        5.5
+      ],
+      "target": "robo",
+      "ease": "linear",
+      "fov": 42,
+      "shake": 0.2
+    },
+    {
+      "start": 71.84,
+      "end": 74.46,
+      "camera": "orbit",
+      "from": [
+        0.6000000000000001,
+        1.5750000000000002,
+        4.6
+      ],
+      "target": "robo",
+      "degrees": 42,
+      "fov": 38
+    },
+    {
+      "start": 74.46,
+      "end": 76.84,
+      "camera": "pushIn",
+      "from": [
+        -0.5,
+        1.785,
+        4.3999999999999995
+      ],
+      "to": [
+        -0.8,
+        1.7325,
+        3.3
+      ],
+      "target": [
+        -1,
+        1.5750000000000002,
+        0.3
+      ],
+      "fov": 36,
+      "shake": 0.15
+    },
+    {
+      "start": 76.84,
+      "end": 79.22,
+      "camera": "craneUp",
+      "from": [
+        -0.19999999999999996,
+        0.8,
+        5.8
+      ],
+      "to": [
+        -0.6,
+        2.7,
+        5.8
+      ],
+      "target": "robo",
+      "fov": 40
+    },
+    {
+      "start": 79.22,
+      "end": 82.25,
+      "camera": "orbit",
+      "from": [
+        0.6000000000000001,
+        1.5750000000000002,
+        4.6
+      ],
+      "target": "robo",
+      "degrees": 42,
+      "fov": 38
+    },
+    {
+      "start": 82.25,
+      "end": 85.24,
+      "camera": "craneUp",
+      "from": [
+        0.19999999999999996,
+        0.8,
+        5.5
+      ],
+      "to": [
+        0.6,
+        2.7,
+        5.5
+      ],
+      "target": "kid",
+      "fov": 40
+    },
+    {
+      "start": 85.24,
+      "end": 88.23,
+      "camera": "dolly",
+      "from": [
+        3.4,
+        1.3,
+        5.2
+      ],
+      "to": [
+        -1.4,
+        1.6,
+        5.2
+      ],
+      "target": "kid",
+      "ease": "linear",
+      "fov": 42,
+      "shake": 0.2
+    }
+  ],
+  "captions": [
+    {
+      "start": 0.395,
+      "end": 1.925,
+      "text": "Der Nikolaus war zwei Männer.",
+      "words": [
+        {
+          "start": 0.395,
+          "end": 0.509,
+          "text": "Der"
+        },
+        {
+          "start": 0.52,
+          "end": 0.998,
+          "text": "Nikolaus"
+        },
+        {
+          "start": 1.009,
+          "end": 1.168,
+          "text": "war"
+        },
+        {
+          "start": 1.18,
+          "end": 1.384,
+          "text": "zwei"
+        },
+        {
+          "start": 1.395,
+          "end": 1.805,
+          "text": "Männer."
+        }
+      ],
+      "speaker": "robo"
+    },
+    {
+      "start": 2.945,
+      "end": 3.725,
+      "text": "Wie bitte?",
+      "words": [
+        {
+          "start": 2.945,
+          "end": 3.184,
+          "text": "Wie"
+        },
+        {
+          "start": 3.195,
+          "end": 3.605,
+          "text": "bitte?"
+        }
+      ],
+      "speaker": "kid"
+    },
+    {
+      "start": 4.395,
+      "end": 5.879,
+      "text": "Es gibt doch nur einen!",
+      "words": [
+        {
+          "start": 4.395,
+          "end": 4.577,
+          "text": "Es"
+        },
+        {
+          "start": 4.589,
+          "end": 4.827,
+          "text": "gibt"
+        },
+        {
+          "start": 4.839,
+          "end": 5.043,
+          "text": "doch"
+        },
+        {
+          "start": 5.055,
+          "end": 5.282,
+          "text": "nur"
+        },
+        {
+          "start": 5.293,
+          "end": 5.759,
+          "text": "einen!"
+        }
+      ],
+      "speaker": "kid"
+    },
+    {
+      "start": 6.895,
+      "end": 7.89,
+      "text": "Vermutlich nicht.",
+      "words": [
+        {
+          "start": 6.895,
+          "end": 7.407,
+          "text": "Vermutlich"
+        },
+        {
+          "start": 7.418,
+          "end": 7.77,
+          "text": "nicht."
+        }
+      ],
+      "speaker": "robo"
+    },
+    {
+      "start": 8.561,
+      "end": 10.42,
+      "text": "Am sechsten Dezember feiern wir ihn,",
+      "words": [
+        {
+          "start": 8.561,
+          "end": 8.755,
+          "text": "Am"
+        },
+        {
+          "start": 8.766,
+          "end": 9.141,
+          "text": "sechsten"
+        },
+        {
+          "start": 9.152,
+          "end": 9.618,
+          "text": "Dezember"
+        },
+        {
+          "start": 9.63,
+          "end": 9.902,
+          "text": "feiern"
+        },
+        {
+          "start": 9.914,
+          "end": 10.05,
+          "text": "wir"
+        },
+        {
+          "start": 10.061,
+          "end": 10.3,
+          "text": "ihn,"
+        }
+      ],
+      "speaker": "robo"
+    },
+    {
+      "start": 10.516,
+      "end": 11.59,
+      "text": "aber wen genau?",
+      "words": [
+        {
+          "start": 10.516,
+          "end": 10.732,
+          "text": "aber"
+        },
+        {
+          "start": 10.743,
+          "end": 10.97,
+          "text": "wen"
+        },
+        {
+          "start": 10.982,
+          "end": 11.47,
+          "text": "genau?"
+        }
+      ],
+      "speaker": "robo"
+    },
+    {
+      "start": 12.615,
+      "end": 13.959,
+      "text": "Am Ende weißt du, woher die",
+      "words": [
+        {
+          "start": 12.615,
+          "end": 12.763,
+          "text": "Am"
+        },
+        {
+          "start": 12.775,
+          "end": 13.002,
+          "text": "Ende"
+        },
+        {
+          "start": 13.013,
+          "end": 13.24,
+          "text": "weißt"
+        },
+        {
+          "start": 13.252,
+          "end": 13.422,
+          "text": "du,"
+        },
+        {
+          "start": 13.559,
+          "end": 13.843,
+          "text": "woher"
+        },
+        {
+          "start": 13.854,
+          "end": 13.968,
+          "text": "die"
+        }
+      ],
+      "speaker": "robo"
+    },
+    {
+      "start": 13.979,
+      "end": 15.531,
+      "text": "Legende mit den Schuhen kommt.",
+      "words": [
+        {
+          "start": 13.979,
+          "end": 14.411,
+          "text": "Legende"
+        },
+        {
+          "start": 14.422,
+          "end": 14.559,
+          "text": "mit"
+        },
+        {
+          "start": 14.57,
+          "end": 14.729,
+          "text": "den"
+        },
+        {
+          "start": 14.74,
+          "end": 15.025,
+          "text": "Schuhen"
+        },
+        {
+          "start": 15.036,
+          "end": 15.411,
+          "text": "kommt."
+        }
+      ],
+      "speaker": "robo"
+    },
+    {
+      "start": 16.565,
+      "end": 17.17,
+      "text": "Der erste:",
+      "words": [
+        {
+          "start": 16.565,
+          "end": 16.702,
+          "text": "Der"
+        },
+        {
+          "start": 16.713,
+          "end": 17.077,
+          "text": "erste:"
+        }
+      ],
+      "speaker": "robo"
+    },
+    {
+      "start": 17.19,
+      "end": 18.47,
+      "text": "Nikolaus von Myra.",
+      "words": [
+        {
+          "start": 17.19,
+          "end": 17.702,
+          "text": "Nikolaus"
+        },
+        {
+          "start": 17.713,
+          "end": 17.884,
+          "text": "von"
+        },
+        {
+          "start": 17.895,
+          "end": 18.35,
+          "text": "Myra."
+        }
+      ],
+      "speaker": "robo"
+    },
+    {
+      "start": 19.129,
+      "end": 20.734,
+      "text": "Bischof in der heutigen Südtürkei,",
+      "words": [
+        {
+          "start": 19.129,
+          "end": 19.504,
+          "text": "Bischof"
+        },
+        {
+          "start": 19.515,
+          "end": 19.606,
+          "text": "in"
+        },
+        {
+          "start": 19.618,
+          "end": 19.731,
+          "text": "der"
+        },
+        {
+          "start": 19.743,
+          "end": 20.106,
+          "text": "heutigen"
+        },
+        {
+          "start": 20.118,
+          "end": 20.663,
+          "text": "Südtürkei,"
+        }
+      ],
+      "speaker": "robo"
+    },
+    {
+      "start": 20.754,
+      "end": 21.829,
+      "text": "viertes Jahrhundert.",
+      "words": [
+        {
+          "start": 20.754,
+          "end": 21.129,
+          "text": "viertes"
+        },
+        {
+          "start": 21.14,
+          "end": 21.709,
+          "text": "Jahrhundert."
+        }
+      ],
+      "speaker": "robo"
+    },
+    {
+      "start": 23.115,
+      "end": 24.743,
+      "text": "Von ihm gibt es nichts Schriftliches",
+      "words": [
+        {
+          "start": 23.115,
+          "end": 23.388,
+          "text": "Von"
+        },
+        {
+          "start": 23.4,
+          "end": 23.547,
+          "text": "ihm"
+        },
+        {
+          "start": 23.559,
+          "end": 23.74,
+          "text": "gibt"
+        },
+        {
+          "start": 23.752,
+          "end": 23.865,
+          "text": "es"
+        },
+        {
+          "start": 23.877,
+          "end": 24.115,
+          "text": "nichts"
+        },
+        {
+          "start": 24.127,
+          "end": 24.752,
+          "text": "Schriftliches"
+        }
+      ],
+      "speaker": "robo"
+    },
+    {
+      "start": 24.763,
+      "end": 25.701,
+      "text": "aus seiner Zeit.",
+      "words": [
+        {
+          "start": 24.763,
+          "end": 24.9,
+          "text": "aus"
+        },
+        {
+          "start": 24.911,
+          "end": 25.161,
+          "text": "seiner"
+        },
+        {
+          "start": 25.172,
+          "end": 25.581,
+          "text": "Zeit."
+        }
+      ],
+      "speaker": "robo"
+    },
+    {
+      "start": 26.725,
+      "end": 28.482,
+      "text": "Dann kommt ein zweiter Nikolaus.",
+      "words": [
+        {
+          "start": 26.725,
+          "end": 26.964,
+          "text": "Dann"
+        },
+        {
+          "start": 26.975,
+          "end": 27.225,
+          "text": "kommt"
+        },
+        {
+          "start": 27.237,
+          "end": 27.373,
+          "text": "ein"
+        },
+        {
+          "start": 27.385,
+          "end": 27.748,
+          "text": "zweiter"
+        },
+        {
+          "start": 27.76,
+          "end": 28.362,
+          "text": "Nikolaus."
+        }
+      ],
+      "speaker": "robo"
+    },
+    {
+      "start": 29.141,
+      "end": 30.53,
+      "text": "Auch aus der Gegend, zwei",
+      "words": [
+        {
+          "start": 29.141,
+          "end": 29.403,
+          "text": "Auch"
+        },
+        {
+          "start": 29.414,
+          "end": 29.573,
+          "text": "aus"
+        },
+        {
+          "start": 29.585,
+          "end": 29.732,
+          "text": "der"
+        },
+        {
+          "start": 29.744,
+          "end": 30.107,
+          "text": "Gegend,"
+        },
+        {
+          "start": 30.3,
+          "end": 30.539,
+          "text": "zwei"
+        }
+      ],
+      "speaker": "robo"
+    },
+    {
+      "start": 30.55,
+      "end": 31.705,
+      "text": "Jahrhunderte später.",
+      "words": [
+        {
+          "start": 30.55,
+          "end": 31.073,
+          "text": "Jahrhunderte"
+        },
+        {
+          "start": 31.085,
+          "end": 31.585,
+          "text": "später."
+        }
+      ],
+      "speaker": "robo"
+    },
+    {
+      "start": 32.735,
+      "end": 34.568,
+      "text": "Nikolaus von Sion, in der heutigen",
+      "words": [
+        {
+          "start": 32.735,
+          "end": 33.281,
+          "text": "Nikolaus"
+        },
+        {
+          "start": 33.292,
+          "end": 33.474,
+          "text": "von"
+        },
+        {
+          "start": 33.485,
+          "end": 33.86,
+          "text": "Sion,"
+        },
+        {
+          "start": 34.02,
+          "end": 34.076,
+          "text": "in"
+        },
+        {
+          "start": 34.088,
+          "end": 34.19,
+          "text": "der"
+        },
+        {
+          "start": 34.201,
+          "end": 34.576,
+          "text": "heutigen"
+        }
+      ],
+      "speaker": "robo"
+    },
+    {
+      "start": 34.588,
+      "end": 35.776,
+      "text": "Provinz Antalya.",
+      "words": [
+        {
+          "start": 34.588,
+          "end": 35.008,
+          "text": "Provinz"
+        },
+        {
+          "start": 35.02,
+          "end": 35.656,
+          "text": "Antalya."
+        }
+      ],
+      "speaker": "robo"
+    },
+    {
+      "start": 36.805,
+      "end": 39.875,
+      "text": "Moment. Zwei Männer, ein Name?",
+      "words": [
+        {
+          "start": 36.805,
+          "end": 37.374,
+          "text": "Moment."
+        },
+        {
+          "start": 38.142,
+          "end": 38.46,
+          "text": "Zwei"
+        },
+        {
+          "start": 38.471,
+          "end": 38.846,
+          "text": "Männer,"
+        },
+        {
+          "start": 39.13,
+          "end": 39.29,
+          "text": "ein"
+        },
+        {
+          "start": 39.301,
+          "end": 39.755,
+          "text": "Name?"
+        }
+      ],
+      "speaker": "kid"
+    },
+    {
+      "start": 40.915,
+      "end": 42.293,
+      "text": "Nur über den zweiten gibt es",
+      "words": [
+        {
+          "start": 40.915,
+          "end": 41.165,
+          "text": "Nur"
+        },
+        {
+          "start": 41.177,
+          "end": 41.347,
+          "text": "über"
+        },
+        {
+          "start": 41.359,
+          "end": 41.529,
+          "text": "den"
+        },
+        {
+          "start": 41.54,
+          "end": 41.972,
+          "text": "zweiten"
+        },
+        {
+          "start": 41.984,
+          "end": 42.165,
+          "text": "gibt"
+        },
+        {
+          "start": 42.177,
+          "end": 42.302,
+          "text": "es"
+        }
+      ],
+      "speaker": "robo"
+    },
+    {
+      "start": 42.313,
+      "end": 43.808,
+      "text": "eine Biografie aus der Zeit.",
+      "words": [
+        {
+          "start": 42.313,
+          "end": 42.484,
+          "text": "eine"
+        },
+        {
+          "start": 42.495,
+          "end": 42.995,
+          "text": "Biografie"
+        },
+        {
+          "start": 43.006,
+          "end": 43.131,
+          "text": "aus"
+        },
+        {
+          "start": 43.143,
+          "end": 43.279,
+          "text": "der"
+        },
+        {
+          "start": 43.29,
+          "end": 43.688,
+          "text": "Zeit."
+        }
+      ],
+      "speaker": "robo"
+    },
+    {
+      "start": 44.468,
+      "end": 45.338,
+      "text": "Mit Wundern.",
+      "words": [
+        {
+          "start": 44.468,
+          "end": 44.672,
+          "text": "Mit"
+        },
+        {
+          "start": 44.684,
+          "end": 45.218,
+          "text": "Wundern."
+        }
+      ],
+      "speaker": "robo"
+    },
+    {
+      "start": 46.345,
+      "end": 48.113,
+      "text": "Der aus Myra war aber bekannter.",
+      "words": [
+        {
+          "start": 46.345,
+          "end": 46.493,
+          "text": "Der"
+        },
+        {
+          "start": 46.505,
+          "end": 46.698,
+          "text": "aus"
+        },
+        {
+          "start": 46.709,
+          "end": 47.05,
+          "text": "Myra"
+        },
+        {
+          "start": 47.061,
+          "end": 47.243,
+          "text": "war"
+        },
+        {
+          "start": 47.255,
+          "end": 47.414,
+          "text": "aber"
+        },
+        {
+          "start": 47.425,
+          "end": 47.993,
+          "text": "bekannter."
+        }
+      ],
+      "speaker": "robo"
+    },
+    {
+      "start": 49.135,
+      "end": 49.869,
+      "text": "Und dann?",
+      "words": [
+        {
+          "start": 49.135,
+          "end": 49.385,
+          "text": "Und"
+        },
+        {
+          "start": 49.397,
+          "end": 49.749,
+          "text": "dann?"
+        }
+      ],
+      "speaker": "kid"
+    },
+    {
+      "start": 51.255,
+      "end": 52.61,
+      "text": "Die Wunder des Mannes aus Sion",
+      "words": [
+        {
+          "start": 51.255,
+          "end": 51.369,
+          "text": "Die"
+        },
+        {
+          "start": 51.38,
+          "end": 51.619,
+          "text": "Wunder"
+        },
+        {
+          "start": 51.63,
+          "end": 51.778,
+          "text": "des"
+        },
+        {
+          "start": 51.79,
+          "end": 52.085,
+          "text": "Mannes"
+        },
+        {
+          "start": 52.096,
+          "end": 52.278,
+          "text": "aus"
+        },
+        {
+          "start": 52.29,
+          "end": 52.619,
+          "text": "Sion"
+        }
+      ],
+      "speaker": "robo"
+    },
+    {
+      "start": 52.63,
+      "end": 54.944,
+      "text": "wurden wohl dem Bischof von Myra zugeschrieben.",
+      "words": [
+        {
+          "start": 52.63,
+          "end": 52.88,
+          "text": "wurden"
+        },
+        {
+          "start": 52.892,
+          "end": 53.051,
+          "text": "wohl"
+        },
+        {
+          "start": 53.062,
+          "end": 53.187,
+          "text": "dem"
+        },
+        {
+          "start": 53.199,
+          "end": 53.54,
+          "text": "Bischof"
+        },
+        {
+          "start": 53.551,
+          "end": 53.744,
+          "text": "von"
+        },
+        {
+          "start": 53.755,
+          "end": 54.04,
+          "text": "Myra"
+        },
+        {
+          "start": 54.051,
+          "end": 54.824,
+          "text": "zugeschrieben."
+        }
+      ],
+      "speaker": "robo"
+    },
+    {
+      "start": 56.115,
+      "end": 57.133,
+      "text": "Forscher vermuten:",
+      "words": [
+        {
+          "start": 56.115,
+          "end": 56.513,
+          "text": "Forscher"
+        },
+        {
+          "start": 56.525,
+          "end": 57.013,
+          "text": "vermuten:"
+        }
+      ],
+      "speaker": "robo"
+    },
+    {
+      "start": 57.218,
+      "end": 58.94,
+      "text": "Die zwei Geschichten wurden zu einer.",
+      "words": [
+        {
+          "start": 57.218,
+          "end": 57.331,
+          "text": "Die"
+        },
+        {
+          "start": 57.343,
+          "end": 57.581,
+          "text": "zwei"
+        },
+        {
+          "start": 57.593,
+          "end": 58.081,
+          "text": "Geschichten"
+        },
+        {
+          "start": 58.093,
+          "end": 58.331,
+          "text": "wurden"
+        },
+        {
+          "start": 58.343,
+          "end": 58.479,
+          "text": "zu"
+        },
+        {
+          "start": 58.49,
+          "end": 58.82,
+          "text": "einer."
+        }
+      ],
+      "speaker": "robo"
+    },
+    {
+      "start": 59.965,
+      "end": 61.32,
+      "text": "Und die Sache mit dem Gold",
+      "words": [
+        {
+          "start": 59.965,
+          "end": 60.215,
+          "text": "Und"
+        },
+        {
+          "start": 60.227,
+          "end": 60.352,
+          "text": "die"
+        },
+        {
+          "start": 60.363,
+          "end": 60.704,
+          "text": "Sache"
+        },
+        {
+          "start": 60.715,
+          "end": 60.852,
+          "text": "mit"
+        },
+        {
+          "start": 60.863,
+          "end": 61.022,
+          "text": "dem"
+        },
+        {
+          "start": 61.034,
+          "end": 61.329,
+          "text": "Gold"
+        }
+      ],
+      "speaker": "kid"
+    },
+    {
+      "start": 61.34,
+      "end": 62.517,
+      "text": "für arme Mädchen?",
+      "words": [
+        {
+          "start": 61.34,
+          "end": 61.522,
+          "text": "für"
+        },
+        {
+          "start": 61.534,
+          "end": 61.818,
+          "text": "arme"
+        },
+        {
+          "start": 61.829,
+          "end": 62.397,
+          "text": "Mädchen?"
+        }
+      ],
+      "speaker": "kid"
+    },
+    {
+      "start": 63.525,
+      "end": 64.645,
+      "text": "Die Legende sagt:",
+      "words": [
+        {
+          "start": 63.525,
+          "end": 63.719,
+          "text": "Die"
+        },
+        {
+          "start": 63.73,
+          "end": 64.139,
+          "text": "Legende"
+        },
+        {
+          "start": 64.15,
+          "end": 64.525,
+          "text": "sagt:"
+        }
+      ],
+      "speaker": "robo"
+    },
+    {
+      "start": 64.753,
+      "end": 66.562,
+      "text": "Der Nikolaus versteckte Gold im Haus",
+      "words": [
+        {
+          "start": 64.753,
+          "end": 64.9,
+          "text": "Der"
+        },
+        {
+          "start": 64.912,
+          "end": 65.366,
+          "text": "Nikolaus"
+        },
+        {
+          "start": 65.378,
+          "end": 65.855,
+          "text": "versteckte"
+        },
+        {
+          "start": 65.866,
+          "end": 66.15,
+          "text": "Gold"
+        },
+        {
+          "start": 66.162,
+          "end": 66.275,
+          "text": "im"
+        },
+        {
+          "start": 66.287,
+          "end": 66.571,
+          "text": "Haus"
+        }
+      ],
+      "speaker": "robo"
+    },
+    {
+      "start": 66.582,
+      "end": 68.407,
+      "text": "ihres Vaters, als Mitgift.",
+      "words": [
+        {
+          "start": 66.582,
+          "end": 66.866,
+          "text": "ihres"
+        },
+        {
+          "start": 66.878,
+          "end": 67.344,
+          "text": "Vaters,"
+        },
+        {
+          "start": 67.525,
+          "end": 67.741,
+          "text": "als"
+        },
+        {
+          "start": 67.753,
+          "end": 68.287,
+          "text": "Mitgift."
+        }
+      ],
+      "speaker": "robo"
+    },
+    {
+      "start": 69.415,
+      "end": 70.979,
+      "text": "Daraus soll der Brauch stammen.",
+      "words": [
+        {
+          "start": 69.415,
+          "end": 69.813,
+          "text": "Daraus"
+        },
+        {
+          "start": 69.825,
+          "end": 70.006,
+          "text": "soll"
+        },
+        {
+          "start": 70.018,
+          "end": 70.143,
+          "text": "der"
+        },
+        {
+          "start": 70.154,
+          "end": 70.381,
+          "text": "Brauch"
+        },
+        {
+          "start": 70.393,
+          "end": 70.859,
+          "text": "stammen."
+        }
+      ],
+      "speaker": "robo"
+    },
+    {
+      "start": 71.638,
+      "end": 73.633,
+      "text": "Kinder finden Geschenke in ihren Schuhen.",
+      "words": [
+        {
+          "start": 71.638,
+          "end": 71.979,
+          "text": "Kinder"
+        },
+        {
+          "start": 71.99,
+          "end": 72.309,
+          "text": "finden"
+        },
+        {
+          "start": 72.32,
+          "end": 72.763,
+          "text": "Geschenke"
+        },
+        {
+          "start": 72.775,
+          "end": 72.888,
+          "text": "in"
+        },
+        {
+          "start": 72.9,
+          "end": 73.115,
+          "text": "ihren"
+        },
+        {
+          "start": 73.127,
+          "end": 73.513,
+          "text": "Schuhen."
+        }
+      ],
+      "speaker": "robo"
+    },
+    {
+      "start": 74.655,
+      "end": 76.26,
+      "text": "Der sechste Dezember gilt als",
+      "words": [
+        {
+          "start": 74.655,
+          "end": 74.928,
+          "text": "Der"
+        },
+        {
+          "start": 74.94,
+          "end": 75.269,
+          "text": "sechste"
+        },
+        {
+          "start": 75.28,
+          "end": 75.78,
+          "text": "Dezember"
+        },
+        {
+          "start": 75.792,
+          "end": 76.065,
+          "text": "gilt"
+        },
+        {
+          "start": 76.076,
+          "end": 76.269,
+          "text": "als"
+        }
+      ],
+      "speaker": "robo"
+    },
+    {
+      "start": 76.28,
+      "end": 78.355,
+      "text": "Todestag des Nikolaus von Myra.",
+      "words": [
+        {
+          "start": 76.28,
+          "end": 76.837,
+          "text": "Todestag"
+        },
+        {
+          "start": 76.849,
+          "end": 77.053,
+          "text": "des"
+        },
+        {
+          "start": 77.065,
+          "end": 77.542,
+          "text": "Nikolaus"
+        },
+        {
+          "start": 77.553,
+          "end": 77.746,
+          "text": "von"
+        },
+        {
+          "start": 77.758,
+          "end": 78.235,
+          "text": "Myra."
+        }
+      ],
+      "speaker": "robo"
+    },
+    {
+      "start": 79.415,
+      "end": 81.433,
+      "text": "Der Nikolaus war vermutlich zwei Männer.",
+      "words": [
+        {
+          "start": 79.415,
+          "end": 79.54,
+          "text": "Der"
+        },
+        {
+          "start": 79.552,
+          "end": 80.052,
+          "text": "Nikolaus"
+        },
+        {
+          "start": 80.063,
+          "end": 80.222,
+          "text": "war"
+        },
+        {
+          "start": 80.234,
+          "end": 80.688,
+          "text": "vermutlich"
+        },
+        {
+          "start": 80.7,
+          "end": 80.915,
+          "text": "zwei"
+        },
+        {
+          "start": 80.927,
+          "end": 81.313,
+          "text": "Männer."
+        }
+      ],
+      "speaker": "robo"
+    },
+    {
+      "start": 82.445,
+      "end": 84.531,
+      "text": "Wurde dir mal etwas zugeschrieben,",
+      "words": [
+        {
+          "start": 82.445,
+          "end": 82.798,
+          "text": "Wurde"
+        },
+        {
+          "start": 82.809,
+          "end": 82.991,
+          "text": "dir"
+        },
+        {
+          "start": 83.002,
+          "end": 83.275,
+          "text": "mal"
+        },
+        {
+          "start": 83.286,
+          "end": 83.639,
+          "text": "etwas"
+        },
+        {
+          "start": 83.65,
+          "end": 84.411,
+          "text": "zugeschrieben,"
+        }
+      ],
+      "speaker": "kid"
+    },
+    {
+      "start": 84.605,
+      "end": 86.35,
+      "text": "das ein anderer geleistet hat?",
+      "words": [
+        {
+          "start": 84.605,
+          "end": 84.786,
+          "text": "das"
+        },
+        {
+          "start": 84.798,
+          "end": 84.968,
+          "text": "ein"
+        },
+        {
+          "start": 84.98,
+          "end": 85.423,
+          "text": "anderer"
+        },
+        {
+          "start": 85.434,
+          "end": 85.945,
+          "text": "geleistet"
+        },
+        {
+          "start": 85.957,
+          "end": 86.23,
+          "text": "hat?"
+        }
+      ],
+      "speaker": "kid"
+    }
+  ],
+  "particles": [
+    {
+      "type": "sparkles",
+      "start": 55.92,
+      "end": 59.92,
+      "origin": [
+        -1,
+        2.3100000000000005,
+        0.6
+      ],
+      "count": 80
+    },
+    {
+      "type": "sparkles",
+      "start": 63.33,
+      "end": 67.33,
+      "origin": [
+        -1,
+        2.3100000000000005,
+        0.6
+      ],
+      "count": 80
+    },
+    {
+      "type": "snow",
+      "start": 0,
+      "end": 88.23,
+      "origin": [
+        0,
+        0,
+        0.15
+      ],
+      "count": 80
+    }
+  ],
+  "audio": {
+    "voiceover": "audio/vo.mp3",
+    "voiceoverSpeaker": "kid",
+    "music": "../../assets/music/mystery-drift.mp3",
+    "musicVolume": 0.16,
+    "sfx": [
+      {
+        "t": 0.05,
+        "type": "hit",
+        "gain": 0.9
+      },
+      {
+        "t": 6.58,
+        "type": "whoosh",
+        "gain": 0.3
+      },
+      {
+        "t": 16.17,
+        "type": "whoosh",
+        "gain": 0.8
+      },
+      {
+        "t": 26.41,
+        "type": "whoosh",
+        "gain": 0.3
+      },
+      {
+        "t": 36.41,
+        "type": "whoosh",
+        "gain": 0.9
+      },
+      {
+        "t": 36.61,
+        "type": "hit",
+        "gain": 0.6
+      },
+      {
+        "t": 46.03,
+        "type": "whoosh",
+        "gain": 0.3
+      },
+      {
+        "t": 53.37,
+        "type": "whoosh",
+        "gain": 0.3
+      },
+      {
+        "t": 54.32,
+        "type": "riser",
+        "gain": 0.7
+      },
+      {
+        "t": 55.92,
+        "type": "hit",
+        "gain": 0.85
+      },
+      {
+        "t": 56.02,
+        "type": "ding",
+        "gain": 0.5
+      },
+      {
+        "t": 59.57,
+        "type": "whoosh",
+        "gain": 0.8
+      },
+      {
+        "t": 61.73,
+        "type": "riser",
+        "gain": 0.7
+      },
+      {
+        "t": 63.21,
+        "type": "whoosh",
+        "gain": 0.3
+      },
+      {
+        "t": 63.33,
+        "type": "hit",
+        "gain": 0.85
+      },
+      {
+        "t": 63.43,
+        "type": "ding",
+        "gain": 0.5
+      },
+      {
+        "t": 71.72,
+        "type": "whoosh",
+        "gain": 0.3
+      },
+      {
+        "t": 79.1,
+        "type": "whoosh",
+        "gain": 0.3
+      }
+    ],
+    "sfxVolume": 0.5,
+    "speakerTracks": {
+      "kid": "audio/vo-kid.mp3",
+      "robo": "audio/vo-robo.mp3"
+    }
+  },
+  "meta": {
+    "loop": true,
+    "cta": "Wurde dir mal etwas zugeschrieben, das ein anderer geleistet hat?",
+    "formula": "Widerspruch",
+    "topic": "Die Figur des heiligen Nikolaus ist vermutlich aus zwei Männern namens Nikolaus verschmolzen: Nikolaus von Myra (4. Jh.) und Nikolaus von Sion (6. Jh.)."
+  }
+}

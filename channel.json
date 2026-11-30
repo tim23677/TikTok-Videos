@@ -5,7 +5,7 @@
   "audience": "Neugierige Menschen zwischen 16 und 35 im deutschsprachigen Raum",
   "tone": "Lebendig, überraschend und klar. Kurze Sätze. Kein Fachjargon ohne Erklärung. Nie belehrend.",
   "series": "Robo erklärt",
-  "length": { "minSeconds": 60, "maxSeconds": 100, "wordsPerSecond": 2.6, "targetWords": [170, 250] },
+  "length": { "minSeconds": 60, "maxSeconds": 100, "wordsPerSecond": 2.1, "targetWords": [125, 180] },
   "cast": [
     {
       "id": "robo", "preset": "robo", "role": "Gastgeber, erklärt und erzählt", "voice": "de-DE-ChristophNeural", "pitch": "+0Hz",
