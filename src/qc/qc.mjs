@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Qualitätsprüfung vor dem Posten: Format, Länge, Lautheit, schwarze Frames, Stillstand im Hook.
-// Aufruf: node src/qc/qc.mjs output/<name>.mp4 [--scene projects/<name>/scene.json]
+// Aufruf: node src/qc/qc.mjs videos/<name>.mp4 [--scene projects/<name>/scene.json]
 //         [--min 20 --max 45] [--json]
 // Exit-Code 1, wenn eine Prüfung FAIL ergibt.
 

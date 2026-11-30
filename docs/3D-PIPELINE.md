@@ -13,7 +13,7 @@ npm run make -- projects/2026-11-30-beispiel-neon-roboter --preview   # 0.35-fac
 npm run make -- projects/2026-11-30-beispiel-neon-roboter             # Vollauflösung plus Qualitätsprüfung
 ```
 
-Das Video liegt danach in `output/<projektname>.mp4`. Windows-Einrichtung: `powershell -ExecutionPolicy Bypass -File scripts\setup-3d.ps1`.
+Das Video liegt danach in `videos/<projektname>.mp4` und wird mit ins Repo committet (Zwischendateien und Standbilder liegen in `output/`, nicht versioniert). Jedes Video ist rund 20 MB groß, das Repo wächst entsprechend. GitHub lehnt einzelne Dateien über 100 MB ab. Windows-Einrichtung: `powershell -ExecutionPolicy Bypass -File scripts\setup-3d.ps1`.
 
 Gemessen auf einem Laptop mit Intel UHD Graphics (GPU-WebGL über Edge): 24 Sekunden in 1080x1920 brauchen etwa 2,5 Minuten, die Vorschau etwa 20 Sekunden. Ohne GPU fällt der Renderer automatisch auf Software-Rendering zurück und ist dann deutlich langsamer (nicht gemessen). In Claude Code Web ist die Pipeline noch nicht getestet. `npm run doctor` zeigt dort, ob ein Browser mit WebGL vorhanden ist.
 
@@ -27,7 +27,7 @@ Gemessen auf einem Laptop mit Intel UHD Graphics (GPU-WebGL über Edge): 24 Seku
 4. `scene.json` schreiben (Referenz unten). Prüfen mit `npm run validate -- projects/<name>`.
 5. Einzelne Momente ansehen: `npm run render -- projects/<name> --still 7.5 --scale 0.5` schreibt ein PNG nach `output/`.
 6. Vorschau: `npm run make -- projects/<name> --preview`. Danach Vollauflösung: `npm run make -- projects/<name>`.
-7. Die Qualitätsprüfung läuft automatisch am Ende und kann einzeln aufgerufen werden: `npm run qc -- output/<name>.mp4 --scene projects/<name>/scene.json`.
+7. Die Qualitätsprüfung läuft automatisch am Ende und kann einzeln aufgerufen werden: `npm run qc -- videos/<name>.mp4 --scene projects/<name>/scene.json`.
 8. Posten nur nach ausdrücklicher Freigabe, siehe CLAUDE.md.
 
 ## scene.json

@@ -16,7 +16,7 @@ Die vollständige Referenz steht in `docs/3D-PIPELINE.md`. Lies sie, bevor du ei
 5. `scene.json` schreiben. Jeden Shot an die Beats anpassen. `npm run validate -- projects/<name>`.
 6. Vor dem vollen Render Standbilder an den Schlüsselstellen ansehen: `npm run render -- projects/<name> --still <Sekunde> --scale 0.4`, dann die PNG-Datei aus `output/` öffnen. Prüfen: Figuren nicht am Rand abgeschnitten, Hook und Untertitel verdecken keine Gesichter, Licht nicht überbelichtet.
 7. `npm run make -- projects/<name> --preview`, danach `npm run make -- projects/<name>`. Der zweite Aufruf rendert in voller Auflösung und führt die Qualitätsprüfung aus.
-8. Das Ergebnis dem Nutzer zeigen (Pfad, QC-Ergebnis, Warnungen). Posten nie ohne ausdrückliche Freigabe im aktuellen Chat.
+8. Das Ergebnis liegt in `videos/<name>.mp4`. Bei bestandener Qualitätsprüfung (kein FAIL) `videos/<name>.mp4` und den Projektordner committen und auf `main` pushen, damit das Video im GitHub-Repo liegt. Das Repo ist öffentlich, das dem Nutzer in der Antwort sagen. Dem Nutzer Pfad, QC-Ergebnis und Warnungen zeigen. Posten auf TikTok nie ohne ausdrückliche Freigabe im aktuellen Chat.
 
 ## Regeln
 

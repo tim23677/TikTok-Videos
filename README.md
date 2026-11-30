@@ -31,4 +31,4 @@ Hinweis zu Skill-Medien: Die .gitignore schließt MP4, MOV, WAV und MP3 aus. Dad
 
 Lokale Werkzeuge einrichten: bash scripts/setup-dev-env.sh installiert yt-dlp, Node 24, whisper.cpp mit Modell, whisper-ctranslate2, die Python-Umgebung .venv (moviepy, edge-tts, kokoro-onnx) und schreibt scripts/env.sh. Danach source scripts/env.sh ausführen, bevor claude gestartet wird.
 
-Der Ablauf pro Video und die Regeln stehen in CLAUDE.md. Fertige Videos landen in output/ und werden nicht versioniert, der Ordner wird bei Bedarf mit mkdir output angelegt.
+Der Ablauf pro Video und die Regeln stehen in CLAUDE.md. Fertige Videos landen in videos/ und werden mit ins Repo committet. Zwischendateien und Standbilder liegen in output/ und werden nicht versioniert.

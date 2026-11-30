@@ -18,6 +18,9 @@ __pycache__/
 *.mov
 *.wav
 *.mp3
+# Fertige Videos werden bewusst versioniert
+!videos/
+!videos/*.mp4
 !assets/music/
 !assets/music/**/*.wav
 !assets/music/**/*.mp3

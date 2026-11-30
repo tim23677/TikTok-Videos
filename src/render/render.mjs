@@ -196,7 +196,10 @@ export async function renderProject(argv) {
     enc.stdin.end();
     await encDone;
 
-    const finalPath = opts.out ? path.resolve(opts.out) : path.join(outDir, `${name}.mp4`);
+    // Fertige Videos liegen versioniert in videos/, Zwischendateien und Standbilder in output/ (nicht versioniert).
+    const videosDir = path.join(ROOT, 'videos');
+    fs.mkdirSync(videosDir, { recursive: true });
+    const finalPath = opts.out ? path.resolve(opts.out) : path.join(videosDir, `${name}.mp4`);
     const muxArgs = ['-i', videoTmp];
     if (audio) muxArgs.push('-i', audio.path, '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-shortest');
     else muxArgs.push('-c:v', 'copy', '-an');
@@ -208,7 +211,7 @@ export async function renderProject(argv) {
       renderer: launched.info.renderer, software: launched.info.software,
       renderSeconds: Math.round((Date.now() - t0) / 100) / 10, silentAudio: audio ? audio.silent : null,
     };
-    fs.writeFileSync(finalPath.replace(/\.mp4$/, '.render.json'), JSON.stringify(stats, null, 2));
+    fs.writeFileSync(path.join(outDir, `${name}.render.json`), JSON.stringify(stats, null, 2)); // enthält lokale Pfade, bleibt in output/
     log(`Fertig: ${finalPath} (${fmtSeconds(stats.renderSeconds)})`);
     return stats;
   } finally {

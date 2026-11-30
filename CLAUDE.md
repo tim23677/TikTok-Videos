@@ -10,7 +10,7 @@ Das Zielformat ist MP4 (H.264, AAC), 1080x1920, 9:16, 30 fps, 20 bis 45 Sekunden
 
 ## Ordnerstruktur
 
-Jedes Video bekommt einen Ordner projects/JJJJ-MM-TT-thema/ mit script.md, assets/ und notes.md. Wiederverwendbare Dateien (Logos, Schriften, Musik) liegen in assets/, Musik in assets/music/. Fertige Videos landen in output/ (nicht versioniert). Externe Tools liegen in tools/.
+Jedes Video bekommt einen Ordner projects/JJJJ-MM-TT-thema/ mit script.md, assets/ und notes.md. Wiederverwendbare Dateien (Logos, Schriften, Musik) liegen in assets/, Musik in assets/music/. Fertige Videos landen in videos/JJJJ-MM-TT-thema.mp4 und liegen immer auch im GitHub-Repo. Zwischendateien und Standbilder liegen in output/ (nicht versioniert). Externe Tools liegen in tools/.
 
 Für 3D-Videos kommen im Projektordner scene.json, beats.json und audio/ (vo.mp3 und captions.json) dazu. Der Code der 3D-Pipeline liegt in src/, die Tests in tests/ (npm test), die Dokumentation in docs/ (3D-PIPELINE.md, SKILL-MAP.md). Die Vorlage ist projects/2026-11-30-beispiel-neon-roboter/.
 
@@ -24,6 +24,7 @@ Das ist der Normalfall für 3D-Animationsvideos. Er braucht kein Blender, keine 
 4. scene.json schreiben und mit npm run validate prüfen. Schlüsselstellen vorher als Standbild ansehen (npm run render -- projects/<name> --still <s> --scale 0.4).
 5. Rendern und prüfen: npm run make -- projects/<name> --preview, dann npm run make -- projects/<name>. Der zweite Aufruf endet mit der Qualitätsprüfung (Format, Lautheit, Hook, schwarze Frames).
 6. Bei FAIL die Ursache beheben und neu rendern. Erst ein Video ohne FAIL zeige ich dir zur Freigabe.
+   Hat ein Video die Qualitätsprüfung ohne FAIL bestanden, committe ich videos/<name>.mp4 zusammen mit dem Projektordner und pushe auf main, damit es im GitHub-Repo liegt. Das ist kein Posten auf TikTok. Das Repo ist öffentlich, das Video ist danach für alle sichtbar. Falls git push nach Zugangsdaten fragt: einmal gh auth setup-git ausführen (setzt voraus, dass gh angemeldet ist).
 7. Posten nur nach meiner ausdrücklichen Freigabe mit dem Skill upload-post. Vorher zeige ich die Datei, Caption, Plattform und Zeit zur Bestätigung.
 
 ## Alternativer Ablauf (Bezahldienste, Faceless-Videos)
