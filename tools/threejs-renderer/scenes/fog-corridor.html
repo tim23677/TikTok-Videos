@@ -1,0 +1,20 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000;overflow:hidden}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","common":"/scenes/_common.js"}}</script></head><body>
+<script type="module">
+import * as THREE from 'three'; import { W, H, rnd, makeRenderer, label } from 'common';
+const renderer = makeRenderer(); const scene = new THREE.Scene(); const cam = new THREE.PerspectiveCamera(60, W / H, 0.1, 80);
+let lamp, P = { color1: '#9fe6ff', color2: '#7a0f1a', bg: '#05060a', title: '', seed: 1 };
+window.__init = (p) => {
+  P = { ...P, ...p }; scene.background = new THREE.Color(P.bg); scene.fog = new THREE.FogExp2(P.bg, 0.075);
+  const wall = new THREE.MeshStandardMaterial({ color: '#2a2a33', roughness: .9 }); const n = 40;
+  for (let i = 0; i < n; i++) { const z = -i * 3;
+    for (const s of [-1, 1]) { const w = new THREE.Mesh(new THREE.BoxGeometry(.6, 5, 2.4), wall); w.position.set(s * 2.6, 2.5, z); scene.add(w); }
+    const beam = new THREE.Mesh(new THREE.BoxGeometry(5.8, .5, 1), wall); beam.position.set(0, 5.1, z); scene.add(beam);
+    if (rnd(i + P.seed * 7) > .72) { const r = new THREE.Mesh(new THREE.BoxGeometry(.3, 3.2, .1), new THREE.MeshBasicMaterial({ color: P.color2 })); r.position.set((rnd(i) > .5 ? 1 : -1) * 2.2, 2, z + 1.2); scene.add(r); } }
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(6, 130), new THREE.MeshStandardMaterial({ color: '#15151b', roughness: .6 })); floor.rotation.x = -Math.PI / 2; floor.position.z = -60; scene.add(floor);
+  lamp = new THREE.PointLight(P.color1, 55, 18); scene.add(lamp); scene.add(new THREE.AmbientLight(0x202030, 1.2)); label(P.title, scene, cam, '#e8e8e8', 0.2);
+};
+window.__render = (t) => { const z = -t * 3.2; cam.position.set(Math.sin(t * 1.7) * .08, 1.7 + Math.sin(t * 6) * .03, z); cam.lookAt(Math.sin(t * .6) * .6, 1.6, z - 8);
+  lamp.position.set(0, 3.5, z - 3); lamp.intensity = rnd(Math.floor(t * 12) + P.seed) > .12 ? 55 : 8; renderer.render(scene, cam); };
+window.__ready = true;
+</script></body></html>

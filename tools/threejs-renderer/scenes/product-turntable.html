@@ -1,0 +1,17 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000;overflow:hidden}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","common":"/scenes/_common.js"}}</script></head><body>
+<script type="module">
+import * as THREE from 'three'; import { W, H, makeRenderer, label } from 'common';
+const renderer = makeRenderer(); renderer.shadowMap.enabled = true; const scene = new THREE.Scene(); const cam = new THREE.PerspectiveCamera(32, W / H, 0.1, 100);
+let prod, P = { color1: '#00e1ff', color2: '#ff3d81', bg: '#0a0a1a', title: '', seed: 1 };
+window.__init = (p) => {
+  P = { ...P, ...p }; scene.background = new THREE.Color(P.bg);
+  const floor = new THREE.Mesh(new THREE.CircleGeometry(6, 64), new THREE.MeshStandardMaterial({ color: '#1b1b2a', roughness: .25, metalness: .6 })); floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; scene.add(floor);
+  prod = new THREE.Group(); const body = new THREE.Mesh(new THREE.CapsuleGeometry(.9, 2.2, 12, 32), new THREE.MeshStandardMaterial({ color: P.color1, roughness: .22, metalness: .55 })); body.castShadow = true; body.position.y = 1.9; prod.add(body);
+  const cap = new THREE.Mesh(new THREE.TorusGeometry(.92, .12, 16, 48), new THREE.MeshStandardMaterial({ color: P.color2, roughness: .3, metalness: .8 })); cap.rotation.x = Math.PI / 2; cap.position.y = 2.2; prod.add(cap); scene.add(prod);
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x222244, .8)); const k = new THREE.SpotLight(0xffffff, 280, 30, .6, .5); k.position.set(5, 9, 6); k.castShadow = true; scene.add(k);
+  const r = new THREE.PointLight(P.color2, 60, 20); r.position.set(-6, 3, -4); scene.add(r); label(P.title, scene, cam, '#ffffff', 0.17);
+};
+window.__render = (t) => { prod.rotation.y = t * 0.9; prod.position.y = Math.sin(t * 1.5) * .12; const a = Math.sin(t * .4) * .5; cam.position.set(Math.sin(a) * 17, 4.3 + t * .1, Math.cos(a) * 17); cam.lookAt(0, 2.2, 0); renderer.render(scene, cam); };
+window.__ready = true;
+</script></body></html>

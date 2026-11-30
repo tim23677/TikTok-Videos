@@ -40,9 +40,9 @@ vf="$vf,trim=duration=${total},setpts=PTS-STARTPTS"
 inputs=("${vin[@]}" -i "$VOICE")
 if [ -n "$MUSIC" ]; then
   inputs+=(-stream_loop -1 -i "$MUSIC")
-  af="[1:a]aresample=48000,apad,atrim=0:${total},asplit=2[v1][v2];[2:a]aresample=48000,volume=-20dB,atrim=0:${total}[m];[m][v2]sidechaincompress=threshold=0.04:ratio=8:attack=20:release=400[md];[v1][md]amix=inputs=2:duration=first:normalize=0,afade=t=out:st=${fo}:d=${FADE},loudnorm=I=${LUFS}:TP=-1.0:LRA=11[a]"
+  af="[1:a]aresample=48000,apad,atrim=0:${total},asplit=2[v1][v2];[2:a]aresample=48000,volume=-20dB,atrim=0:${total}[m];[m][v2]sidechaincompress=threshold=0.04:ratio=8:attack=20:release=400[md];[v1][md]amix=inputs=2:duration=first:normalize=0,afade=t=out:st=${fo}:d=${FADE},loudnorm=I=${LUFS}:TP=-2.0:LRA=11[a]"
 else
-  af="[1:a]aresample=48000,apad,atrim=0:${total},afade=t=out:st=${fo}:d=${FADE},loudnorm=I=${LUFS}:TP=-1.0:LRA=11[a]"
+  af="[1:a]aresample=48000,apad,atrim=0:${total},afade=t=out:st=${fo}:d=${FADE},loudnorm=I=${LUFS}:TP=-2.0:LRA=11[a]"
 fi
 
 ffmpeg -v error -stats -y "${inputs[@]}" -filter_complex "[0:v]${vf}[v];${af}" -map "[v]" -map "[a]" \

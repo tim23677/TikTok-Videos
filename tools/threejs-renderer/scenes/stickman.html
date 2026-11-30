@@ -1,0 +1,37 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#fff;overflow:hidden}canvas{display:block}</style></head><body>
+<canvas id="c"></canvas>
+<script>
+// 2D-Strichmännchen mit Posen, deterministisch aus der Zeit berechnet. Keine Abhängigkeiten.
+const q = new URLSearchParams(location.search); const W = +q.get('w'), H = +q.get('h'); const cv = document.getElementById('c'); cv.width = W; cv.height = H; const g = cv.getContext('2d');
+let P = { bg: '#fff7e0', color1: '#101820', color2: '#ff6b00', title: '', seed: 1, action: null };
+const ACTIONS = ['walk', 'wave', 'point', 'think', 'jump', 'idle'];
+window.__init = (p) => { P = { ...P, ...p }; if (!P.action) P.action = ACTIONS[(P.seed - 1) % ACTIONS.length]; };
+function limb(x0, y0, len, ang) { return [x0 + Math.sin(ang) * len, y0 + Math.cos(ang) * len]; }
+function line(a, b, w) { g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.lineWidth = w; g.stroke(); }
+window.__render = (t) => {
+  const s = W / 1080; g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, W, H);
+  const grad = g.createLinearGradient(0, 0, 0, H); grad.addColorStop(0, P.bg); grad.addColorStop(1, P.color2 + '55'); g.fillStyle = grad; g.fillRect(0, 0, W, H);
+  g.fillStyle = P.color1 + '22'; g.fillRect(0, H * .72, W, H * .28);
+  g.strokeStyle = P.color1; g.lineCap = 'round'; g.lineJoin = 'round'; const lw = 16 * s;
+  let cx = W / 2, base = H * .72, jump = 0, la = 0, ra = 0, aL = 0.35, aR = -0.35, lL = 0.25, lR = -0.25, head = 0, body = 0;
+  const w = t * 2 * Math.PI;
+  if (P.action === 'walk') { cx = W * (0.2 + ((t * 0.12) % 0.6)); aL = Math.sin(w * .9) * .7; aR = -aL; lL = Math.sin(w * .9) * .6; lR = -lL; }
+  if (P.action === 'wave') { aR = 2.6 + Math.sin(w * 1.4) * .5; aL = .2; }
+  if (P.action === 'point') { aR = 1.55; aL = .25; body = Math.sin(w * .4) * .04; }
+  if (P.action === 'think') { aR = 2.7; aL = .3; head = Math.sin(w * .5) * .15; }
+  if (P.action === 'jump') { jump = Math.abs(Math.sin(w * .6)) * 220 * s; aL = 2.4; aR = -2.4; lL = .35; lR = -.35; }
+  if (P.action === 'idle') { body = Math.sin(w * .5) * .02; aL = .3 + Math.sin(w * .5) * .05; aR = -aL; }
+  const hip = [cx, base - 260 * s - jump], neck = [cx + Math.sin(body) * 30 * s, hip[1] - 230 * s]; const hd = [neck[0] + Math.sin(head) * 20 * s, neck[1] - 80 * s];
+  line(hip, neck, lw);
+  const kL = limb(hip[0], hip[1], 140 * s, lL), fL = limb(kL[0], kL[1], 130 * s, lL * .6), kR = limb(hip[0], hip[1], 140 * s, lR), fR = limb(kR[0], kR[1], 130 * s, lR * .6);
+  line(hip, kL, lw); line(kL, fL, lw); line(hip, kR, lw); line(kR, fR, lw);
+  const eL = limb(neck[0], neck[1] + 20 * s, 110 * s, aL), hL = limb(eL[0], eL[1], 100 * s, aL * 1.1), eR = limb(neck[0], neck[1] + 20 * s, 110 * s, aR), hR = limb(eR[0], eR[1], 100 * s, aR * 1.1);
+  line([neck[0], neck[1] + 20 * s], eL, lw); line(eL, hL, lw); line([neck[0], neck[1] + 20 * s], eR, lw); line(eR, hR, lw);
+  g.fillStyle = '#fff'; g.beginPath(); g.arc(hd[0], hd[1], 72 * s, 0, 7); g.fill(); g.lineWidth = lw; g.stroke();
+  g.fillStyle = P.color1; const blink = (Math.floor(t * 3) % 7 === 0) ? 2 : 9; g.beginPath(); g.ellipse(hd[0] - 24 * s, hd[1] - 8 * s, 8 * s, blink * s, 0, 0, 7); g.ellipse(hd[0] + 24 * s, hd[1] - 8 * s, 8 * s, blink * s, 0, 0, 7); g.fill();
+  g.lineWidth = 8 * s; g.beginPath(); g.arc(hd[0], hd[1] + 14 * s, 26 * s, .15 * Math.PI, .85 * Math.PI); g.stroke();
+  if (P.title) { let fs = 110 * s; g.font = `bold ${fs}px DejaVu Sans, sans-serif`; while (g.measureText(P.title.toUpperCase()).width > W * .72 && fs > 40) { fs -= 4 * s; g.font = `bold ${fs}px DejaVu Sans, sans-serif`; }
+    g.textAlign = 'center'; g.lineWidth = 16 * s; g.strokeStyle = '#fff'; g.strokeText(P.title.toUpperCase(), W / 2, H * .24); g.fillStyle = P.color1; g.fillText(P.title.toUpperCase(), W / 2, H * .24); }
+};
+window.__ready = true;
+</script></body></html>

@@ -1,0 +1,9 @@
+{
+  "name": "tiktok-threejs-renderer",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Deterministischer Three.js-Frame-Renderer (Headless-Chromium, WebGL über SwiftShader, keine GPU nötig)",
+  "license": "MIT",
+  "type": "module",
+  "dependencies": { "three": "0.170.0" }
+}

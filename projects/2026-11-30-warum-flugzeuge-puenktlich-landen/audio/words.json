@@ -1,0 +1,433 @@
+{
+ "language": "de",
+ "language_probability": 1,
+ "words": [
+  {
+   "word": "Wusstest",
+   "start": 0.0,
+   "end": 0.38
+  },
+  {
+   "word": "du,",
+   "start": 0.38,
+   "end": 0.58
+  },
+  {
+   "word": "dass",
+   "start": 0.86,
+   "end": 0.86
+  },
+  {
+   "word": "über",
+   "start": 0.86,
+   "end": 1.04
+  },
+  {
+   "word": "80",
+   "start": 1.04,
+   "end": 1.32
+  },
+  {
+   "word": "%",
+   "start": 1.32,
+   "end": 1.68
+  },
+  {
+   "word": "aller",
+   "start": 1.68,
+   "end": 2.0
+  },
+  {
+   "word": "Flugzeuge",
+   "start": 2.0,
+   "end": 2.5
+  },
+  {
+   "word": "panklich",
+   "start": 2.5,
+   "end": 2.88
+  },
+  {
+   "word": "landen?",
+   "start": 2.88,
+   "end": 3.3
+  },
+  {
+   "word": "Das",
+   "start": 3.76,
+   "end": 3.92
+  },
+  {
+   "word": "liegt",
+   "start": 3.92,
+   "end": 4.16
+  },
+  {
+   "word": "nicht",
+   "start": 4.16,
+   "end": 4.38
+  },
+  {
+   "word": "am",
+   "start": 4.38,
+   "end": 4.58
+  },
+  {
+   "word": "Zufall.",
+   "start": 4.58,
+   "end": 5.04
+  },
+  {
+   "word": "Piloten",
+   "start": 5.54,
+   "end": 6.0
+  },
+  {
+   "word": "folgen",
+   "start": 6.0,
+   "end": 6.44
+  },
+  {
+   "word": "strengen",
+   "start": 6.44,
+   "end": 6.9
+  },
+  {
+   "word": "Checklisten",
+   "start": 6.9,
+   "end": 7.4
+  },
+  {
+   "word": "bei",
+   "start": 7.4,
+   "end": 7.86
+  },
+  {
+   "word": "jedem",
+   "start": 7.86,
+   "end": 8.06
+  },
+  {
+   "word": "Flug",
+   "start": 8.06,
+   "end": 8.38
+  },
+  {
+   "word": "ohne",
+   "start": 8.38,
+   "end": 8.86
+  },
+  {
+   "word": "Ausnahme.",
+   "start": 8.86,
+   "end": 9.36
+  },
+  {
+   "word": "Ein",
+   "start": 10.06,
+   "end": 10.24
+  },
+  {
+   "word": "Airbus",
+   "start": 10.24,
+   "end": 10.64
+  },
+  {
+   "word": "A320",
+   "start": 10.64,
+   "end": 11.94
+  },
+  {
+   "word": "fliegt",
+   "start": 11.94,
+   "end": 12.4
+  },
+  {
+   "word": "mit",
+   "start": 12.4,
+   "end": 12.54
+  },
+  {
+   "word": "etwa",
+   "start": 12.54,
+   "end": 12.78
+  },
+  {
+   "word": "840",
+   "start": 12.78,
+   "end": 13.8
+  },
+  {
+   "word": "km",
+   "start": 13.8,
+   "end": 14.14
+  },
+  {
+   "word": "pro",
+   "start": 14.14,
+   "end": 14.68
+  },
+  {
+   "word": "Stunde.",
+   "start": 14.68,
+   "end": 15.02
+  },
+  {
+   "word": "Das",
+   "start": 15.46,
+   "end": 15.62
+  },
+  {
+   "word": "sind",
+   "start": 15.62,
+   "end": 15.78
+  },
+  {
+   "word": "ungefähr",
+   "start": 15.78,
+   "end": 16.24
+  },
+  {
+   "word": "203",
+   "start": 16.24,
+   "end": 17.32
+  },
+  {
+   "word": "und",
+   "start": 17.32,
+   "end": 17.62
+  },
+  {
+   "word": "30",
+   "start": 17.62,
+   "end": 17.98
+  },
+  {
+   "word": "m",
+   "start": 17.98,
+   "end": 18.26
+  },
+  {
+   "word": "pro",
+   "start": 18.26,
+   "end": 18.58
+  },
+  {
+   "word": "Sekunde.",
+   "start": 18.58,
+   "end": 19.06
+  },
+  {
+   "word": "Und",
+   "start": 19.46,
+   "end": 19.58
+  },
+  {
+   "word": "trotzdem",
+   "start": 19.58,
+   "end": 19.96
+  },
+  {
+   "word": "bleibt",
+   "start": 19.96,
+   "end": 20.28
+  },
+  {
+   "word": "der",
+   "start": 20.28,
+   "end": 20.46
+  },
+  {
+   "word": "Flug",
+   "start": 20.46,
+   "end": 20.68
+  },
+  {
+   "word": "ruhig,",
+   "start": 20.68,
+   "end": 21.18
+  },
+  {
+   "word": "weil",
+   "start": 21.34,
+   "end": 21.46
+  },
+  {
+   "word": "die",
+   "start": 21.46,
+   "end": 21.64
+  },
+  {
+   "word": "Maschine",
+   "start": 21.64,
+   "end": 22.02
+  },
+  {
+   "word": "ständig",
+   "start": 22.02,
+   "end": 22.4
+  },
+  {
+   "word": "von",
+   "start": 22.4,
+   "end": 22.66
+  },
+  {
+   "word": "Kompotern",
+   "start": 22.66,
+   "end": 23.22
+  },
+  {
+   "word": "überwacht",
+   "start": 23.22,
+   "end": 23.58
+  },
+  {
+   "word": "wird.",
+   "start": 23.58,
+   "end": 23.82
+  },
+  {
+   "word": "Selbst",
+   "start": 24.32,
+   "end": 24.62
+  },
+  {
+   "word": "wenn",
+   "start": 24.62,
+   "end": 24.9
+  },
+  {
+   "word": "ein",
+   "start": 24.9,
+   "end": 25.04
+  },
+  {
+   "word": "Triebwerk",
+   "start": 25.04,
+   "end": 25.48
+  },
+  {
+   "word": "ausfällt,",
+   "start": 25.48,
+   "end": 26.06
+  },
+  {
+   "word": "kann",
+   "start": 26.46,
+   "end": 26.52
+  },
+  {
+   "word": "das",
+   "start": 26.52,
+   "end": 26.68
+  },
+  {
+   "word": "Flugzeug",
+   "start": 26.68,
+   "end": 27.18
+  },
+  {
+   "word": "sicher",
+   "start": 27.18,
+   "end": 27.42
+  },
+  {
+   "word": "landen.",
+   "start": 27.42,
+   "end": 27.88
+  },
+  {
+   "word": "Merkt",
+   "start": 27.88,
+   "end": 28.68
+  },
+  {
+   "word": "dir",
+   "start": 28.68,
+   "end": 28.78
+  },
+  {
+   "word": "das",
+   "start": 28.78,
+   "end": 28.94
+  },
+  {
+   "word": "beim",
+   "start": 28.94,
+   "end": 29.16
+  },
+  {
+   "word": "nächsten",
+   "start": 29.16,
+   "end": 29.36
+  },
+  {
+   "word": "Flug",
+   "start": 29.36,
+   "end": 29.74
+  },
+  {
+   "word": "und",
+   "start": 29.74,
+   "end": 30.32
+  },
+  {
+   "word": "schreib",
+   "start": 30.32,
+   "end": 30.64
+  },
+  {
+   "word": "mir",
+   "start": 30.64,
+   "end": 30.82
+  },
+  {
+   "word": "in",
+   "start": 30.82,
+   "end": 30.92
+  },
+  {
+   "word": "die",
+   "start": 30.92,
+   "end": 31.0
+  },
+  {
+   "word": "Kommentare,",
+   "start": 31.0,
+   "end": 31.44
+  },
+  {
+   "word": "wovor",
+   "start": 31.74,
+   "end": 32.0
+  },
+  {
+   "word": "du",
+   "start": 32.0,
+   "end": 32.06
+  },
+  {
+   "word": "am",
+   "start": 32.06,
+   "end": 32.18
+  },
+  {
+   "word": "meisten",
+   "start": 32.18,
+   "end": 32.4
+  },
+  {
+   "word": "Angst",
+   "start": 32.4,
+   "end": 32.68
+  },
+  {
+   "word": "hast.",
+   "start": 32.68,
+   "end": 32.96
+  }
+ ],
+ "text": "Wusstest du, dass über 80 % aller Flugzeuge panklich landen? Das liegt nicht am Zufall. Piloten folgen strengen Checklisten bei jedem Flug ohne Ausnahme. Ein Airbus A320 fliegt mit etwa 840 km pro Stunde. Das sind ungefähr 203 und 30 m pro Sekunde. Und trotzdem bleibt der Flug ruhig, weil die Maschine ständig von Kompotern überwacht wird. Selbst wenn ein Triebwerk ausfällt, kann das Flugzeug sicher landen. Merkt dir das beim nächsten Flug und schreib mir in die Kommentare, wovor du am meisten Angst hast.",
+ "model": "small"
+}

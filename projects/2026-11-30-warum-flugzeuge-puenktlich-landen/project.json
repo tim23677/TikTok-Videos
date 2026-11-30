@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "title": "Warum Flugzeuge pünktlich landen",
+  "topic": "Warum Flugzeuge pünktlich landen",
+  "slug": "warum-flugzeuge-puenktlich-landen",
+  "created": "2026-11-30T10:35:19",
+  "audience": "",
+  "language": "de",
+  "platform": "tiktok",
+  "format": {
+    "aspect": "9:16",
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "target_duration_s": 60.0
+  },
+  "mode": "threejs",
+  "profile": "B",
+  "engine": "threejs",
+  "voice": {
+    "engine": "piper",
+    "model": "de_DE-thorsten-high",
+    "length_scale": 1.0
+  },
+  "stt": {
+    "engine": "faster-whisper",
+    "model": "small",
+    "language": "de"
+  },
+  "subtitles": {
+    "style": "de-mobile",
+    "enabled": true,
+    "font": "DejaVu Sans",
+    "size": 80
+  },
+  "music": null,
+  "assets": [],
+  "status": {
+    "brief": "done",
+    "script": "done",
+    "storyboard": "done",
+    "voiceover": "done",
+    "subtitles": "done",
+    "render": "done",
+    "assemble": "done",
+    "qa": "done",
+    "export": "done"
+  },
+  "render": {
+    "engine": "threejs",
+    "shots_done": 6,
+    "shots_total": 6
+  },
+  "quality": {
+    "status": "passed",
+    "score": 100.0,
+    "threshold": 80,
+    "checked_at": "2026-11-30T10:41:42"
+  },
+  "costs": {
+    "estimated_eur": 0,
+    "actual_eur": 0,
+    "paid_services_used": []
+  },
+  "software": {
+    "python": "3.13.18",
+    "ffmpeg": "6.1.1-3ubuntu5",
+    "piper-tts": "1.8.0",
+    "faster-whisper": "1.2.1"
+  },
+  "output": "output/2026-11-30-warum-flugzeuge-puenktlich-landen.mp4"
+}

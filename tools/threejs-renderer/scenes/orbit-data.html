@@ -1,0 +1,20 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000;overflow:hidden}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","common":"/scenes/_common.js"}}</script></head><body>
+<script type="module">
+import * as THREE from 'three'; import { W, H, rnd, makeRenderer, label } from 'common';
+const renderer = makeRenderer(); const scene = new THREE.Scene(); const cam = new THREE.PerspectiveCamera(45, W / H, 0.1, 200);
+let ring, core, P = { color1: '#00e1ff', color2: '#ff3d81', bg: '#0a0a1a', title: '', seed: 1 };
+window.__init = (p) => {
+  P = { ...P, ...p }; scene.background = new THREE.Color(P.bg); scene.fog = new THREE.Fog(P.bg, 14, 40);
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x223344, 1.1)); const d = new THREE.DirectionalLight(0xffffff, 2); d.position.set(5, 8, 6); scene.add(d);
+  core = new THREE.Mesh(new THREE.IcosahedronGeometry(1.7, 2), new THREE.MeshStandardMaterial({ color: P.color1, emissive: P.color1, emissiveIntensity: .35, roughness: .35, flatShading: true })); scene.add(core);
+  ring = new THREE.Group(); const n = 28; const c1 = new THREE.Color(P.color1), c2 = new THREE.Color(P.color2);
+  for (let i = 0; i < n; i++) { const a = i / n * Math.PI * 2, h = 0.6 + rnd(i + P.seed * 50) * 3.4;
+    const b = new THREE.Mesh(new THREE.BoxGeometry(.55, h, .55), new THREE.MeshStandardMaterial({ color: c1.clone().lerp(c2, i / n), roughness: .4 }));
+    b.position.set(Math.cos(a) * 5.2, h / 2 - 1.5, Math.sin(a) * 5.2); b.rotation.y = -a; ring.add(b); }
+  scene.add(ring); label(P.title, scene, cam, '#ffffff', 0.2);
+};
+window.__render = (t) => { ring.rotation.y = t * 0.5; core.rotation.y = -t * .8; core.rotation.x = t * .3; ring.children.forEach((b, i) => { b.scale.y = 1 + .25 * Math.sin(t * 2 + i); });
+  const a = t * .25 + P.seed; cam.position.set(Math.sin(a) * 13, 5.5 + Math.sin(t) * .6, Math.cos(a) * 13 - t * .3); cam.lookAt(0, 0.4, 0); renderer.render(scene, cam); };
+window.__ready = true;
+</script></body></html>

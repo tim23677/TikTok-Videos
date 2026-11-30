@@ -33,3 +33,7 @@ scripts/env.sh
 # Gerenderte Einzelbilder der Videoprojekte (groß, reproduzierbar aus szene.py)
 projects/*/renders/
 projects/*/renders-animatic/
+
+logs/
+ideas/
+.venv/

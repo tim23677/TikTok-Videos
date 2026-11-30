@@ -1,24 +1,15 @@
-# Skript: {{THEMA}} ({{DATUM}})
+# Skript: {{THEMA}}
 
-Länge Ziel: 60 s. Sprechtext Ziel: 150 bis 165 Wörter (etwa 2,6 Wörter pro Sekunde). Hook in den ersten 2 s.
-
-## Kennzahlen
-
-- Stimme (Name und voice_id aus creative_list_voices):
-- Modell: eleven_v4
-- Wörter gesamt:
-- gemessene Länge der Sprachdatei:
+Wortbudget: etwa 150 bis 165 Wörter für 60 Sekunden (2,6 Wörter pro Sekunde). Der Hook steht im ersten Satz.
+Wichtige Wörter im Sprechtext mit *Sternchen* markieren, sie erscheinen im Untertitel in Gelb.
 
 ## Szenenplan
 
-| Nr | Zeit (s) | Bild und Kamera | Sprechtext | Text im Bild | Ton und Effekt |
-|---|---|---|---|---|---|
-| 1 | 0,0 bis 2,0 | Hook | | | |
-| 2 | | | | | |
+| Zeit | Bild | Sprechtext | Ton |
+|---|---|---|---|
 
-## Sprechtext am Stück (für die Stimme)
+## Sprechtext
 
-## Caption für TikTok (Entwurf, wird vor dem Posten bestätigt)
+<!-- Hier steht der gesprochene Text am Stück, ohne Regieanweisungen. Nur dieser Abschnitt wird vertont. -->
 
-Text:
-Hashtags:
+## Caption und Hashtags (Entwurf, wird vor dem Posten bestätigt)

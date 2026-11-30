@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "project.schema.json",
+  "title": "TikTok-Videoprojekt",
+  "type": "object",
+  "required": ["schema_version", "title", "topic", "slug", "language", "platform", "format", "mode", "profile", "voice", "subtitles", "status", "quality", "costs", "software"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "title": {"type": "string", "minLength": 1},
+    "topic": {"type": "string", "minLength": 1},
+    "slug": {"type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"},
+    "created": {"type": "string"},
+    "audience": {"type": "string"},
+    "language": {"type": "string", "pattern": "^[a-z]{2}$"},
+    "platform": {"enum": ["tiktok", "reels", "shorts"]},
+    "format": {
+      "type": "object",
+      "required": ["aspect", "width", "height", "fps", "target_duration_s"],
+      "properties": {
+        "aspect": {"const": "9:16"},
+        "width": {"const": 1080},
+        "height": {"const": 1920},
+        "fps": {"const": 30},
+        "target_duration_s": {"type": "number", "minimum": 5, "maximum": 180}
+      }
+    },
+    "mode": {"enum": ["explainer3d", "cinematic", "threejs", "stickman", "faceless", "horror", "ai-video", "product", "ugc", "motion", "typography", "repurpose"]},
+    "profile": {"enum": ["A", "B", "C", "D", "E"]},
+    "engine": {"enum": ["threejs", "blender", "ffmpeg", "stickman", "repurpose"]},
+    "voice": {
+      "type": "object",
+      "required": ["engine", "model"],
+      "properties": {
+        "engine": {"enum": ["piper", "elevenlabs", "none"]},
+        "model": {"type": "string"},
+        "length_scale": {"type": "number", "minimum": 0.5, "maximum": 2.0}
+      }
+    },
+    "stt": {"type": "object", "properties": {"engine": {"const": "faster-whisper"}, "model": {"type": "string"}, "language": {"type": "string"}}},
+    "subtitles": {
+      "type": "object",
+      "required": ["style", "enabled"],
+      "properties": {"style": {"enum": ["de-mobile", "minimal"]}, "enabled": {"type": "boolean"}, "font": {"type": "string"}, "size": {"type": "integer", "minimum": 40, "maximum": 140}}
+    },
+    "music": {"type": ["string", "null"]},
+    "assets": {"type": "array", "items": {"type": "object", "required": ["path"], "properties": {"path": {"type": "string"}, "source": {"type": "string"}, "license": {"type": "string"}, "attribution": {"type": "string"}}}},
+    "status": {
+      "type": "object",
+      "required": ["brief", "script", "storyboard", "voiceover", "subtitles", "render", "assemble", "qa", "export"],
+      "additionalProperties": {"enum": ["pending", "done", "failed", "skipped"]}
+    },
+    "render": {"type": "object", "properties": {"engine": {"type": "string"}, "shots_done": {"type": "integer"}, "shots_total": {"type": "integer"}}},
+    "quality": {
+      "type": "object",
+      "required": ["status", "score"],
+      "properties": {"status": {"enum": ["unchecked", "passed", "failed"]}, "score": {"type": ["number", "null"]}, "threshold": {"type": "number"}, "checked_at": {"type": ["string", "null"]}}
+    },
+    "costs": {
+      "type": "object",
+      "required": ["estimated_eur", "actual_eur", "paid_services_used"],
+      "properties": {"estimated_eur": {"const": 0}, "actual_eur": {"type": "number", "minimum": 0}, "paid_services_used": {"type": "array", "items": {"type": "string"}}}
+    },
+    "software": {"type": "object", "additionalProperties": {"type": "string"}},
+    "output": {"type": ["string", "null"]}
+  }
+}
