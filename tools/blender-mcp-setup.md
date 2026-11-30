@@ -2,6 +2,16 @@
 
 Zwei Blender-Server stehen in der .mcp.json: `blender` (mcp-for-blender, Addon von ahujasid) und `blenderwright` (3.1.1, eigenes Addon). Beide sprechen mit einer laufenden Blender-Oberfläche über einen lokalen Socket. Der Server und Blender müssen deshalb auf demselben Rechner laufen. In einer Cloud-Sitzung ohne Blender bleiben sie ohne Verbindung. Aktiv ist immer nur einer, in Blender nur das passende Addon einschalten.
 
+## Cloud-Sitzung (ohne Admin-Rechte, ohne Oberfläche)
+
+Blender läuft hier mit einem virtuellen Display (xvfb) und nur auf der CPU. Die Installation liegt komplett im Benutzerordner, verifiziert mit Prüfsumme.
+
+1. `bash scripts/blender-cloud-setup.sh` lädt Blender 5.3 nach `~/blender`, installiert das Addon nach `~/.config/blender/5.3/scripts/addons` und trägt `blender` in Claude Code ein.
+2. `bash scripts/blender-xvfb.sh &` startet Blender und den MCP-Server auf Port 9876.
+3. Claude Code neu starten oder `/mcp` prüfen, dann stehen die Blender-Tools bereit.
+
+Die Container sind flüchtig, nach einer neuen Sitzung muss Schritt 1 und 2 wiederholt werden. Getestet: EEVEE rendert unter xvfb ein 540x960-Bild.
+
 ## Einmalige Einrichtung auf deinem Rechner
 
 Aus dem Repo-Ordner:
