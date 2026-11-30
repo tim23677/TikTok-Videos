@@ -23,7 +23,6 @@ __pycache__/
 !assets/music/**/*.mp3
 
 # Lokale Arbeitsdaten von Tools und Plugins
-tools/short-video-maker/videos/
 .server-memory/
 .memory-bank/
 

@@ -3,6 +3,9 @@
 # Idempotent: bereits Vorhandenes wird übersprungen. Keine Keys, keine sudo-Pflicht für den Normalfall.
 # Aufruf: bash scripts/setup-dev-env.sh   danach: source scripts/env.sh
 set -u
+if [ "$(uname -s)" != "Linux" ] || [ "$(uname -m)" != "x86_64" ]; then
+  echo "Dieses Skript lädt Linux-x64-Pakete (Node, Blender). Auf macOS oder Windows die Werkzeuge einzeln installieren, siehe README." >&2; exit 1
+fi
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 BIN="$HOME/.local/bin"; NODE24="$HOME/.local/node24"; WH="$HOME/.local/share/whisper"
 mkdir -p "$BIN" "$WH/models"
@@ -27,19 +30,22 @@ fi
 step "yt-dlp: JS-Runtime eintragen"
 mkdir -p "$HOME/.config/yt-dlp"; printf -- "--js-runtimes node:%s/bin/node\n" "$NODE24" > "$HOME/.config/yt-dlp/config"
 
-step "whisper.cpp und Modell base.en"
+step "whisper.cpp und mehrsprachiges Modell base (Deutsch und Englisch)"
 if [ ! -x "$WH/whisper.cpp/build/bin/whisper-cli" ]; then
   [ -d "$WH/whisper.cpp" ] || git clone -q --depth 1 https://github.com/ggml-org/whisper.cpp.git "$WH/whisper.cpp"
   (cd "$WH/whisper.cpp" && cmake -B build -DCMAKE_BUILD_TYPE=Release >/dev/null && cmake --build build -j"$(nproc)" --config Release 2>&1 | tail -1)
 fi
 ln -sf "$WH/whisper.cpp/build/bin/whisper-cli" "$BIN/whisper-cli"
-[ -s "$WH/models/ggml-base.en.bin" ] || curl -sS -L -o "$WH/models/ggml-base.en.bin" https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-base.en.bin
+[ -s "$WH/models/ggml-base.bin" ] || curl -sS -L -o "$WH/models/ggml-base.bin" https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-base.bin
 
 step "Python-Umgebung (.venv) mit moviepy, edge-tts, requests, kokoro-onnx"
 [ -d "$ROOT/.venv" ] || python3 -m venv "$ROOT/.venv"
 "$ROOT/.venv/bin/pip" install -q -r "$ROOT/requirements.txt" kokoro-onnx soundfile 2>&1 | grep -vE "notice|WARNING" | tail -2
 # HyperFrames sucht kokoro-onnx im System-Python
 python3 -m pip install -q kokoro-onnx soundfile 2>&1 | grep -vE "notice|WARNING" | tail -1
+
+step "Blender-Toolkit (Submodul tools/claude-code-video-toolkit)"
+[ -f "$ROOT/tools/claude-code-video-toolkit/tools/blender_render.py" ] || git -C "$ROOT" submodule update --init tools/claude-code-video-toolkit
 
 step "automated-video-generator (Submodul): Abhängigkeiten und .env ohne Keys"
 AVG="$ROOT/tools/automated-video-generator"
@@ -62,7 +68,7 @@ cat > "$ROOT/scripts/env.sh" <<ENV
 export PATH="$NODE24/bin:$BIN:\$PATH"
 export MAKEMYCLIP_FFMPEG_PATH="\$(command -v ffmpeg)"
 export MAKEMYCLIP_WHISPER_PATH="$WH/whisper.cpp/build/bin/whisper-cli"
-export MAKEMYCLIP_WHISPER_MODEL="$WH/models/ggml-base.en.bin"
+export MAKEMYCLIP_WHISPER_MODEL="$WH/models/ggml-base.bin"
 export LD_LIBRARY_PATH="$WH/whisper.cpp/build/bin:\${LD_LIBRARY_PATH:-}"
 ENV
 echo "fertig. Danach: source scripts/env.sh"

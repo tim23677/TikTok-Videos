@@ -3,7 +3,6 @@
     "hyperframes@hyperframes": true,
     "remotion@remotion": true,
     "ffmpeg-skill@ffmpeg-skill": true,
-    "fal-ai@luminary-lane-tools": true,
     "makemyclip-editor@makemyclip": true,
     "video@mcp-video-analyzer": true,
     "blender-agent-skills@blender-agent-skills": true,
@@ -26,12 +25,6 @@
       "source": {
         "source": "github",
         "repo": "kajisho5/ffmpeg-skill"
-      }
-    },
-    "luminary-lane-tools": {
-      "source": {
-        "source": "github",
-        "repo": "raveenb/fal-mcp-server"
       }
     },
     "makemyclip": {
@@ -58,5 +51,37 @@
         "repo": "gyoridavid/threejs-product-skills"
       }
     }
+  },
+  "permissions": {
+    "ask": [
+      "Bash(*api.upload-post.com*)",
+      "Skill(upload-post)",
+      "mcp__Metricool__createScheduledPost",
+      "mcp__Metricool__createScheduledPostForReview",
+      "mcp__Metricool__sendScheduledPostForReview",
+      "mcp__Metricool__updateScheduledPost",
+      "mcp__Revid__publish_now",
+      "mcp__Revid__schedule_publish",
+      "mcp__Autoclips__publish_video",
+      "mcp__Autoclips__autoclips_publish",
+      "mcp__Autoclips__studio_publishing",
+      "mcp__Heygen__publish_video_to_social",
+      "mcp__Higgsfield__tiktok_prepare_publish",
+      "mcp__Higgsfield__publish_project",
+      "mcp__Vidiq__vidiq_social_post_publish",
+      "mcp__Vidiq__vidiq_instagram_publish_reel",
+      "mcp__fal-official",
+      "mcp__elevenlabs",
+      "mcp__ElevenLabs__creative_generate_speech",
+      "mcp__ElevenLabs__creative_generate_video",
+      "mcp__ElevenLabs__creative_generate_image",
+      "mcp__Fal__run_model",
+      "mcp__Fal__submit_job",
+      "mcp__Fal__submit_jobs",
+      "mcp__Runway__generate_video",
+      "mcp__Runway__generate_multishot_video",
+      "mcp__Higgsfield__generate_video",
+      "mcp__Higgsfield__generate_video_batch"
+    ]
   }
 }
