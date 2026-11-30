@@ -1,6 +1,6 @@
 # 3D-Pipeline
 
-Aus einer `scene.json` wird ein fertiges MP4 (H.264, AAC, 1080x1920, 30 fps). Die Szene läuft in Three.js in einem Headless-Browser, jedes Bild wird einzeln gerendert und an FFmpeg übergeben. Die Pipeline braucht keinen Key, kein Blender und keine Bezahldienste. Alles ist deterministisch: gleiche Szene und gleiche Frame-Nummer ergeben exakt dasselbe Bild (durch einen Test abgesichert).
+Aus einer `scene.json` wird ein fertiges MP4 (H.264, AAC, 1080x1920, 30 fps, Ziellänge 60 bis 100 Sekunden). Die `scene.json` schreibt meist nicht ein Mensch: `npm run build-video` erzeugt sie automatisch aus einer `story.json` (siehe `docs/WORKFLOW.md`). Dieses Dokument beschreibt das Format dahinter. Die Szene läuft in Three.js in einem Headless-Browser, jedes Bild wird einzeln gerendert und an FFmpeg übergeben. Die Pipeline braucht keinen Key, kein Blender und keine Bezahldienste. Alles ist deterministisch: gleiche Szene und gleiche Frame-Nummer ergeben exakt dasselbe Bild (durch einen Test abgesichert).
 
 Die Optik ist stilisiert (Toon-Figuren mit Umriss, Neon, Bloom), nicht fotorealistisch.
 
@@ -36,7 +36,7 @@ Alle Zeiten in Sekunden, Positionen in Metern (y ist oben), Winkel `rotationY` u
 
 | Feld | Bedeutung |
 | --- | --- |
-| `duration` | Länge der Szene. Zielformat 20 bis 45 s (sonst Warnung). |
+| `duration` | Länge der Szene. Zielformat 60 bis 100 s (sonst Warnung). Mit `qc: { "min": 20, "max": 45 }` lässt sich der Bereich bewusst überschreiben. |
 | `width`, `height`, `fps` | Standard 1080, 1920, 30. |
 | `environment` | `studio`, `neonCity`, `space`, `room` |
 | `lighting` | `threePoint`, `rim`, `neon`, `sunset`, `noir` |
@@ -95,7 +95,7 @@ Die TikTok-Oberfläche verdeckt Teile des Bildes. Hook und Untertitel halten sic
 
 Prüft und gibt PASS, WARN oder FAIL aus. Bei FAIL endet das Programm mit Exit-Code 1.
 
-- Format: H.264, yuv420p, 1080x1920, 30 fps, AAC, Länge 20 bis 45 s (anpassbar mit `--min` und `--max`).
+- Format: H.264, yuv420p, 1080x1920, 30 fps, AAC, Länge 60 bis 100 s (anpassbar mit `--min` und `--max` oder `qc` in der Szene), Dateigröße unter 80 MB (Warnung) und 95 MB (Fehler).
 - Lautheit: -14 LUFS mit ±1,5 (WARN bis ±3, danach FAIL), True Peak höchstens -1 dBTP. Stumme Tonspur ist WARN.
 - Hook: kein schwarzes Bild in den ersten 2 s (FAIL), Bewegung vorhanden (sonst WARN).
 - Schwarze Passagen und lange Standbilder mitten im Video (WARN).

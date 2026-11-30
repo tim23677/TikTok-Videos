@@ -2,12 +2,20 @@
 
 Arbeitsumgebung für KI-generierte TikTok-Videos mit Claude Code. Das Repo enthält Skills (.claude/skills), Plugin-Einstellungen (.claude/settings.json), MCP-Server (.mcp.json) und die Arbeitsanweisungen in CLAUDE.md.
 
+## Neues Video vom Handy (komplett automatisch)
+
+In der Claude-App (Bereich Code) das Repo öffnen und `/neues-video` eintippen, optional mit einem Thema. Der Workflow findet selbst eine Idee mit Quellen, schreibt Skript und Stimme, baut und rendert ein 60 bis 100 Sekunden langes 3D-Video, prüft es und legt es unter videos/ im Repo ab. Am Ende kommt der Link zum Video. Gepostet wird nur nach ausdrücklicher Freigabe. Ablauf, Agenten und Fehlerbehebung: docs/WORKFLOW.md. Regeln für Hook, Aufbau und Tempo: docs/VIRAL-PLAYBOOK.md. Kanal, Figuren und Stimmen: channel.json.
+
+Niemand kann zusagen, dass ein Video viral geht. Der Workflow baut und prüft nach bewährten Regeln und lernt aus den Zahlen, die in ideas/log.json eingetragen werden.
+
 ## 3D-Videos erzeugen (kostenlos, ohne Key)
 
 Die Pipeline in src/ rendert aus einer scene.json ein fertiges MP4 (1080x1920, 30 fps, H.264/AAC) mit Toon-Figuren, Kamerafahrten, Hook, Untertiteln, Voiceover und Musik und prüft es anschließend.
 
     npm install
     npm run doctor
+    npm run build-video -- projects/<name>        # story.json -> fertiges Video, mit Stimme und Prüfung
+    npm run trends                                # aktuelle Themen als Rohmaterial
     npm run make -- projects/2026-11-30-beispiel-neon-roboter --preview
     npm run make -- projects/2026-11-30-beispiel-neon-roboter
     npm test

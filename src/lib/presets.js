@@ -7,6 +7,7 @@ export const CAMERA_PRESETS = ['static', 'pushIn', 'pullOut', 'orbit', 'dolly', 
 export const ANIMATIONS = ['idle', 'wave', 'walk', 'talk', 'jump', 'celebrate', 'think', 'point', 'shock'];
 export const TRANSITIONS = ['cut', 'fade', 'flash'];
 export const PARTICLE_TYPES = ['confetti', 'sparkles', 'snow', 'embers'];
+export const SFX_TYPES = ['whoosh', 'hit', 'pop', 'riser', 'ding'];
 
 // Wiederverwendbare Figuren. Maße in Metern, Figurhöhe ca. 1.8 bei scale 1.
 export const CHARACTER_PRESETS = {
@@ -23,8 +24,22 @@ export const LIMITS = {
   targetWidth: 1080,
   targetHeight: 1920,
   targetFps: 30,
-  minDuration: 20,
-  maxDuration: 45,
+  minDuration: 60,
+  maxDuration: 100,
   hookMaxSeconds: 2.5,
   captionMaxChars: 90,
+  // GitHub lehnt Dateien über 100 MB ab. Ab warnSizeMB gibt die Qualitätsprüfung eine Warnung, ab maxSizeMB einen Fehler.
+  warnSizeMB: 80,
+  maxSizeMB: 95,
+};
+
+// Regeln für die Zuschauerbindung (Retention). Werden von src/qc/retention.mjs geprüft.
+export const RETENTION = {
+  maxAvgShotSeconds: 4.5,
+  maxShotSeconds: 7,
+  minShotsPerMinute: 11,
+  minCaptionCoverage: 0.8,
+  maxCaptionGapSeconds: 2.5,
+  maxSameCameraInRow: 2,
+  minPassScore: 80,
 };

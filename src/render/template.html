@@ -19,8 +19,22 @@
     const { createStage } = await import('/lib/stage.js');
     const stage = await createStage(config, document.getElementById('c'));
     window.renderFrame = (frame, type, quality) => {
+      const prof = !!config.profile;
+      const t0 = prof ? performance.now() : 0;
       stage.renderFrame(frame);
-      return stage.canvas.toDataURL(type || 'image/jpeg', quality ?? 0.95);
+      let t1 = 0;
+      if (prof) {
+        stage.renderer.getContext().finish(); // erzwingt das Ende der GPU-Arbeit, damit sich Rendern und Auslesen trennen lassen
+        t1 = performance.now();
+      }
+      const url = stage.canvas.toDataURL(type || 'image/jpeg', quality ?? 0.95);
+      if (prof) {
+        const p = (window.__prof ||= { render: 0, encode: 0, frames: 0 });
+        p.render += t1 - t0;
+        p.encode += performance.now() - t1;
+        p.frames++;
+      }
+      return url;
     };
     window.__size = [stage.width, stage.height];
     window.__ready = true;

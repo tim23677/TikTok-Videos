@@ -20,10 +20,12 @@ export async function createStage(config, canvas) {
   const H = config.renderHeight ?? config.height;
   const fps = config.fps;
 
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true, powerPreference: 'high-performance' });
+  // Qualitätsregler (config.quality): für schwache Rechner ohne GPU lassen sich teure Effekte abschalten.
+  const quality = { antialias: true, shadows: true, bloomSamples: 4, scale3d: 1, ...(config.quality || {}) };
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: quality.antialias, preserveDrawingBuffer: true, powerPreference: 'high-performance' });
   renderer.setPixelRatio(1);
   renderer.setSize(W, H, false);
-  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.enabled = quality.shadows;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
 
@@ -51,14 +53,22 @@ export async function createStage(config, canvas) {
 
   const overlay = createOverlay(config, W, H);
 
+  // scale3d < 1: Die 3D-Szene wird in kleinerer Auflösung berechnet und beim Ausgeben hochskaliert.
+  // Hook und Untertitel liegen im Overlay und bleiben in voller Auflösung scharf. Spart bei
+  // Software-Rendering (ohne GPU) die meiste Zeit, weil die Rechenzeit mit der Pixelzahl wächst.
+  const s3 = Math.min(1, Math.max(0.25, quality.scale3d ?? 1));
+  const w3 = Math.max(2, Math.round(W * s3));
+  const h3 = Math.max(2, Math.round(H * s3));
   let composer = null;
-  if (config.bloom) {
-    const target = new THREE.WebGLRenderTarget(W, H, { type: THREE.HalfFloatType, samples: 4 });
+  if (config.bloom || s3 < 1) {
+    const target = new THREE.WebGLRenderTarget(w3, h3, { type: THREE.HalfFloatType, samples: quality.bloomSamples });
     composer = new EffectComposer(renderer, target);
-    composer.setSize(W, H);
+    composer.setSize(w3, h3);
     composer.addPass(new RenderPass(scene, camera));
-    const strength = typeof config.bloom === 'number' ? config.bloom : 0.4;
-    composer.addPass(new UnrealBloomPass(new THREE.Vector2(W, H), strength, 0.5, 0.95));
+    if (config.bloom) {
+      const strength = typeof config.bloom === 'number' ? config.bloom : 0.4;
+      composer.addPass(new UnrealBloomPass(new THREE.Vector2(w3, h3), strength, 0.5, 0.95));
+    }
     composer.addPass(new OutputPass());
   }
 

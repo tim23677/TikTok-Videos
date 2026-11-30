@@ -1,0 +1,34 @@
+{
+  "_hinweis": "Einstellungen des Kanals. Der Workflow /neues-video liest diese Datei. Einfach anpassen: Nische, Ton, Figuren, Stimmen.",
+  "language": "de",
+  "niche": "Faszinierende Fakten, Geschichte und kleine Rätsel, erzählt als 3D-Animation",
+  "audience": "Neugierige Menschen zwischen 16 und 35 im deutschsprachigen Raum",
+  "tone": "Lebendig, überraschend und klar. Kurze Sätze. Kein Fachjargon ohne Erklärung. Nie belehrend.",
+  "series": "Robo erklärt",
+  "length": { "minSeconds": 60, "maxSeconds": 100, "wordsPerSecond": 2.6, "targetWords": [170, 250] },
+  "cast": [
+    {
+      "id": "robo", "preset": "robo", "role": "Gastgeber, erklärt und erzählt", "voice": "de-DE-ChristophNeural", "pitch": "+0Hz",
+      "home": null
+    },
+    {
+      "id": "kid", "preset": "kid", "role": "Neugierige Mitspielerin, stellt die Fragen der Zuschauer und reagiert überrascht", "voice": "de-DE-TanjaNeural", "pitch": "+15Hz",
+      "home": null
+    }
+  ],
+  "visual": {
+    "environments": ["studio", "neonCity", "space", "room"],
+    "lighting": ["threePoint", "neon", "rim", "sunset", "noir"],
+    "music": ["neon-pulse", "mystery-drift", "upbeat-spark"],
+    "hint": "Umgebung und Musik zum Thema wählen: Weltraum und Technik = space oder neonCity, Geschichte und Rätsel = mystery-drift mit noir oder rim, Alltag und Psychologie = room oder studio."
+  },
+  "rules": [
+    "Der Hook steht in den ersten 2 Sekunden: Frage, Behauptung oder Widerspruch, höchstens 9 Wörter.",
+    "Alle 3 bis 4 Sekunden ändert sich etwas: Schnitt, Kamera, Emotion oder Effekt.",
+    "Offene Schleifen: eine Frage früh stellen und erst spät beantworten.",
+    "Das letzte Beat greift den Hook wieder auf, damit das Video sich beim Wiederholen nahtlos schließt (meta.loop).",
+    "Nur Fakten, die sich mit einer Quelle belegen lassen. Quellen stehen in story.json unter idea.sources.",
+    "Keine Verletzung von Persönlichkeitsrechten, kein Bezug auf lebende Privatpersonen, keine Panikmache, keine Gesundheitsversprechen."
+  ],
+  "hashtagsAlways": ["#lernenmittiktok", "#wusstest"]
+}

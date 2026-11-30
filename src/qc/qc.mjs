@@ -10,6 +10,7 @@ import { fileURLToPath } from 'node:url';
 import { FFMPEG, FFPROBE, run, parseLoudnormJson } from '../render/ffmpeg.mjs';
 import { loadScene } from '../render/scene.mjs';
 import { LIMITS } from '../lib/presets.js';
+import { lintRetention } from './retention.mjs';
 
 export function parseFps(rate) {
   if (!rate) return 0;
@@ -59,7 +60,9 @@ export function evaluate(m, opts = {}) {
   // Länge
   const d = m.duration;
   add('duration', d >= min && d <= max ? 'pass' : 'fail', `Länge ${d.toFixed(1)} s (Ziel ${min}-${max} s)`);
-  if (m.sizeBytes > 100 * 1024 * 1024) add('size', 'warn', `Datei ${(m.sizeBytes / 1048576).toFixed(0)} MB (über 100 MB)`);
+  const mb = m.sizeBytes / 1048576;
+  add('size', mb > LIMITS.maxSizeMB ? 'fail' : mb > LIMITS.warnSizeMB ? 'warn' : 'pass',
+    `Dateigröße ${mb.toFixed(1)} MB (GitHub lehnt Dateien über 100 MB ab, Ziel unter ${LIMITS.warnSizeMB} MB)`);
 
   // Audio
   const a = m.audio;
@@ -97,6 +100,8 @@ export function evaluate(m, opts = {}) {
     if (s.hook && s.hook.duration > LIMITS.hookMaxSeconds) add('scene-hook-len', 'warn', `Hook-Titel ${s.hook.duration} s lang (empfohlen ≤ ${LIMITS.hookMaxSeconds} s)`);
     add('scene-duration', Math.abs(s.duration - d) <= 0.25 ? 'pass' : 'warn', `Szene ${s.duration} s, Video ${d.toFixed(1)} s`);
     add('captions', s.captions.length ? 'pass' : 'warn', `${s.captions.length} Untertitel`);
+    const lint = lintRetention(s);
+    add('retention', lint.pass ? 'pass' : 'warn', `Retention-Check ${lint.score}/100${lint.findings.length ? `: ${lint.findings.map((f) => f.msg).join(' ')}` : ''}`);
   }
   return checks;
 }
@@ -144,7 +149,10 @@ export async function main(argv) {
   let sceneInfo = null;
   if (args.scene) sceneInfo = loadScene(args.scene).scene;
   const m = await measure(file, sceneInfo);
-  const checks = evaluate(m, { min: args.min ? Number(args.min) : undefined, max: args.max ? Number(args.max) : undefined });
+  const checks = evaluate(m, {
+    min: args.min ? Number(args.min) : sceneInfo?.qc?.min,
+    max: args.max ? Number(args.max) : sceneInfo?.qc?.max,
+  });
   const fails = checks.filter((c) => c.level === 'fail').length;
   const warns = checks.filter((c) => c.level === 'warn').length;
   if (args.json) console.log(JSON.stringify({ file, fails, warns, checks }, null, 2));

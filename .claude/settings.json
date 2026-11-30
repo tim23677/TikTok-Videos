@@ -58,5 +58,17 @@
         "repo": "gyoridavid/threejs-product-skills"
       }
     }
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$CLAUDE_PROJECT_DIR/scripts/cloud-setup.sh\""
+          }
+        ]
+      }
+    ]
   }
 }

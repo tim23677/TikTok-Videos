@@ -6,7 +6,7 @@ Projekt-Repo für KI-generierte TikTok-Videos. Skills liegen in .claude/skills, 
 
 Keys stehen nur in der lokalen .env und werden in Konfigurationsdateien als ${VARIABLE} referenziert. Niemals Keys, Tokens oder eine .env committen. Gepostet wird nur nach meiner ausdrücklichen Freigabe im aktuellen Chat. Jede Plattform, jeder Zeitpunkt und jede Caption wird vorher von mir bestätigt.
 
-Das Zielformat ist MP4 (H.264, AAC), 1080x1920, 9:16, 30 fps, 20 bis 45 Sekunden. Der Hook liegt in den ersten 2 Sekunden.
+Das Zielformat ist MP4 (H.264, AAC), 1080x1920, 9:16, 30 fps, 60 bis 100 Sekunden. Der Hook liegt in den ersten 2 Sekunden. Die Datei bleibt unter 95 MB (GitHub-Grenze 100 MB).
 
 ## Ordnerstruktur
 
@@ -14,25 +14,29 @@ Jedes Video bekommt einen Ordner projects/JJJJ-MM-TT-thema/ mit script.md, asset
 
 Für 3D-Videos kommen im Projektordner scene.json, beats.json und audio/ (vo.mp3 und captions.json) dazu. Der Code der 3D-Pipeline liegt in src/, die Tests in tests/ (npm test), die Dokumentation in docs/ (3D-PIPELINE.md, SKILL-MAP.md). Die Vorlage ist projects/2026-11-30-beispiel-neon-roboter/.
 
-## Standard-Ablauf pro Video (3D, kostenlos, ohne Key)
+## Standard-Ablauf: neues Video (automatisch, auch vom Handy)
 
-Das ist der Normalfall für 3D-Animationsvideos. Er braucht kein Blender, keine GPU und keine Bezahldienste. Die Details stehen in docs/3D-PIPELINE.md, der Skill heißt 3d-pipeline.
+Für ein neues Video genügt `/neues-video` (optional mit Thema). Der Skill neues-video führt alles selbst aus: Ideenfindung mit Quellen, Strategie, Skript, Regie, Prüfung durch Kritiker und Faktenprüfer, Stimme, Render, Endkontrolle, Posting-Texte, Ablegen im Repo. Dabei setzt er die Agenten in .claude/agents ein (trend-scout, viral-strategist, story-writer, scene-director, viral-critic, fact-checker, qc-reviewer, publisher-copywriter) und die dazu passenden Skills. Die Regeln dafür stehen in docs/VIRAL-PLAYBOOK.md, der Ablauf und die Handy-Anleitung in docs/WORKFLOW.md, die Technik in docs/3D-PIPELINE.md. Kanal, Figuren und Stimmen stehen in channel.json, bereits umgesetzte Themen in ideas/log.json.
 
-1. Idee und Hook recherchieren (Skills siehe docs/SKILL-MAP.md). Projektordner anlegen, script.md und notes.md schreiben.
-2. beats.json mit Startzeit und Satz je Zeile festlegen. Hook in den ersten 2 Sekunden, 20 bis 45 Sekunden Gesamtlänge.
-3. Sprache und wortgenaue Untertitel erzeugen: uv run --with edge-tts python scripts/tts.py projects/<name>/beats.json --out projects/<name>/audio/vo.mp3 --captions projects/<name>/audio/captions.json --duration <s> --speaker <Figur>.
-4. scene.json schreiben und mit npm run validate prüfen. Schlüsselstellen vorher als Standbild ansehen (npm run render -- projects/<name> --still <s> --scale 0.4).
-5. Rendern und prüfen: npm run make -- projects/<name> --preview, dann npm run make -- projects/<name>. Der zweite Aufruf endet mit der Qualitätsprüfung (Format, Lautheit, Hook, schwarze Frames).
-6. Bei FAIL die Ursache beheben und neu rendern. Erst ein Video ohne FAIL zeige ich dir zur Freigabe.
-   Hat ein Video die Qualitätsprüfung ohne FAIL bestanden, committe ich videos/<name>.mp4 zusammen mit dem Projektordner und pushe auf main, damit es im GitHub-Repo liegt. Das ist kein Posten auf TikTok. Das Repo ist öffentlich, das Video ist danach für alle sichtbar. Falls git push nach Zugangsdaten fragt: einmal gh auth setup-git ausführen (setzt voraus, dass gh angemeldet ist).
-7. Posten nur nach meiner ausdrücklichen Freigabe mit dem Skill upload-post. Vorher zeige ich die Datei, Caption, Plattform und Zeit zur Bestätigung.
+Das Video entsteht in der 3D-Pipeline (kein Blender, keine GPU und keine Bezahldienste nötig) aus projects/<name>/story.json mit `npm run build-video -- projects/<name>`. Ist das Rendern in der Sitzung nicht möglich, baut die GitHub-Action Video bauen es nach einem Push von projects/<name>/render.request. Fertige Videos liegen in videos/ und werden ins Repo committet.
+
+Posten gibt es nur nach meiner ausdrücklichen Freigabe mit dem Skill upload-post. Vorher zeige ich Datei, Beschreibung, Plattform und Zeit zur Bestätigung. Ich behaupte nie, dass ein Video viral geht.
+
+### Einzelschritte von Hand (3D, kostenlos, ohne Key)
+
+1. Projektordner anlegen, `story.json` schreiben (Vorlage: Agent story-writer) und prüfen: `npm run validate-story -- projects/<name>`.
+2. Bauen: `npm run build-video -- projects/<name>` (Sprache, Szene, Retention-Check, Render, Qualitätsprüfung). Vorschau mit `--preview`.
+3. Bei FAIL die Ursache beheben und neu bauen. Ein Video mit FAIL zeige ich nicht zur Freigabe.
+4. Hat das Video die Prüfung ohne FAIL bestanden, committe ich videos/<name>.mp4 zusammen mit dem Projektordner und pushe auf main, damit es im GitHub-Repo liegt. Das ist kein Posten auf TikTok. Das Repo ist öffentlich, das Video ist danach für alle sichtbar. Falls git push nach Zugangsdaten fragt: einmal gh auth setup-git ausführen (setzt voraus, dass gh angemeldet ist).
+
+Das ältere, von Hand geschriebene scene.json-Verfahren (zum Beispiel für das kurze Beispiel projects/2026-11-30-beispiel-neon-roboter) steht in docs/3D-PIPELINE.md.
 
 ## Alternativer Ablauf (Bezahldienste, Faceless-Videos)
 
 Nur auf ausdrücklichen Wunsch oder wenn die 3D-Pipeline nicht passt (zum Beispiel Videos mit echtem Stock-Footage). Kostenpflichtige Schritte kündige ich vorher mit Kosten an.
 
 1. Idee und Hook recherchieren. Skills: viral-tiktok-content, tiktok-marketing mit tt-trend-mapper und tt-hook-scripter.
-2. Skript schreiben, 9:16, 20 bis 45 Sekunden, Hook in den ersten 2 Sekunden. Skills: repurpose-tiktok, tt-hook-scripter, tt-caption-writer, tt-humanizer. Ergebnis in projects/.../script.md.
+2. Skript schreiben, 9:16, 60 bis 100 Sekunden, Hook in den ersten 2 Sekunden. Skills: repurpose-tiktok, tt-hook-scripter, tt-caption-writer, tt-humanizer. Ergebnis in projects/.../script.md.
 3. Voiceover erzeugen mit ElevenLabs (MCP-Server elevenlabs, Skill elevenlabs).
 4. Bilder und Clips erzeugen mit fal (MCP-Server fal-official). Weitere Generatoren: Skills ugc-video-generation, tiktok-ad-creative-generation, ltx2.
 5. Video mit Untertiteln zusammensetzen mit HyperFrames (Plugin hyperframes) oder Remotion (Plugin remotion). Für schnelle Faceless-Videos alternativ automated-video-generator (MCP-Server, siehe unten) oder MoneyPrinterTurbo (siehe tools/moneyprinter-setup.md).

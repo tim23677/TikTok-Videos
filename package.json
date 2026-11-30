@@ -8,10 +8,13 @@
     "node": ">=18"
   },
   "scripts": {
+    "build-video": "node src/render/build.mjs",
+    "trends": "node scripts/trends.mjs",
     "make": "node src/render/make.mjs",
     "render": "node src/render/render.mjs",
     "qc": "node src/qc/qc.mjs",
     "validate": "node src/render/validate-cli.mjs",
+    "validate-story": "node src/render/validate-story-cli.mjs",
     "doctor": "node src/render/doctor.mjs",
     "music": "node scripts/make-music.mjs",
     "test": "node tests/run.mjs"

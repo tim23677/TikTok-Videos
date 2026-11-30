@@ -3,7 +3,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {
-  ENVIRONMENTS, LIGHTING, CAMERA_PRESETS, ANIMATIONS, TRANSITIONS, PARTICLE_TYPES, CHARACTER_PRESETS, LIMITS,
+  ENVIRONMENTS, LIGHTING, CAMERA_PRESETS, ANIMATIONS, TRANSITIONS, PARTICLE_TYPES, CHARACTER_PRESETS, LIMITS, SFX_TYPES,
 } from '../lib/presets.js';
 
 export function normalizeScene(raw) {
@@ -49,8 +49,11 @@ export function validateScene(scene, { baseDir } = {}) {
 
   if (!isNum(scene.duration) || scene.duration <= 0) err('duration muss eine Zahl > 0 sein (Sekunden).');
   const dur = isNum(scene.duration) ? scene.duration : 0;
-  if (dur && (dur < LIMITS.minDuration || dur > LIMITS.maxDuration)) {
-    warn(`duration ${dur}s liegt außerhalb ${LIMITS.minDuration}-${LIMITS.maxDuration}s (Zielformat).`);
+  // Eine Szene darf den Längenbereich über qc.min/qc.max bewusst überschreiben (z. B. ein kurzes Beispiel).
+  const minLen = scene.qc?.min ?? LIMITS.minDuration;
+  const maxLen = scene.qc?.max ?? LIMITS.maxDuration;
+  if (dur && (dur < minLen || dur > maxLen)) {
+    warn(`duration ${dur}s liegt außerhalb ${minLen}-${maxLen}s (Zielformat).`);
   }
   if (scene.width !== LIMITS.targetWidth || scene.height !== LIMITS.targetHeight) {
     warn(`Auflösung ${scene.width}x${scene.height} weicht vom Zielformat ${LIMITS.targetWidth}x${LIMITS.targetHeight} ab.`);
@@ -133,11 +136,21 @@ export function validateScene(scene, { baseDir } = {}) {
 
   // Audio
   const a = scene.audio;
+  for (const id of Object.keys(a.speakerTracks || {})) {
+    if (!ids.has(id)) err(`audio.speakerTracks: "${id}" ist keine Figur.`);
+  }
+  for (const [i, s] of (a.sfx || []).entries()) {
+    if (!SFX_TYPES.includes(s.type)) err(`audio.sfx[${i}].type "${s.type}" unbekannt. Erlaubt: ${SFX_TYPES.join(', ')}`);
+    if (!isNum(s.t) || s.t < 0 || s.t > dur) err(`audio.sfx[${i}].t liegt außerhalb der Szene.`);
+  }
   if (a.musicVolume !== undefined && (!isNum(a.musicVolume) || a.musicVolume < 0 || a.musicVolume > 1)) err('audio.musicVolume muss zwischen 0 und 1 liegen.');
   if (a.voiceoverSpeaker !== undefined && !ids.has(a.voiceoverSpeaker)) err(`audio.voiceoverSpeaker "${a.voiceoverSpeaker}" ist keine Figur.`);
   if (baseDir) {
     for (const key of ['voiceover', 'music']) {
       if (a[key] && !fs.existsSync(path.resolve(baseDir, a[key]))) err(`audio.${key}: Datei nicht gefunden (${a[key]}).`);
+    }
+    for (const [id, file] of Object.entries(a.speakerTracks || {})) {
+      if (!fs.existsSync(path.resolve(baseDir, file))) err(`audio.speakerTracks.${id}: Datei nicht gefunden (${file}).`);
     }
   }
   if (!a.voiceover && !a.music) warn('Keine Audiodateien. Das Video bekommt eine stille Tonspur.');

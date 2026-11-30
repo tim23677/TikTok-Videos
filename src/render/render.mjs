@@ -14,7 +14,7 @@ import { fileURLToPath } from 'node:url';
 
 import { loadScene, validateScene } from './scene.mjs';
 import { FFMPEG, buildAudio, mouthEnvelope, ffmpeg } from './ffmpeg.mjs';
-import { findBrowser, launchWithFallback } from './browser.mjs';
+import { findBrowser, launch, launchWithFallback } from './browser.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, '../..');
@@ -27,7 +27,7 @@ const even = (x) => Math.max(2, Math.round(x / 2) * 2);
 
 export function parseArgs(argv) {
   const opts = { positional: [] };
-  const withValue = new Set(['scale', 'still', 'frames', 'out', 'crf', 'browser', 'preset']);
+  const withValue = new Set(['scale', 'still', 'frames', 'out', 'crf', 'browser', 'preset', 'workers', 'scale3d']);
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     if (a.startsWith('--')) {
@@ -70,6 +70,7 @@ function startServer(sceneJson) {
       res.end(String(e));
     }
   });
+  server.setScene = (json) => { sceneJson = json; }; // Szene darf vor dem ersten Seitenaufruf noch angepasst werden
   return new Promise((resolve) => server.listen(0, '127.0.0.1', () => resolve(server)));
 }
 
@@ -129,72 +130,84 @@ export async function renderProject(argv) {
   let audio = null;
   if (still === null && !opts['no-audio']) {
     audio = await buildAudio({ scene, baseDir, tmpDir, log });
-    if (scene.audio.voiceover && defaultSpeaker) {
-      const voPath = path.resolve(baseDir, scene.audio.voiceover);
-      scene.mouthEnvelope = { [defaultSpeaker]: await mouthEnvelope(voPath, fps, totalFrames) };
+    // Lippenbewegung: pro Sprecher eine eigene Spur (speakerTracks), sonst die Gesamtspur für den Standard-Sprecher.
+    const tracks = scene.audio.speakerTracks
+      ? Object.entries(scene.audio.speakerTracks)
+      : scene.audio.voiceover && defaultSpeaker ? [[defaultSpeaker, scene.audio.voiceover]] : [];
+    if (tracks.length) {
+      const envs = await Promise.all(tracks.map(async ([id, file]) => [id, await mouthEnvelope(path.resolve(baseDir, file), fps, totalFrames)]));
+      scene.mouthEnvelope = Object.fromEntries(envs);
     }
   }
 
   const browserPath = findBrowser(opts.browser);
   if (!browserPath) throw new Error('Kein Chrome/Edge/Chromium gefunden. Mit "npm run doctor" prüfen oder BROWSER_PATH setzen.');
 
+  if (opts.profile) scene.profile = true;
   const server = await startServer(JSON.stringify(scene));
   const port = server.address().port;
   const t0 = Date.now();
-  let browser;
+  const browsers = [];
   try {
     const launched = await launchWithFallback({
       executablePath: browserPath, forceSoftware: !!opts.software, width: scene.renderWidth, height: scene.renderHeight, log,
     });
-    browser = launched.browser;
-    const page = await browser.newPage();
-    page.on('pageerror', (e) => console.error('Seitenfehler:', e.message));
-    page.on('console', (m) => { if (m.type() === 'error') console.error('Browser:', m.text()); });
-    await page.setViewport({ width: scene.renderWidth, height: scene.renderHeight, deviceScaleFactor: 1 });
-    await page.goto(`http://127.0.0.1:${port}/`, { waitUntil: 'load' });
-    await page.waitForFunction('window.__ready === true || window.__error', { timeout: 60000 });
-    const pageError = await page.evaluate('window.__error || null');
-    if (pageError) throw new Error(`Stage konnte nicht starten:\n${pageError}`);
-
+    browsers.push(launched.browser);
     const mime = opts.png || still !== null ? 'image/png' : 'image/jpeg';
-    const grab = async (i) => {
-      const url = await page.evaluate((frame, type, q) => window.renderFrame(frame, type, q), i, mime, 0.95);
-      return Buffer.from(url.slice(url.indexOf(',') + 1), 'base64');
-    };
+
+    // Ohne GPU rechnet die 3D-Szene standardmäßig in 0.67-facher Auflösung (siehe stage.js, scale3d).
+    if (opts.scale3d !== undefined || (launched.info.software && scene.quality?.scale3d === undefined)) {
+      scene.quality = { ...(scene.quality || {}), scale3d: opts.scale3d !== undefined ? parseFloat(opts.scale3d) : SOFTWARE_SCALE3D };
+      log(`3D-Szene wird mit Faktor ${scene.quality.scale3d} berechnet (Hook und Untertitel bleiben scharf).`);
+      server.setScene(JSON.stringify(scene));
+    }
 
     if (still !== null) {
+      const page = await openStage(launched.browser, port, scene);
+      const url = await page.evaluate((frame, type, q) => window.renderFrame(frame, type, q), first, mime, 0.95);
       const outPng = opts.out || path.join(outDir, `${name}-t${(first / fps).toFixed(2)}.png`);
-      fs.writeFileSync(outPng, await grab(first));
+      fs.writeFileSync(outPng, Buffer.from(url.slice(url.indexOf(',') + 1), 'base64'));
       log(`Standbild geschrieben: ${outPng}`);
       return { still: outPng };
     }
 
-    const videoTmp = path.join(tmpDir, 'video.mp4');
-    const enc = spawn(FFMPEG, [
-      '-hide_banner', '-y', '-f', 'image2pipe', '-framerate', String(fps), '-c:v', mime === 'image/png' ? 'png' : 'mjpeg', '-i', '-',
-      '-c:v', 'libx264', '-preset', opts.preset || 'medium', '-crf', String(opts.crf || 18), '-pix_fmt', 'yuv420p', '-r', String(fps), '-an', videoTmp,
-    ], { stdio: ['pipe', 'ignore', 'pipe'] });
-    const encErr = [];
-    enc.stderr.on('data', (d) => encErr.push(d));
-    const encDone = new Promise((resolve, reject) => {
-      enc.on('error', reject);
-      enc.on('close', (code) => (code === 0 ? resolve() : reject(new Error(`FFmpeg-Encoder Fehler ${code}: ${Buffer.concat(encErr).toString().slice(-600)}`))));
-    });
-    enc.stdin.on('error', () => {}); // Fehler kommt über encDone
-
     const count = last - first;
-    log(`Rendere ${count} Frames (${scene.renderWidth}x${scene.renderHeight}, ${fps} fps) ...`);
-    for (let i = first; i < last; i++) {
-      const buf = await grab(i);
-      if (!enc.stdin.write(buf)) await once(enc.stdin, 'drain');
-      const done = i - first + 1;
-      if (done % 30 === 0 || done === count) {
-        const el = (Date.now() - t0) / 1000;
-        log(`  ${done}/${count} Frames, ${fmtSeconds(el)} vergangen, Rest etwa ${fmtSeconds((el / done) * (count - done))}`);
-      }
+    const workers = chooseWorkers(opts.workers, count);
+    for (let i = 1; i < workers; i++) {
+      browsers.push(await launch({ executablePath: browserPath, software: launched.info.software, width: scene.renderWidth, height: scene.renderHeight }));
     }
-    enc.stdin.end();
-    await encDone;
+    const chunk = Math.ceil(count / workers);
+    const segments = [];
+    for (let w = 0; w < workers; w++) {
+      const a = first + w * chunk;
+      const b = Math.min(last, a + chunk);
+      if (a < b) segments.push({ index: w, first: a, last: b, file: path.join(tmpDir, `seg${w}.mp4`) });
+    }
+    log(`Rendere ${count} Frames (${scene.renderWidth}x${scene.renderHeight}, ${fps} fps) mit ${segments.length} ${segments.length === 1 ? 'Prozess' : 'parallelen Prozessen'} ...`);
+
+    let done = 0;
+    const onFrame = () => {
+      done++;
+      if (done % 60 === 0 || done === count) {
+        const el = (Date.now() - t0) / 1000;
+        log(`  ${done}/${count} Frames (${Math.round((done / count) * 100)} %), ${fmtSeconds(el)} vergangen, Rest etwa ${fmtSeconds((el / done) * (count - done))}`);
+      }
+    };
+    const profs = await Promise.all(segments.map((s) => renderSegment({
+      browser: browsers[s.index], port, scene, first: s.first, last: s.last, mime, fps, outFile: s.file,
+      preset: opts.preset || 'medium', crf: opts.crf || DEFAULT_CRF, onFrame,
+    })));
+    if (opts.profile) {
+      for (const p of profs.filter(Boolean)) log(`Profil: Rendern ${(p.render / p.frames).toFixed(0)} ms, Auslesen+JPEG ${(p.encode / p.frames).toFixed(0)} ms pro Frame (${p.frames} Frames)`);
+    }
+
+    let videoTmp = segments[0].file;
+    if (segments.length > 1) {
+      videoTmp = path.join(tmpDir, 'video.mp4');
+      const list = path.join(tmpDir, 'segments.txt');
+      fs.writeFileSync(list, segments.map((s) => `file '${s.file.replace(/\\/g, '/').replace(/'/g, "'\\''")}'`).join('\n'));
+      await ffmpeg(['-f', 'concat', '-safe', '0', '-i', list, '-c', 'copy', videoTmp]);
+    }
 
     // Fertige Videos liegen versioniert in videos/, Zwischendateien und Standbilder in output/ (nicht versioniert).
     const videosDir = path.join(ROOT, 'videos');
@@ -207,18 +220,66 @@ export async function renderProject(argv) {
     await ffmpeg(muxArgs);
 
     const stats = {
-      file: finalPath, frames: count, fps, width: scene.renderWidth, height: scene.renderHeight,
-      renderer: launched.info.renderer, software: launched.info.software,
+      file: finalPath, frames: count, fps, width: scene.renderWidth, height: scene.renderHeight, workers: segments.length,
+      renderer: launched.info.renderer, software: launched.info.software, sizeMB: Math.round(fs.statSync(finalPath).size / 104857.6) / 10,
       renderSeconds: Math.round((Date.now() - t0) / 100) / 10, silentAudio: audio ? audio.silent : null,
     };
     fs.writeFileSync(path.join(outDir, `${name}.render.json`), JSON.stringify(stats, null, 2)); // enthält lokale Pfade, bleibt in output/
-    log(`Fertig: ${finalPath} (${fmtSeconds(stats.renderSeconds)})`);
+    log(`Fertig: ${finalPath} (${stats.sizeMB} MB, ${fmtSeconds(stats.renderSeconds)})`);
     return stats;
   } finally {
-    if (browser) await browser.close();
+    await Promise.all(browsers.map((b) => b.close().catch(() => {})));
     server.close();
     if (!opts['keep-tmp']) fs.rmSync(tmpDir, { recursive: true, force: true });
   }
+}
+
+const DEFAULT_CRF = 20;
+const SOFTWARE_SCALE3D = 0.67;
+
+/** Anzahl paralleler Browser. Standard 1: SwiftShader nutzt schon alle Kerne, mehr Prozesse waren in Messungen langsamer. */
+export function chooseWorkers(requested, frameCount) {
+  if (requested === undefined) return 1;
+  return Math.max(1, Math.min(Number(requested) || 1, frameCount));
+}
+
+async function openStage(browser, port, scene) {
+  const page = await browser.newPage();
+  page.on('pageerror', (e) => console.error('Seitenfehler:', e.message));
+  page.on('console', (m) => { if (m.type() === 'error') console.error('Browser:', m.text()); });
+  await page.setViewport({ width: scene.renderWidth, height: scene.renderHeight, deviceScaleFactor: 1 });
+  await page.goto(`http://127.0.0.1:${port}/`, { waitUntil: 'load' });
+  await page.waitForFunction('window.__ready === true || window.__error', { timeout: 60000 });
+  const pageError = await page.evaluate('window.__error || null');
+  if (pageError) throw new Error(`Stage konnte nicht starten:\n${pageError}`);
+  return page;
+}
+
+/** Rendert die Frames [first, last) in einem eigenen Browser und kodiert sie zu einem Videosegment. */
+async function renderSegment({ browser, port, scene, first, last, mime, fps, outFile, preset, crf, onFrame }) {
+  const page = await openStage(browser, port, scene);
+  const enc = spawn(FFMPEG, [
+    '-hide_banner', '-y', '-f', 'image2pipe', '-framerate', String(fps), '-c:v', mime === 'image/png' ? 'png' : 'mjpeg', '-i', '-',
+    // Begrenzte Bitrate hält ein 100-Sekunden-Video deutlich unter GitHubs Grenze von 100 MB pro Datei.
+    '-c:v', 'libx264', '-preset', preset, '-crf', String(crf), '-maxrate', '5M', '-bufsize', '10M',
+    '-pix_fmt', 'yuv420p', '-r', String(fps), '-an', outFile,
+  ], { stdio: ['pipe', 'ignore', 'pipe'] });
+  const encErr = [];
+  enc.stderr.on('data', (d) => encErr.push(d));
+  const encDone = new Promise((resolve, reject) => {
+    enc.on('error', reject);
+    enc.on('close', (code) => (code === 0 ? resolve() : reject(new Error(`FFmpeg-Encoder Fehler ${code}: ${Buffer.concat(encErr).toString().slice(-600)}`))));
+  });
+  enc.stdin.on('error', () => {}); // Fehler kommt über encDone
+  for (let i = first; i < last; i++) {
+    const url = await page.evaluate((frame, type, q) => window.renderFrame(frame, type, q), i, mime, 0.95);
+    const buf = Buffer.from(url.slice(url.indexOf(',') + 1), 'base64');
+    if (!enc.stdin.write(buf)) await once(enc.stdin, 'drain');
+    onFrame();
+  }
+  enc.stdin.end();
+  await encDone;
+  return page.evaluate('window.__prof || null');
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

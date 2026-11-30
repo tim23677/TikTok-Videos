@@ -1,5 +1,6 @@
 {
   "title": "Der Roboter und das Geheimnis",
+  "qc": { "min": 20, "max": 45 },
   "duration": 24,
   "environment": "neonCity",
   "lighting": "neon",

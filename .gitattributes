@@ -1,0 +1,4 @@
+# Skripte, die unter Linux laufen, müssen LF-Zeilenenden behalten (auch wenn unter Windows ausgecheckt wird).
+*.sh text eol=lf
+*.yml text eol=lf
+*.py text eol=lf

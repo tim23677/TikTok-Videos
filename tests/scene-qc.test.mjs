@@ -135,7 +135,7 @@ function goodMetrics() {
   return {
     video: { codec_name: 'h264', pix_fmt: 'yuv420p', width: 1080, height: 1920, avg_frame_rate: '30/1', sample_aspect_ratio: '1:1' },
     audio: { codec_name: 'aac' },
-    duration: 24, sizeBytes: 5e6, black: [], freeze: [],
+    duration: 72, sizeBytes: 5e6, black: [], freeze: [],
     loudness: { input_i: '-14.1', input_tp: '-2.0' },
     scene: null,
   };
@@ -154,9 +154,13 @@ test('QC: falsche Auflösung, fps, Codec und Länge sind FAIL', () => {
   m.video.avg_frame_rate = '24/1';
   m.video.codec_name = 'hevc';
   m.duration = 12;
+  m.sizeBytes = 120 * 1048576;
   const c = evaluate(m);
   for (const id of ['resolution', 'fps', 'codec', 'duration']) assert.equal(level(c, id), 'fail', id);
   assert.equal(level(evaluate(m, { min: 5, max: 20 }), 'duration'), 'pass');
+  assert.equal(level(c, 'size'), 'fail', 'Datei über 95 MB muss scheitern');
+  m.sizeBytes = 85 * 1048576;
+  assert.equal(level(evaluate(m), 'size'), 'warn');
 });
 
 test('QC: Lautheit, stumme Tonspur, fehlendes Audio', () => {
@@ -182,7 +186,7 @@ test('QC: schwarzer Hook ist FAIL, Ein-/Ausblendung ist erlaubt, Stillstand im H
   blackHook.black = [{ start: 0.5, end: 1.5, duration: 1 }];
   assert.equal(level(evaluate(blackHook), 'hook-black'), 'fail');
   const fadeOut = goodMetrics();
-  fadeOut.black = [{ start: 23.6, end: 24, duration: 0.4 }];
+  fadeOut.black = [{ start: 71.6, end: 72, duration: 0.4 }];
   const c = evaluate(fadeOut);
   assert.equal(level(c, 'hook-black'), 'pass');
   assert.equal(level(c, 'black'), undefined);

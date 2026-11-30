@@ -1,0 +1,129 @@
+name: Video bauen
+
+# Baut ein Video auf einem GitHub-Rechner, wenn das Rendern in der eigenen Sitzung nicht geht
+# (Handy, Cloud-Sitzung ohne Browser oder GPU). Zwei Auslöser:
+#  1. Eine Datei projects/<name>/render.request wird gepusht (legt der Workflow neues-video an).
+#  2. Von Hand in der GitHub-App: Actions, "Video bauen", "Run workflow", Projektordner eintragen.
+# Der Lauf erzeugt bei Bedarf Sprache und Untertitel, baut die Szene, rendert ohne GPU (Software),
+# prüft die Qualität und legt das fertige MP4 unter videos/ im Repo ab. Es wird nichts gepostet.
+
+on:
+  workflow_dispatch:
+    inputs:
+      project:
+        description: 'Projektordner, z. B. projects/2026-12-01-thema'
+        required: true
+      quality:
+        description: '3D-Auflösung von 0.4 bis 1.0 (kleiner ist schneller, 0.6 ist ein guter Kompromiss)'
+        default: '0.6'
+      skip_tts:
+        description: 'Vorhandene Sprache verwenden statt neu zu erzeugen'
+        type: boolean
+        default: false
+  push:
+    paths:
+      - 'projects/*/render.request'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: video-bauen
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Abhängigkeiten
+        run: |
+          npm ci --no-audit --no-fund
+          pip install --quiet edge-tts
+
+      - name: Projekte bestimmen
+        id: find
+        env:
+          EVENT: ${{ github.event_name }}
+          INPUT_PROJECT: ${{ inputs.project }}
+        run: |
+          if [ "$EVENT" = "workflow_dispatch" ]; then
+            LIST="$INPUT_PROJECT"
+          else
+            LIST=$(ls projects/*/render.request 2>/dev/null | xargs -r -n1 dirname | tr '\n' ' ')
+          fi
+          echo "projects=$LIST" >> "$GITHUB_OUTPUT"
+          if [ -z "$(echo "$LIST" | tr -d ' ')" ]; then echo "Keine Anfrage offen, nichts zu tun."; fi
+
+      - name: Umgebung prüfen
+        if: steps.find.outputs.projects != ''
+        run: |
+          export BROWSER_PATH="$(command -v google-chrome || command -v chromium || command -v chromium-browser)"
+          echo "BROWSER_PATH=$BROWSER_PATH" >> "$GITHUB_ENV"
+          npm run doctor
+
+      - name: Video bauen
+        if: steps.find.outputs.projects != ''
+        env:
+          QUALITY: ${{ inputs.quality || '0.6' }}
+          SKIP_TTS: ${{ inputs.skip_tts }}
+          PROJECTS: ${{ steps.find.outputs.projects }}
+        run: |
+          set -o pipefail
+          for P in $PROJECTS; do
+            P="${P%/}"
+            NAME=$(basename "$P")
+            SKIP=""
+            if [ "$SKIP_TTS" = "true" ]; then SKIP="--skip-tts"; fi
+            npm run build-video -- "$P" --software --scale3d "$QUALITY" $SKIP 2>&1 | tee "build-$NAME.log"
+            echo "$NAME" >> built.txt
+          done
+
+      - name: Ergebnis ablegen
+        if: steps.find.outputs.projects != ''
+        env:
+          BRANCH: ${{ github.ref_name }}
+          REPO: ${{ github.repository }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for NAME in $(cat built.txt); do
+            git rm -q --ignore-unmatch "projects/$NAME/render.request"
+            git add -f "videos/$NAME.mp4" "projects/$NAME" ideas 2>/dev/null || true
+            {
+              echo "### $NAME"
+              echo "Video: https://github.com/$REPO/blob/$BRANCH/videos/$NAME.mp4"
+              echo '```'
+              tail -30 "build-$NAME.log"
+              echo '```'
+            } >> "$GITHUB_STEP_SUMMARY"
+          done
+          git commit -m "Video gebaut (GitHub-Action): $(tr '\n' ' ' < built.txt)" || { echo "Nichts zu committen."; exit 0; }
+          git pull --rebase origin "$BRANCH"
+          git push origin "HEAD:$BRANCH"
+          if [ "$BRANCH" != "main" ]; then
+            git push origin HEAD:main || echo "main konnte nicht aktualisiert werden (kein Fast-Forward). Das Video liegt auf dem Branch $BRANCH."
+          fi
+
+      - name: Protokolle sichern
+        if: always() && steps.find.outputs.projects != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-logs
+          path: |
+            build-*.log
+            output/*.render.json
+          if-no-files-found: ignore

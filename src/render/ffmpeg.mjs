@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { spawn } from 'node:child_process';
 import { createRequire } from 'node:module';
+import { renderSfxTrack, writeWav } from './sfx.mjs';
 
 const require = createRequire(import.meta.url);
 
@@ -62,7 +63,8 @@ export async function buildAudio({ scene, baseDir, tmpDir, log = () => {} }) {
   const mixPath = path.join(tmpDir, 'mix.wav');
   const outPath = path.join(tmpDir, 'audio.wav');
 
-  if (!vo && !music) {
+  const sfxEvents = a.sfx || [];
+  if (!vo && !music && !sfxEvents.length) {
     await ffmpeg(['-f', 'lavfi', '-i', 'anullsrc=r=48000:cl=stereo', '-t', String(dur), outPath]);
     return { path: outPath, silent: true };
   }
@@ -70,19 +72,27 @@ export async function buildAudio({ scene, baseDir, tmpDir, log = () => {} }) {
   const inputs = [];
   const filters = [];
   const norm = 'aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo';
+  const nextIndex = () => inputs.filter((x) => x === '-i').length - 1;
   let voLabel = null;
   let muLabel = null;
+  let sxLabel = null;
   if (vo) {
     inputs.push('-i', vo);
-    filters.push(`[${inputs.filter((x) => x === '-i').length - 1}:a]${norm},apad[vo]`);
+    filters.push(`[${nextIndex()}:a]${norm},apad[vo]`);
     voLabel = 'vo';
   }
   if (music) {
     inputs.push('-i', music);
-    const idx = inputs.filter((x) => x === '-i').length - 1;
     const vol = a.musicVolume ?? 0.18;
-    filters.push(`[${idx}:a]${norm},volume=${vol},aloop=loop=-1:size=2147483647,atrim=0:${dur}[mu]`);
+    filters.push(`[${nextIndex()}:a]${norm},volume=${vol},aloop=loop=-1:size=2147483647,atrim=0:${dur}[mu]`);
     muLabel = 'mu';
+  }
+  if (sfxEvents.length) {
+    const sfxPath = path.join(tmpDir, 'sfx.wav');
+    writeWav(sfxPath, renderSfxTrack(sfxEvents, dur));
+    inputs.push('-i', sfxPath);
+    filters.push(`[${nextIndex()}:a]${norm},volume=${a.sfxVolume ?? 0.5}[sx]`);
+    sxLabel = 'sx';
   }
   let last;
   if (voLabel && muLabel) {
@@ -92,6 +102,14 @@ export async function buildAudio({ scene, baseDir, tmpDir, log = () => {} }) {
     last = 'mix';
   } else {
     last = voLabel || muLabel;
+  }
+  if (sxLabel) {
+    if (last) {
+      filters.push(`[${last}][${sxLabel}]amix=inputs=2:duration=longest:normalize=0[mixsx]`);
+      last = 'mixsx';
+    } else {
+      last = sxLabel;
+    }
   }
   filters.push(`[${last}]atrim=0:${dur},apad=whole_dur=${dur}[out]`);
   await ffmpeg([...inputs, '-filter_complex', filters.join(';'), '-map', '[out]', '-ar', '48000', '-ac', '2', mixPath]);
