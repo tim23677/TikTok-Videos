@@ -50,7 +50,7 @@ Faceless-Videos ohne Videomodell: directing-stickman-videos (Strichmännchen) un
 
 ## 3D und realistischere Optik (kostenlos)
 
-Blender: Das Plugin blender-agent-skills (28 Skills für Modellieren, Rigging, Licht, Materialien, Animation, Rendern) und der bereits vorhandene Skill blender steuern Blender 5.3. Der MCP-Server blenderwright (gepinnt auf 3.1.1) braucht ein laufendes Blender mit dem blenderwright-Addon, sonst bleibt er ohne Verbindung. Ohne GPU rendert Blender mit Cycles nur auf der CPU und braucht entsprechend lange. Für 9:16-Clips die Auflösung klein halten und wenig Samples verwenden.
+Blender: Das Plugin blender-agent-skills (28 Skills für Modellieren, Rigging, Licht, Materialien, Animation, Rendern) und der bereits vorhandene Skill blender steuern Blender 5.3. Der MCP-Server blenderwright (gepinnt auf 3.1.1) braucht ein laufendes Blender mit dem blenderwright-Addon, sonst bleibt er ohne Verbindung. Zusätzlich steht der Server blender (mcp-for-blender) in der .mcp.json, mit eigenem Addon "MCP for Blender". Es ist immer nur einer der beiden in Blender aktiv. Einrichtung auf dem eigenen Rechner: tools/blender-mcp-setup.md und scripts/blender-mcp-setup.ps1 oder .sh. In einer Cloud-Sitzung ohne Blender bleiben beide ohne Verbindung. Ohne GPU rendert Blender mit Cycles nur auf der CPU und braucht entsprechend lange. Für 9:16-Clips die Auflösung klein halten und wenig Samples verwenden.
 
 Three.js im Browser: threejs-animation, particle-system, shader-glsl, das Plugin threejs-product-showcases (3D-Drehteller, Mockups mit Screenshot oder Video), threejs-animatic, code-3d-explainer und code-path-traced-film. Sie rendern per Code und brauchen weder Blender noch eine GPU, die Optik ist stilisiert und nicht fotorealistisch.
 

@@ -20,6 +20,12 @@
       "args": [
         "blenderwright==3.1.1"
       ]
+    },
+    "blender": {
+      "command": "uvx",
+      "args": [
+        "mcp-for-blender"
+      ]
     }
   }
 }
