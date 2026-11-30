@@ -56,6 +56,10 @@ Three.js im Browser: threejs-animation, particle-system, shader-glsl, das Plugin
 
 Fotorealistisches KI-Video ist nicht kostenlos. Der Skill ltx2 braucht eine eigene GPU oder RunPod, die Hosted-Anbieter (fal, Runway) rechnen pro Generierung ab. Das nur nach meiner Bestätigung nutzen.
 
+## 3D-Animationsvideos
+
+Für 3D-Shorts stehen zusätzlich Skills aus fremden Repos bereit (Quellen und Hinweise in tools/third-party-skills.md): claude-3d-animated-shorts und claude-animated-shorts (three.js mit Remotion), beta-version-toon-studio und beta-version-blox-studio (Blender), make-short (Blender, Erklär-Shorts), brief2mp4 (HyperFrames, Three.js, Blender mit Prüfung der fertigen Datei), blender-film, blender-car-film und blender-forest, create-blender-story-video, creator-toy-intro, low-poly, minecraft, kurzgesagt, breakdown, map-route, graph, stick-figure, zach-3d-films, zach-d-films, minimalistic-graphics, dan-koe, dazu die 3d-Skills für Three.js-Materialien und Szenen. Blender läuft in Cloud-Sitzungen nach tools/blender-mcp-setup.md. Vorlagen im Stil benannter Kanäle oder Personen (dan-koe, zach-d-films, claude-3d-animated-shorts) übernehmen nur die Technik, keine Namen, Logos oder Markenzeichen. Bezahlte Dienste in diesen Skills (RunPod, Seedance, HeyGen, Higgsfield) nur nach meiner Bestätigung, die Stimme kommt immer von ElevenLabs.
+
 ## Arbeitsweise
 
 Vor dem Erzeugen kostenpflichtiger Medien (fal, ElevenLabs, ugc-video-generation) nenne ich kurz, was erzeugt wird und was es etwa kostet, und warte bei größeren Mengen auf meine Bestätigung. Zwischenstände speichere ich im Projektordner des jeweiligen Videos.
