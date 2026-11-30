@@ -1,69 +1,63 @@
 # TikTok-Videos
 
-Projekt-Repo für KI-generierte TikTok-Videos. Skills liegen in .claude/skills, Agenten in .claude/agents, Plugins in .claude/settings.json, MCP-Server in .mcp.json. Der vollständige Ablauf für ein 60-Sekunden-3D-Animationsvideo steht in docs/workflow-3d-tiktok-60s.md und hat Vorrang vor der Kurzfassung weiter unten. Weniger passende Skills liegen in tools/skills-archiv und werden nicht geladen (Liste und Wiederaktivierung dort in der README).
+Projekt-Repo für deutsche TikTok-Videos, bevorzugt 3D-Animation, mit kostenlosen lokalen Werkzeugen. Skills liegen in .claude/skills, Agenten in .claude/agents, Hooks in .claude/hooks, Plugins in .claude/settings.json, MCP-Server in .mcp.json. Die Produktions-CLI ist `python tiktok.py`. Architektur: docs/architecture.md. Kostenlose Nutzung Schritt für Schritt: docs/free-production-guide.md. Fremde Projekte und ihre Lizenzen: docs/github-integrations.md.
 
 ## Grundregeln
 
-Keys stehen nur in der lokalen .env und werden in Konfigurationsdateien als ${VARIABLE} referenziert. Niemals Keys, Tokens oder eine .env committen. Gepostet wird nur nach meiner ausdrücklichen Freigabe im aktuellen Chat. Jede Plattform, jeder Zeitpunkt und jede Caption wird vorher von mir bestätigt.
+Kosten: Alles Neue muss kostenlos und lokal nutzbar sein. Kostenpflichtige oder kontogebundene Dienste (fal, ElevenLabs, Runway, HeyGen, Higgsfield, OpenAI, RunPod, Upload-Post und ähnliche) bleiben nur als optionale Altlast bestehen und werden nie automatisch aufgerufen. Der Hook .claude/hooks/block-paid-tools.sh sperrt sie, bis der Nutzer ALLOW_PAID_TOOLS=1 setzt. Kein neues Werkzeug, keine neue Funktion darf einen bezahlten Dienst voraussetzen. Ist etwas ohne Bezahlung nicht sinnvoll machbar, wird es als optional dokumentiert und es gibt eine kostenlose Alternative.
 
-Das Zielformat ist MP4 (H.264, AAC), 1080x1920, 9:16, 30 fps, 20 bis 60 Sekunden, bei 3D-Animationsvideos standardmäßig 60 Sekunden. Der Hook liegt in den ersten 2 Sekunden.
+Schlüssel stehen nur in der lokalen .env und werden in Konfigurationsdateien als ${VARIABLE} referenziert. Niemals Keys, Tokens oder eine .env committen. Gepostet wird nur nach meiner ausdrücklichen Freigabe im aktuellen Chat. Jede Plattform, jeder Zeitpunkt und jede Caption wird vorher von mir bestätigt. Automatisches Veröffentlichen gibt es nicht, nur Vorbereitung.
+
+Das Zielformat ist MP4 (H.264, AAC), 1080x1920, 9:16, 30 fps, 20 bis 60 Sekunden, bei 3D-Animationsvideos standardmäßig 60 Sekunden. Der Hook liegt in den ersten 2 Sekunden. Wichtiges liegt in der Sicherheitszone (x 120 bis 888, y 288 bis 1248).
+
+Lizenzen: Neue Quellen vor der Installation auf Lizenz, Kosten und Schlüsselpflicht prüfen. Ohne Lizenzdatei oder mit Bezahlpflicht wird nichts installiert.
 
 ## Ordnerstruktur
 
-Jedes Video bekommt einen Ordner projects/JJJJ-MM-TT-thema/ mit script.md, assets/ und notes.md. Wiederverwendbare Dateien (Logos, Schriften, Musik) liegen in assets/, Musik in assets/music/. Fertige Videos landen in output/ (nicht versioniert). Externe Tools liegen in tools/.
+Jedes Video bekommt einen Ordner projects/JJJJ-MM-TT-thema/ mit brief.md, script.md, storyboard.md, shotlist.json, project.json (Schema in tiktok/schema/project.schema.json), assets/, audio/, subtitles/, renders/, qa-report.md und production-log.md. Die Vorlage liegt in projects/_vorlage. Fertige Videos landen in output/ (nicht versioniert). Ideenbewertungen in ideas/, Logs in logs/ (beide nicht versioniert). Externe Tools liegen in tools/, archivierte Skills in tools/skills-archiv, archivierte Agenten in tools/agents-archiv.
 
-## Standard-Ablauf pro Video
+## Produktion: Kommandozeile
 
-1. Idee und Hook recherchieren. Skills: viral-tiktok-content, tiktok-marketing mit tt-trend-mapper und tt-hook-scripter.
-2. Skript schreiben, 9:16, 20 bis 60 Sekunden, Hook in den ersten 2 Sekunden. Skills: repurpose-tiktok, tt-hook-scripter, tt-caption-writer, tt-humanizer. Ergebnis in projects/.../script.md.
-3. Voiceover erzeugen mit ElevenLabs (claude.ai-Connector ElevenLabs, Tools mcp__ElevenLabs__creative_*, sonst MCP-Server elevenlabs oder Skill elevenlabs). Siehe Abschnitt Stimme.
-4. Bilder und Clips erzeugen mit fal (MCP-Server fal-official). Weitere Generatoren: Skills ugc-video-generation, tiktok-ad-creative-generation, ltx2.
-5. Video mit Untertiteln zusammensetzen mit HyperFrames (Plugin hyperframes) oder Remotion (Plugin remotion). Für schnelle Faceless-Videos alternativ automated-video-generator (MCP-Server, siehe unten) oder MoneyPrinterTurbo (siehe tools/moneyprinter-setup.md).
-6. Nachbearbeitung und Export als MP4 1080x1920 mit dem Plugin ffmpeg-skill und dem Skill ffmpeg. Einen Skill video-edit von HeyGen gibt es im Quell-Repo heygen-com/skills nicht, er ist deshalb nicht installiert.
-7. Posten nur nach meiner ausdrücklichen Freigabe mit dem Skill upload-post. Vorher zeige ich die Datei, Caption, Plattform und Zeit zur Bestätigung.
+```
+python tiktok.py doctor [--costs]        Werkzeuge und Kosten prüfen
+python tiktok.py idea "Thema"            Idee mit freien Datenquellen bewerten (ohne Thema: Anregungen)
+python tiktok.py create "Thema" [--mode auto|explainer3d|cinematic|threejs|stickman|faceless|horror|product|motion|typography]
+python tiktok.py render <projekt>        fehlende Stufen ausführen, nach Abbruch fortsetzen
+python tiktok.py qa <projekt> [--fix]    QA 0 bis 100, mit automatischen Korrekturen
+python tiktok.py export <projekt>        nach output/ (nur nach bestandener QA)
+python tiktok.py status [projekt]        Produktionsstatus
+python tiktok.py repurpose <video>       langes Video in Shorts umwandeln
+python tiktok.py demo                    kostenloses deutsches Beispielvideo von Anfang bis Ende
+```
 
-## MCP-Server
+Einrichtung ohne Administratorrechte: `bash scripts/setup-free-tools.sh`. In Cloud-Sitzungen erledigt der SessionStart-Hook den Rest (Blender, yt-dlp, Submodul, npm-Pakete).
 
-fal-official (https://mcp.fal.ai/mcp-relay, OAuth) ist der Standard für alle fal-Aufgaben. Das Plugin fal-ai bringt zusätzlich einen lokalen fal-Server mit (erscheint als plugin:fal-ai:fal-ai, hier fal-plugin genannt, braucht FAL_KEY). Nur verwenden, wenn fal-official etwas nicht kann.
+## Agenten und Director
 
-Der ElevenLabs-Connector in claude.ai (Tools mcp__ElevenLabs__creative_generate_speech, creative_list_voices, creative_design_voice und weitere) ist der Standard für alle ElevenLabs-Aufgaben. Er braucht keinen Key im Repo und muss in den claude.ai-Connector-Einstellungen verbunden bleiben.
+Der Einstieg ist der Skill tiktok-director (Ablauf in .claude/skills/tiktok-director/SKILL.md) oder der Agent tiktok-video-director (`claude --agent tiktok-video-director`). Subagenten können keine weiteren Subagenten starten, deshalb koordiniert die Hauptsitzung und beauftragt die Spezial-Agenten: trend-research, scriptwriting, animation-3d, voiceover, video-editing, asset-research, video-qa, publishing-prep. Dazu der Wissensagent viral-video-expert. Aufgaben, Eingaben und Ausgaben stehen in der jeweiligen Datei in .claude/agents.
 
-elevenlabs (https://api.elevenlabs.io/v1/mcp, OAuth) ist der gehostete ElevenLabs-Server aus der .mcp.json und nur der Ersatz, wenn der Connector fehlt. Der alte lokale Server elevenlabs-mcp ist veraltet und nicht eingerichtet.
+## Produktionsprofile
 
-## Stimme
+A Faceless (Texttafeln und freie Bilder, FFmpeg), B 3D-Erklärvideo (Three.js, Blender als Ausweichen), C Cinematic 3D (Blender Workbench, Three.js als Ausweichen), D Stickman (2D-Canvas), E Repurposing (Whisper, Schnitt, 9:16). Der Director wählt das Profil aus der Idee (tiktok/profiles.py) und weicht bei fehlender Engine automatisch auf die kostenlose Ausweichkette aus. KI-Video und UGC mit Menschen sind nicht kostenlos und werden durch 3D oder Faceless ersetzt.
 
-Für jede gesprochene Stimme (Voiceover, Erzähler, Dialog) wird immer ElevenLabs verwendet. Keine anderen TTS-Dienste wie Kokoro, Edge-TTS, Runway-Speech, HeyGen-Speech oder Higgsfield-Audio einsetzen, auch nicht in den Faceless-Werkzeugen. Der Weg: Voice mit creative_list_voices wählen (nur eine ID aus dieser Liste oder von mir, nie aus dem Gedächtnis), Sprache mit creative_generate_speech erzeugen, Modell eleven_v4, falls ich nichts anderes sage. Ich nenne vorher kurz, welche Stimme ich nehme. Fehlt der Connector, sage ich das und weiche nicht stillschweigend auf einen anderen Dienst aus. Der API-Key steht nie im Repo.
+## Stimme und Untertitel
 
-automated-video-generator (lokaler MCP-Server aus dem Submodul tools/automated-video-generator) erzeugt Faceless-Videos aus einem Skript mit Szenen, Untertiteln und Remotion-Rendering. Seine eigene Sprachausgabe (Kokoro, Edge-TTS) wird nicht verwendet. Die Stimme kommt als fertige ElevenLabs-Datei in input/voiceover/, so beschreibt es tools/automated-video-generator/AGENT_EXECUTION_GUIDE.md; ob das Werkzeug damit den eigenen TTS-Schritt vollständig überspringt, ist nicht geprüft. Im Zweifel baue ich das Video mit dem Ablauf aus docs/workflow-3d-tiktok-60s.md. Stock-Footage kommt ohne Pexels-Key von Wikimedia, Internet Archive, Openverse und NASA, oder aus eigenen Dateien in input/visuals/. Gefährliche Werkzeuge bleiben gesperrt (ALLOW_UNSAFE_MCP_TOOLS nicht setzen). Der Docker-Server short-video-maker (tools/short-video-maker) ist nicht eingetragen, weil er einen Pexels-Key braucht und Pexels keine neuen Keys vergibt.
+Standard ist die lokale deutsche Stimme Piper (de_DE-thorsten-high männlich, de_DE-kerstin-medium weiblich, beide CC0). Nach der Erzeugung prüft Whisper die Aussprache (Rundlauf). Transkription und Untertitel nutzen ein mehrsprachiges faster-whisper-Modell (small, für die Endkontrolle medium), nie ein englisches `.en`-Modell. Der Untertitelstil de-mobile steht in tiktok/captions.py: Großbuchstaben, höchstens 3 Wörter pro Einblendung, Wort-Hervorhebung, Wichtiges gelb (im Sprechtext *so* markiert), Umlaute und ß geprüft, keine Umbrüche, Textbreite in der Sicherheitszone. ElevenLabs und andere bezahlte Stimmen nur, wenn ich es für ein Video ausdrücklich verlange. Die eigene Sprachausgabe von automated-video-generator (Kokoro, Edge-TTS) wird nicht verwendet, Edge-TTS ist ein Online-Dienst.
 
-Das Plugin fal-ai startet außerdem die Server playwright, memory, allpepper-memory-bank, sequential-thinking und fal-ai-docker aus der .mcp.json seines Quell-Repos. Sie sind für dieses Projekt nicht nötig.
+## MCP-Server und Plugins
 
-## Zusätzliche kostenlose Werkzeuge
+Lokal und kostenlos: blender (mcp-for-blender, braucht laufendes Blender mit Addon, startet in Cloud-Sitzungen per Hook), blenderwright (alternative Blender-Anbindung, immer nur eine aktiv), automated-video-generator (lokaler Server aus dem Submodul, Faceless-Videos aus Skript, Stock-Footage ohne Schlüssel von Wikimedia, Internet Archive, Openverse und NASA, gefährliche Werkzeuge bleiben gesperrt: ALLOW_UNSAFE_MCP_TOOLS nicht setzen). Optional und kostenpflichtig oder kontogebunden, nie automatisch: fal-official, elevenlabs, das Plugin fal-ai. Plugins ohne Bezahldienst: hyperframes, remotion, ffmpeg-skill, makemyclip-editor, video (braucht yt-dlp), blender-agent-skills, threejs-product-showcases.
 
-Recherche: Das Plugin video (MCP-Server video-analyzer, Befehl /video) liest Transkript, Frames und Zeitleiste aus YouTube-, TikTok- und Instagram-Videos. Es braucht yt-dlp auf dem Rechner, für eigene Transkription zusätzlich einen Whisper-Backend. Die Skills viral-reverse-engineering, trend-jacking, competitor-analysis, audience-research, content-research-and-sourcing und idea-generation-and-ideation ergänzen Schritt 1.
+Schnitt und Werkzeuge: kinocut (`kino`, Apache-2.0, lokal) ist in .venv installiert und über `kino --mcp` als MCP-Server nutzbar. Three.js-Renderer: tools/threejs-renderer. Blender-Bibliothek mit 8 Vorlagen: tiktok/blender_lib.py.
 
-Skripte und Texte: hook-writer, tiktok-script, short-form-video-script, scripting-and-storyboarding, caption-writer, hashtag-strategy, content-calendar und tiktok-growth ergänzen Schritt 2. Einige dieser Skills verweisen auf den Dienst WoopSocial und auf Skills wie brand-profile, die hier nicht installiert sind. Diese Verweise ignorieren.
+## 3D und Renderzeiten
 
-Schnitt und Untertitel: Das Plugin makemyclip-editor schneidet Stille und Wiederholungen heraus, schneidet per Transkript und erzeugt Untertitel lokal ohne Key. Die Skills caption-styles, edit-footage-with-code, short-form-ffmpeg-cookbook, footage-effects, transition-craft, title-design, kinetic-type-art, motion-formats, social-overlays, video-asset-sources, video-moodboard, media-download und media-judge ergänzen die Schritte 5 und 6. media-judge prüft ein fertiges Video vor dem Posten.
+Gemessen in der Cloud (4 CPU-Kerne, keine GPU, 1080x1920 pro Frame): Three.js etwa 0,5 s, Blender Workbench 1,2 s, Blender EEVEE mit 16 Samples 20 s. Für 60 s bei 30 fps (1800 Frames) sind das etwa 15 Minuten, 36 Minuten und 10 Stunden. Deshalb sind Three.js und Blender Workbench der Standard. EEVEE nur für wenige Schlüssel-Shots. Cycles und Fotorealismus sind ohne GPU nicht praktikabel. Blender-Einrichtung: tools/blender-mcp-setup.md. Manim ist ohne Pango-Entwicklungsdateien (Administratorrechte) in der Cloud nicht installierbar und optional (`setup-free-tools.sh --with-manim`).
 
-Faceless-Videos ohne Videomodell: directing-stickman-videos (Strichmännchen) und video-shotcraft (Produktvideos mit Remotion).
+## Zusätzliche kostenlose Werkzeuge (Skills)
 
-## 3D und realistischere Optik (kostenlos)
-
-Blender: Das Plugin blender-agent-skills (28 Skills für Modellieren, Rigging, Licht, Materialien, Animation, Rendern) und der bereits vorhandene Skill blender steuern Blender 5.3. Der MCP-Server blenderwright (gepinnt auf 3.1.1) braucht ein laufendes Blender mit dem blenderwright-Addon, sonst bleibt er ohne Verbindung. Zusätzlich steht der Server blender (mcp-for-blender) in der .mcp.json, mit eigenem Addon "MCP for Blender". Es ist immer nur einer der beiden in Blender aktiv. Einrichtung auf dem eigenen Rechner: tools/blender-mcp-setup.md und scripts/blender-mcp-setup.ps1 oder .sh. In einer Cloud-Sitzung ohne Blender bleiben beide ohne Verbindung. Ohne GPU rendert Blender nur auf der CPU. Gemessen in der Cloud bei 540x960 und 4 Kernen: Workbench 0,3 s pro Frame, EEVEE mit 16 Samples 11,9 s, EEVEE mit Standardwerten etwa 38 s. Für 60 Sekunden bei 30 fps (1800 Frames) heißt das 9 Minuten, 6 Stunden oder 19 Stunden. Deshalb wird in der Cloud mit Workbench oder wenigen EEVEE-Samples gerendert, Details und Alternativen in docs/workflow-3d-tiktok-60s.md. Blender startet in einer Cloud-Sitzung über den SessionStart-Hook (.claude/hooks/session-start.sh), von Hand mit scripts/blender-cloud-setup.sh und scripts/blender-xvfb.sh.
-
-Three.js im Browser: threejs-animation, particle-system, shader-glsl, das Plugin threejs-product-showcases (3D-Drehteller, Mockups mit Screenshot oder Video), threejs-animatic, code-3d-explainer und code-path-traced-film. Sie rendern per Code und brauchen weder Blender noch eine GPU, die Optik ist stilisiert und nicht fotorealistisch.
-
-Fotorealistisches KI-Video ist nicht kostenlos. Der Skill ltx2 braucht eine eigene GPU oder RunPod, die Hosted-Anbieter (fal, Runway) rechnen pro Generierung ab. Das nur nach meiner Bestätigung nutzen.
-
-## 3D-Animationsvideos
-
-Für 3D-Shorts stehen zusätzlich Skills aus fremden Repos bereit (Quellen und Hinweise in tools/third-party-skills.md): claude-3d-animated-shorts und claude-animated-shorts (three.js mit Remotion), beta-version-toon-studio und beta-version-blox-studio (Blender), make-short (Blender, Erklär-Shorts), brief2mp4 (HyperFrames, Three.js, Blender mit Prüfung der fertigen Datei), blender-film, blender-car-film und blender-forest, create-blender-story-video, creator-toy-intro, low-poly, minecraft, kurzgesagt, breakdown, map-route, graph, stick-figure, zach-3d-films, zach-d-films, minimalistic-graphics, dan-koe, dazu die 3d-Skills für Three.js-Materialien und Szenen. Blender läuft in Cloud-Sitzungen nach tools/blender-mcp-setup.md. Vorlagen im Stil benannter Kanäle oder Personen (dan-koe, zach-d-films, claude-3d-animated-shorts) übernehmen nur die Technik, keine Namen, Logos oder Markenzeichen. Bezahlte Dienste in diesen Skills (RunPod, Seedance, HeyGen, Higgsfield) nur nach meiner Bestätigung, die Stimme kommt immer von ElevenLabs.
-
-## Agenten
-
-In .claude/agents liegen zwölf Subagenten: video-director, media-scout und post-producer (Remotion-Produktion), viral-video-expert (Hooks, Retention, Plattform-Algorithmen) und acht hitpop-Rollen: hitpop-planner, hitpop-creative, hitpop-writer, hitpop-scout, hitpop-producer, hitpop-critic, hitpop-reviewer, hitpop-promoter. Subagenten können keine weiteren starten, die Hauptsitzung koordiniert nach tools/hitpop/MAIN-soul.md: Scout, Planner, Creative und Writer vor der Produktion, Producer für die Umsetzung, Critic mit Vetorecht und Reviewer vor jeder Freigabe an mich. Dieselben Regeln wie überall: Stimme nur von ElevenLabs, Posten nur nach meiner Freigabe, kostenpflichtige Generierung nur nach meiner Bestätigung. Weitere Koordinations-Kits (tools/OpenMontage, tools/reelmimic, tools/blendermcp-agno-agent) sind abgelegt, aber nicht eingerichtet. Quellen und Grenzen: tools/third-party-skills.md.
+Recherche: viral-tiktok-content, tiktok-marketing, trend-jacking, viral-reverse-engineering, competitor-analysis, audience-research, content-research-and-sourcing, idea-generation-and-ideation (Skills mit WoopSocial- oder brand-profile-Verweisen: diese Verweise ignorieren). Skript: hook-writer, tiktok-script, short-form-video-script, scripting-and-storyboarding, caption-writer, hashtag-strategy, content-calendar, tt-*-Skills. Schnitt und Look: caption-styles, edit-footage-with-code, short-form-ffmpeg-cookbook, footage-effects, transition-craft, title-design, kinetic-type-art, motion-formats, social-overlays, video-asset-sources, media-judge. 3D und Animation: blender, threejs-animation, particle-system, shader-glsl, code-3d-explainer, code-path-traced-film, claude-3d-animated-shorts, claude-animated-shorts, beta-version-toon-studio, beta-version-blox-studio, make-short, brief2mp4, blender-film, low-poly, minecraft, kurzgesagt, breakdown, map-route, stick-figure, directing-stickman-videos, video-shotcraft, die 3d-Material-Skills. Quellen und Grenzen der Fremd-Skills: tools/third-party-skills.md. Skills, die bezahlte Dienste nennen (ugc-video-generation, tiktok-ad-creative-generation, ltx2, runpod, ai-video, elevenlabs), sind optional und werden nicht ausgeführt.
 
 ## Arbeitsweise
 
-Vor dem Erzeugen kostenpflichtiger Medien (fal, ElevenLabs, ugc-video-generation) nenne ich kurz, was erzeugt wird und was es etwa kostet, und warte bei größeren Mengen auf meine Bestätigung. Zwischenstände speichere ich im Projektordner des jeweiligen Videos.
+Zwischenstände speichere ich im Projektordner. Fehler zuerst mit `qa --fix` beheben, dann gezielt einen Shot neu rendern, nie das ganze Projekt. Alles, was ich nicht getestet habe, nenne ich ungetestet. Der ausführliche manuelle Ablauf steht in docs/workflow-3d-tiktok-60s.md, die CLI automatisiert ihn.
