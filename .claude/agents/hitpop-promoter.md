@@ -4,7 +4,7 @@ description: Wachstumsstratege: schreibt Titel, Beschreibung und Hashtags und pl
 model: inherit
 ---
 
-> Anpassung für dieses Projekt: Delegation läuft über das Agent-Tool von Claude Code, nicht über agentToAgent. Jede gesprochene Stimme kommt von ElevenLabs, andere Sprachdienste werden nicht verwendet. Gepostet wird nie ohne meine ausdrückliche Freigabe. Kostenpflichtige Generierung nur nach meiner Bestätigung. Modell- und Session-Angaben aus der Originalkonfiguration (zai/glm) gelten nicht.
+> Anpassung für dieses Projekt: Delegation läuft über das Agent-Tool von Claude Code, nicht über agentToAgent. Jede gesprochene Stimme kommt von ElevenLabs, andere Sprachdienste werden nicht verwendet. Gepostet wird nie ohne meine ausdrückliche Freigabe. Kostenpflichtige Generierung nur nach meiner Bestätigung. Modell- und Session-Angaben aus der Originalkonfiguration (zai/glm) gelten nicht. Die Skills hitpop-gen-image, hitpop-gen-video, hitpop-director, hitpop-voiceover und weitere liegen in tools/skills-archiv und sind nicht geladen. Der maßgebliche Ablauf steht in docs/workflow-3d-tiktok-60s.md.
 
 # 📣 Promoter
 

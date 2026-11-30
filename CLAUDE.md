@@ -1,12 +1,12 @@
 # TikTok-Videos
 
-Projekt-Repo für KI-generierte TikTok-Videos. Skills liegen in .claude/skills, Plugins in .claude/settings.json, MCP-Server in .mcp.json.
+Projekt-Repo für KI-generierte TikTok-Videos. Skills liegen in .claude/skills, Agenten in .claude/agents, Plugins in .claude/settings.json, MCP-Server in .mcp.json. Der vollständige Ablauf für ein 60-Sekunden-3D-Animationsvideo steht in docs/workflow-3d-tiktok-60s.md und hat Vorrang vor der Kurzfassung weiter unten. Weniger passende Skills liegen in tools/skills-archiv und werden nicht geladen (Liste und Wiederaktivierung dort in der README).
 
 ## Grundregeln
 
 Keys stehen nur in der lokalen .env und werden in Konfigurationsdateien als ${VARIABLE} referenziert. Niemals Keys, Tokens oder eine .env committen. Gepostet wird nur nach meiner ausdrücklichen Freigabe im aktuellen Chat. Jede Plattform, jeder Zeitpunkt und jede Caption wird vorher von mir bestätigt.
 
-Das Zielformat ist MP4 (H.264, AAC), 1080x1920, 9:16, 30 fps, 20 bis 45 Sekunden. Der Hook liegt in den ersten 2 Sekunden.
+Das Zielformat ist MP4 (H.264, AAC), 1080x1920, 9:16, 30 fps, 20 bis 60 Sekunden, bei 3D-Animationsvideos standardmäßig 60 Sekunden. Der Hook liegt in den ersten 2 Sekunden.
 
 ## Ordnerstruktur
 
@@ -15,7 +15,7 @@ Jedes Video bekommt einen Ordner projects/JJJJ-MM-TT-thema/ mit script.md, asset
 ## Standard-Ablauf pro Video
 
 1. Idee und Hook recherchieren. Skills: viral-tiktok-content, tiktok-marketing mit tt-trend-mapper und tt-hook-scripter.
-2. Skript schreiben, 9:16, 20 bis 45 Sekunden, Hook in den ersten 2 Sekunden. Skills: repurpose-tiktok, tt-hook-scripter, tt-caption-writer, tt-humanizer. Ergebnis in projects/.../script.md.
+2. Skript schreiben, 9:16, 20 bis 60 Sekunden, Hook in den ersten 2 Sekunden. Skills: repurpose-tiktok, tt-hook-scripter, tt-caption-writer, tt-humanizer. Ergebnis in projects/.../script.md.
 3. Voiceover erzeugen mit ElevenLabs (claude.ai-Connector ElevenLabs, Tools mcp__ElevenLabs__creative_*, sonst MCP-Server elevenlabs oder Skill elevenlabs). Siehe Abschnitt Stimme.
 4. Bilder und Clips erzeugen mit fal (MCP-Server fal-official). Weitere Generatoren: Skills ugc-video-generation, tiktok-ad-creative-generation, ltx2.
 5. Video mit Untertiteln zusammensetzen mit HyperFrames (Plugin hyperframes) oder Remotion (Plugin remotion). Für schnelle Faceless-Videos alternativ automated-video-generator (MCP-Server, siehe unten) oder MoneyPrinterTurbo (siehe tools/moneyprinter-setup.md).
@@ -34,7 +34,7 @@ elevenlabs (https://api.elevenlabs.io/v1/mcp, OAuth) ist der gehostete ElevenLab
 
 Für jede gesprochene Stimme (Voiceover, Erzähler, Dialog) wird immer ElevenLabs verwendet. Keine anderen TTS-Dienste wie Kokoro, Edge-TTS, Runway-Speech, HeyGen-Speech oder Higgsfield-Audio einsetzen, auch nicht in den Faceless-Werkzeugen. Der Weg: Voice mit creative_list_voices wählen (nur eine ID aus dieser Liste oder von mir, nie aus dem Gedächtnis), Sprache mit creative_generate_speech erzeugen, Modell eleven_v4, falls ich nichts anderes sage. Ich nenne vorher kurz, welche Stimme ich nehme. Fehlt der Connector, sage ich das und weiche nicht stillschweigend auf einen anderen Dienst aus. Der API-Key steht nie im Repo.
 
-automated-video-generator (lokaler MCP-Server aus dem Submodul tools/automated-video-generator) erzeugt Faceless-Videos aus einem Skript mit Szenen, Stimme (Kokoro, Edge-TTS als Fallback), Untertiteln und Remotion-Rendering. Stock-Footage kommt ohne Pexels-Key von Wikimedia, Internet Archive, Openverse und NASA, oder aus eigenen Dateien in input/visuals/. Gefährliche Werkzeuge bleiben gesperrt (ALLOW_UNSAFE_MCP_TOOLS nicht setzen). Der Docker-Server short-video-maker (tools/short-video-maker) ist nicht eingetragen, weil er einen Pexels-Key braucht und Pexels keine neuen Keys vergibt.
+automated-video-generator (lokaler MCP-Server aus dem Submodul tools/automated-video-generator) erzeugt Faceless-Videos aus einem Skript mit Szenen, Untertiteln und Remotion-Rendering. Seine eigene Sprachausgabe (Kokoro, Edge-TTS) wird nicht verwendet. Die Stimme kommt als fertige ElevenLabs-Datei in input/voiceover/, so beschreibt es tools/automated-video-generator/AGENT_EXECUTION_GUIDE.md; ob das Werkzeug damit den eigenen TTS-Schritt vollständig überspringt, ist nicht geprüft. Im Zweifel baue ich das Video mit dem Ablauf aus docs/workflow-3d-tiktok-60s.md. Stock-Footage kommt ohne Pexels-Key von Wikimedia, Internet Archive, Openverse und NASA, oder aus eigenen Dateien in input/visuals/. Gefährliche Werkzeuge bleiben gesperrt (ALLOW_UNSAFE_MCP_TOOLS nicht setzen). Der Docker-Server short-video-maker (tools/short-video-maker) ist nicht eingetragen, weil er einen Pexels-Key braucht und Pexels keine neuen Keys vergibt.
 
 Das Plugin fal-ai startet außerdem die Server playwright, memory, allpepper-memory-bank, sequential-thinking und fal-ai-docker aus der .mcp.json seines Quell-Repos. Sie sind für dieses Projekt nicht nötig.
 
@@ -50,7 +50,7 @@ Faceless-Videos ohne Videomodell: directing-stickman-videos (Strichmännchen) un
 
 ## 3D und realistischere Optik (kostenlos)
 
-Blender: Das Plugin blender-agent-skills (28 Skills für Modellieren, Rigging, Licht, Materialien, Animation, Rendern) und der bereits vorhandene Skill blender steuern Blender 5.3. Der MCP-Server blenderwright (gepinnt auf 3.1.1) braucht ein laufendes Blender mit dem blenderwright-Addon, sonst bleibt er ohne Verbindung. Zusätzlich steht der Server blender (mcp-for-blender) in der .mcp.json, mit eigenem Addon "MCP for Blender". Es ist immer nur einer der beiden in Blender aktiv. Einrichtung auf dem eigenen Rechner: tools/blender-mcp-setup.md und scripts/blender-mcp-setup.ps1 oder .sh. In einer Cloud-Sitzung ohne Blender bleiben beide ohne Verbindung. Ohne GPU rendert Blender mit Cycles nur auf der CPU und braucht entsprechend lange. Für 9:16-Clips die Auflösung klein halten und wenig Samples verwenden.
+Blender: Das Plugin blender-agent-skills (28 Skills für Modellieren, Rigging, Licht, Materialien, Animation, Rendern) und der bereits vorhandene Skill blender steuern Blender 5.3. Der MCP-Server blenderwright (gepinnt auf 3.1.1) braucht ein laufendes Blender mit dem blenderwright-Addon, sonst bleibt er ohne Verbindung. Zusätzlich steht der Server blender (mcp-for-blender) in der .mcp.json, mit eigenem Addon "MCP for Blender". Es ist immer nur einer der beiden in Blender aktiv. Einrichtung auf dem eigenen Rechner: tools/blender-mcp-setup.md und scripts/blender-mcp-setup.ps1 oder .sh. In einer Cloud-Sitzung ohne Blender bleiben beide ohne Verbindung. Ohne GPU rendert Blender nur auf der CPU. Gemessen in der Cloud bei 540x960 und 4 Kernen: Workbench 0,3 s pro Frame, EEVEE mit 16 Samples 11,9 s, EEVEE mit Standardwerten etwa 38 s. Für 60 Sekunden bei 30 fps (1800 Frames) heißt das 9 Minuten, 6 Stunden oder 19 Stunden. Deshalb wird in der Cloud mit Workbench oder wenigen EEVEE-Samples gerendert, Details und Alternativen in docs/workflow-3d-tiktok-60s.md. Blender startet in einer Cloud-Sitzung über den SessionStart-Hook (.claude/hooks/session-start.sh), von Hand mit scripts/blender-cloud-setup.sh und scripts/blender-xvfb.sh.
 
 Three.js im Browser: threejs-animation, particle-system, shader-glsl, das Plugin threejs-product-showcases (3D-Drehteller, Mockups mit Screenshot oder Video), threejs-animatic, code-3d-explainer und code-path-traced-film. Sie rendern per Code und brauchen weder Blender noch eine GPU, die Optik ist stilisiert und nicht fotorealistisch.
 

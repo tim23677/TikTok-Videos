@@ -532,6 +532,406 @@
       "sourceType": "github",
       "skillPath": ".claude/skills/youtube-stats/SKILL.md",
       "computedHash": "3da38a585df3b16d6cb434d4af69325b425441f7bad464160d7e7253d76a752e"
+    },
+    "3d-cloth-material": {
+      "source": "MengTo/Skills",
+      "commit": "93b6c196a1c0511128a82be7d23ed25f0e7a1d6b",
+      "sourceType": "github",
+      "skillPath": "agent-skills/3d/3d-cloth-material/SKILL.md",
+      "computedHash": "7b98554da1b4130fdf3e83704570bb2ac1b89ced942c2b3915217d8842dc0b5c",
+      "note": "nachträglich im Repo erfasst, Hash über Dateiinhalt des installierten Ordners"
+    },
+    "3d-construction-sequence": {
+      "source": "MengTo/Skills",
+      "commit": "93b6c196a1c0511128a82be7d23ed25f0e7a1d6b",
+      "sourceType": "github",
+      "skillPath": "agent-skills/3d/3d-construction-sequence/SKILL.md",
+      "computedHash": "c123ff4b68e3b04d1b89d80741a6ea05ddedbf7bf76cc4f7f1195943800fd653",
+      "note": "nachträglich im Repo erfasst, Hash über Dateiinhalt des installierten Ordners"
+    },
+    "3d-falling-leaves": {
+      "source": "MengTo/Skills",
+      "commit": "93b6c196a1c0511128a82be7d23ed25f0e7a1d6b",
+      "sourceType": "github",
+      "skillPath": "agent-skills/3d/3d-falling-leaves/SKILL.md",
+      "computedHash": "e3af224047502b8d6f5b517806ed55a1108953a32f7def808564bb3cf539d8b2",
+      "note": "nachträglich im Repo erfasst, Hash über Dateiinhalt des installierten Ordners"
+    },
+    "3d-four-seasons": {
+      "source": "MengTo/Skills",
+      "commit": "93b6c196a1c0511128a82be7d23ed25f0e7a1d6b",
+      "sourceType": "github",
+      "skillPath": "agent-skills/3d/3d-four-seasons/SKILL.md",
+      "computedHash": "81b27fb251c95f0d28991e132003a30d912b1617dd5cd9cd9df23196a12d7208",
+      "note": "nachträglich im Repo erfasst, Hash über Dateiinhalt des installierten Ordners"
+    },
+    "3d-harbour-water": {
+      "source": "MengTo/Skills",
+      "commit": "93b6c196a1c0511128a82be7d23ed25f0e7a1d6b",
+      "sourceType": "github",
+      "skillPath": "agent-skills/3d/3d-harbour-water/SKILL.md",
+      "computedHash": "6c3c405f8326a3ba629523af6e3273bc53134d9737416e71adaaf59b0410f49f",
+      "note": "nachträglich im Repo erfasst, Hash über Dateiinhalt des installierten Ordners"
+    },
+    "3d-metal-material": {
+      "source": "MengTo/Skills",
+      "commit": "93b6c196a1c0511128a82be7d23ed25f0e7a1d6b",
+      "sourceType": "github",
+      "skillPath": "agent-skills/3d/3d-metal-material/SKILL.md",
+      "computedHash": "7456b9e9fadfab9bf817c2b58b99a230aa519af4e76f6739b00d03e86c331eee",
+      "note": "nachträglich im Repo erfasst, Hash über Dateiinhalt des installierten Ordners"
+    },
+    "3d-paper-material": {
+      "source": "MengTo/Skills",
+      "commit": "93b6c196a1c0511128a82be7d23ed25f0e7a1d6b",
+      "sourceType": "github",
+      "skillPath": "agent-skills/3d/3d-paper-material/SKILL.md",
+      "computedHash": "2efa8c627c9bae55ced78a82cf8ee5f8313aa515f82bc9342962053605301f76",
+      "note": "nachträglich im Repo erfasst, Hash über Dateiinhalt des installierten Ordners"
+    },
+    "3d-sky-background": {
+      "source": "MengTo/Skills",
+      "commit": "93b6c196a1c0511128a82be7d23ed25f0e7a1d6b",
+      "sourceType": "github",
+      "skillPath": "agent-skills/3d/3d-sky-background/SKILL.md",
+      "computedHash": "0053a5b3f7aa372744c79b6377438ec2ba32033f792b9d66a1354b408401de31",
+      "note": "nachträglich im Repo erfasst, Hash über Dateiinhalt des installierten Ordners"
+    },
+    "3d-sky-rays": {
+      "source": "MengTo/Skills",
+      "commit": "93b6c196a1c0511128a82be7d23ed25f0e7a1d6b",
+      "sourceType": "github",
+      "skillPath": "agent-skills/3d/3d-sky-rays/SKILL.md",
+      "computedHash": "31a8d479464b6e3c5d615fabf85662e82a52ae33279a7075b5233313dc820774",
+      "note": "nachträglich im Repo erfasst, Hash über Dateiinhalt des installierten Ordners"
+    },
+    "3d-ultra-realistic-water": {
+      "source": "MengTo/Skills",
+      "commit": "93b6c196a1c0511128a82be7d23ed25f0e7a1d6b",
+      "sourceType": "github",
+      "skillPath": "agent-skills/3d/3d-ultra-realistic-water/SKILL.md",
+      "computedHash": "8ddfb9e3ac2316456a29dbdc29373176687797d7f584fb10969469bb68af883a",
+      "note": "nachträglich im Repo erfasst, Hash über Dateiinhalt des installierten Ordners"
+    },
+    "3d-underwater-god-rays": {
+      "source": "MengTo/Skills",
+      "commit": "93b6c196a1c0511128a82be7d23ed25f0e7a1d6b",
+      "sourceType": "github",
+      "skillPath": "agent-skills/3d/3d-underwater-god-rays/SKILL.md",
+      "computedHash": "efa6fe7a4e7136b9e2e7f12d238e8b70ea4920de519487627003701c17e080d7",
+      "note": "nachträglich im Repo erfasst, Hash über Dateiinhalt des installierten Ordners"
+    },
+    "3d-wood-material": {
+      "source": "MengTo/Skills",
+      "commit": "93b6c196a1c0511128a82be7d23ed25f0e7a1d6b",
+      "sourceType": "github",
+      "skillPath": "agent-skills/3d/3d-wood-material/SKILL.md",
+      "computedHash": "7d8eaf3a55551a622512c6d6d1b72085817b1b1d6020edbc600be672a3172bed",
+      "note": "nachträglich im Repo erfasst, Hash über Dateiinhalt des installierten Ordners"
+    },
+    "animate-procedural-birds": {
+      "source": "MengTo/Skills",
+      "commit": "93b6c196a1c0511128a82be7d23ed25f0e7a1d6b",
+      "sourceType": "github",
+      "skillPath": "agent-skills/3d/animate-procedural-birds/SKILL.md",
+      "computedHash": "69ef720c9118ff1735690f344d83c6aeef221df2d97171eb3324af5e0e34e7df",
+      "note": "nachträglich im Repo erfasst, Hash über Dateiinhalt des installierten Ordners"
+    },
+    "beta-version-blox-studio": {
+      "source": "BetaVersionHQ/beta-version-blox-studio",
+      "commit": "7142ea3a5b8daee3df8248a491de429b4decbf12",
+      "sourceType": "github",
+      "skillPath": "skill/SKILL.md",
+      "computedHash": "40c6fdf7e570d5ad190cbb7733bb1952613bd59317a6520478780ee7809fff81",
+      "note": "nachträglich im Repo erfasst, Hash über Dateiinhalt des installierten Ordners"
+    },
+    "beta-version-toon-studio": {
+      "source": "BetaVersionHQ/beta-version-toon-studio",
+      "commit": "8b12ed52c99b1709c9bff06991bfb2026eda8c62",
+      "sourceType": "github",
+      "skillPath": "skill/SKILL.md",
+      "computedHash": "a4aa96f343aac6214a4e520fd88140fac522e9b09cfb520c5b8e5585471727f2",
+      "note": "nachträglich im Repo erfasst, Hash über Dateiinhalt des installierten Ordners"
+    },
+    "blender-film": {
+      "source": "mromidev/claude-blender-skills",
+      "commit": "567116bf3514ce0e469c2cb5cb04fa974fca217a",
+      "sourceType": "github",
+      "skillPath": "skills/blender-film/SKILL.md",
+      "computedHash": "2511971bc61967b18f3119f3e6987ec984aba3c20280da76dc1833f99a7d08a9",
+      "note": "nachträglich im Repo erfasst, Hash über Dateiinhalt des installierten Ordners"
+    },
+    "breakdown": {
+      "source": "artemnovitckii/claude-animation-skills",
+      "commit": "86f70106c9aeae1334184467da5776c533ada3bc",
+      "sourceType": "github",
+      "skillPath": "skills/breakdown/SKILL.md",
+      "computedHash": "a1ef2eb98e8d3fbb11a5166c17968e3db4b61c00b5fb9d873c0e2ae02ea4343f",
+      "note": "nachträglich im Repo erfasst, Hash über Dateiinhalt des installierten Ordners"
+    },
+    "brief2mp4": {
+      "source": "qualixar/brief2mp4",
+      "commit": "641682e3b808b6e3ee75619770572fdb5a94b5bc",
+      "sourceType": "github",
+      "skillPath": "plugin/skills/brief2mp4/SKILL.md",
+      "computedHash": "5f05fe9d31583fbf5e5d99b2a546dfb7d093bb8f1844c06b3377b983b9e84d24",
+      "note": "nachträglich im Repo erfasst, Hash über Dateiinhalt des installierten Ordners"
+    },
+    "claude-3d-animated-shorts": {
+      "source": "thuann-vn/claude-3d-animated-shorts",
+      "commit": "f5b4c4aebfc5eeb7acc51fac1f29bfef10389ff5",
+      "sourceType": "github",
+      "skillPath": "SKILL.md",
+      "computedHash": "78d3cb7481e79b5234496a3bd34aeefce19435b7bb5a9909540da02715c9d510",
+      "note": "nachträglich im Repo erfasst, Hash über Dateiinhalt des installierten Ordners"
+    },
+    "cartoon-3d-short": {
+      "source": "mromidev/claude-animated-shorts",
+      "commit": "e3b817b6afc6cd413466d43f11ba31209e034bbf",
+      "sourceType": "github",
+      "skillPath": "SKILL.md",
+      "computedHash": "50e0583b6fec0ae4a13f4af1e2b009dd97a9361f92f0e59fdb16a5ab7dfa22fd",
+      "note": "nachträglich im Repo erfasst, Hash über Dateiinhalt des installierten Ordners"
+    },
+    "animation-direction": {
+      "source": "DisturbedMediaGroup/claude-animation-skill",
+      "commit": "f7db48fb1ff26da363f0f3359834bf2d35915e32",
+      "sourceType": "github",
+      "skillPath": "SKILL.md",
+      "computedHash": "3ea4b887b498ebcd00ca4dad06f4bea6b368811a5014d7abed9596f8f14a4b25",
+      "note": "nachträglich im Repo erfasst, Hash über Dateiinhalt des installierten Ordners"
+    },
+    "control-camera-lenses": {
+      "source": "MengTo/Skills",
+      "commit": "93b6c196a1c0511128a82be7d23ed25f0e7a1d6b",
+      "sourceType": "github",
+      "skillPath": "agent-skills/3d/control-camera-lenses/SKILL.md",
+      "computedHash": "fc5d772e32147d3fe7d3e94b338a46c4615115b8a985c696119afcaf3728a04b",
+      "note": "nachträglich im Repo erfasst, Hash über Dateiinhalt des installierten Ordners"
+    },
+    "graph": {
+      "source": "artemnovitckii/claude-animation-skills",
+      "commit": "86f70106c9aeae1334184467da5776c533ada3bc",
+      "sourceType": "github",
+      "skillPath": "skills/graph/SKILL.md",
+      "computedHash": "50544dc247111ad1bb49db4c6f5286ad70e4746531833c6cf30d80dffe698e0f",
+      "note": "nachträglich im Repo erfasst, Hash über Dateiinhalt des installierten Ordners"
+    },
+    "hitpop-character-sheet": {
+      "source": "hitpopai/hitpop",
+      "commit": "f85f02e19e8d2966489e17284ed5de32dc2dacd3",
+      "sourceType": "github",
+      "skillPath": "skills/hitpop-character-sheet/SKILL.md",
+      "computedHash": "379ac69db69d254df8b2db00d945b6b723eb7ff3cced0e221986e4805c9401dc",
+      "note": "nachträglich im Repo erfasst, Hash über Dateiinhalt des installierten Ordners"
+    },
+    "hitpop-edit": {
+      "source": "hitpopai/hitpop",
+      "commit": "f85f02e19e8d2966489e17284ed5de32dc2dacd3",
+      "sourceType": "github",
+      "skillPath": "skills/hitpop-edit/SKILL.md",
+      "computedHash": "876a800c367443327e3703b81cc394591793b8fad8a42329f19da86a4c1b4e49",
+      "note": "nachträglich im Repo erfasst, Hash über Dateiinhalt des installierten Ordners"
+    },
+    "hitpop-music": {
+      "source": "hitpopai/hitpop",
+      "commit": "f85f02e19e8d2966489e17284ed5de32dc2dacd3",
+      "sourceType": "github",
+      "skillPath": "skills/hitpop-music/SKILL.md",
+      "computedHash": "80f8b19d77cd62393ceb44c0a710f29642831d123b10e665671771d8ab70eb89",
+      "note": "nachträglich im Repo erfasst, Hash über Dateiinhalt des installierten Ordners"
+    },
+    "hitpop-pipeline": {
+      "source": "hitpopai/hitpop",
+      "commit": "f85f02e19e8d2966489e17284ed5de32dc2dacd3",
+      "sourceType": "github",
+      "skillPath": "skills/hitpop-pipeline/SKILL.md",
+      "computedHash": "b0541f93bc6ade1047f9fa445b5a8b6983551b0ffeabe850cfb62f74bf978655",
+      "note": "nachträglich im Repo erfasst, Hash über Dateiinhalt des installierten Ordners"
+    },
+    "hitpop-scene-guide": {
+      "source": "hitpopai/hitpop",
+      "commit": "f85f02e19e8d2966489e17284ed5de32dc2dacd3",
+      "sourceType": "github",
+      "skillPath": "skills/hitpop-scene-guide/SKILL.md",
+      "computedHash": "8cc6547f60e8f87ce2b50a75c206d89a80e38ba4a158c3d6633168e5ee1c7174",
+      "note": "nachträglich im Repo erfasst, Hash über Dateiinhalt des installierten Ordners"
+    },
+    "hitpop-subtitle": {
+      "source": "hitpopai/hitpop",
+      "commit": "f85f02e19e8d2966489e17284ed5de32dc2dacd3",
+      "sourceType": "github",
+      "skillPath": "skills/hitpop-subtitle/SKILL.md",
+      "computedHash": "3097f25b606236e0ee271c85be8e027026717bc18c01fd0250d1d20bac0c125e",
+      "note": "nachträglich im Repo erfasst, Hash über Dateiinhalt des installierten Ordners"
+    },
+    "hve-video-director": {
+      "source": "nebrass/hve-spielberg",
+      "commit": "2b1bac92a21fca7fb827a2d6fbc28d2bcc357303",
+      "sourceType": "github",
+      "skillPath": "SKILL.md",
+      "computedHash": "240dbc4b2f4d988ad2b96794727e108704d7f3f86d0f0db37ba1f6460d5bdcce",
+      "note": "nachträglich im Repo erfasst, Hash über Dateiinhalt des installierten Ordners"
+    },
+    "kurzgesagt": {
+      "source": "artemnovitckii/claude-animation-skills",
+      "commit": "86f70106c9aeae1334184467da5776c533ada3bc",
+      "sourceType": "github",
+      "skillPath": "skills/kurzgesagt/SKILL.md",
+      "computedHash": "12a116f7ee6183ca55bc06e5fb05ea8d21242324fb0c4c973da79e1b962f35d6",
+      "note": "nachträglich im Repo erfasst, Hash über Dateiinhalt des installierten Ordners"
+    },
+    "low-poly": {
+      "source": "artemnovitckii/claude-animation-skills",
+      "commit": "86f70106c9aeae1334184467da5776c533ada3bc",
+      "sourceType": "github",
+      "skillPath": "skills/low-poly/SKILL.md",
+      "computedHash": "6440a5001e307d86b71a04a4a0973141d89d7f27379c9b88fb7c688d53c8ce9e",
+      "note": "nachträglich im Repo erfasst, Hash über Dateiinhalt des installierten Ordners"
+    },
+    "make-short": {
+      "source": "goinsidemachines/blender-shorts-agent",
+      "commit": "59e3edc0ff3ef763064355596db03c49da7b4e80",
+      "sourceType": "github",
+      "skillPath": "skills/make-short/SKILL.md",
+      "computedHash": "c74ce0a1fecc4818db5436894f3428a76031e0605e699b3ab02036d8bd769d02",
+      "note": "nachträglich im Repo erfasst, Hash über Dateiinhalt des installierten Ordners"
+    },
+    "map-route": {
+      "source": "artemnovitckii/claude-animation-skills",
+      "commit": "86f70106c9aeae1334184467da5776c533ada3bc",
+      "sourceType": "github",
+      "skillPath": "skills/map-route/SKILL.md",
+      "computedHash": "dd4ac8989fa7bcad5ca523f3045ebb7110d624f573db332db11876bb24f45b5c",
+      "note": "nachträglich im Repo erfasst, Hash über Dateiinhalt des installierten Ordners"
+    },
+    "minecraft": {
+      "source": "artemnovitckii/claude-animation-skills",
+      "commit": "86f70106c9aeae1334184467da5776c533ada3bc",
+      "sourceType": "github",
+      "skillPath": "skills/minecraft/SKILL.md",
+      "computedHash": "558b1e18526f5989de1d30262882766b04cd468e8fcced8e2a711957717c1300",
+      "note": "nachträglich im Repo erfasst, Hash über Dateiinhalt des installierten Ordners"
+    },
+    "minimalistic-graphics": {
+      "source": "artemnovitckii/claude-animation-skills",
+      "commit": "86f70106c9aeae1334184467da5776c533ada3bc",
+      "sourceType": "github",
+      "skillPath": "skills/minimalistic-graphics/SKILL.md",
+      "computedHash": "76cc68a648c3fe2de9459a77f248f76c0eef878fe3ace86b2270c765b391b7c6",
+      "note": "nachträglich im Repo erfasst, Hash über Dateiinhalt des installierten Ordners"
+    },
+    "perching-butterfly": {
+      "source": "MengTo/Skills",
+      "commit": "93b6c196a1c0511128a82be7d23ed25f0e7a1d6b",
+      "sourceType": "github",
+      "skillPath": "agent-skills/3d/perching-butterfly/SKILL.md",
+      "computedHash": "e123a9967e225c438be983a2a27b46403b7fbbfe034431f4b4edf8becb2367da",
+      "note": "nachträglich im Repo erfasst, Hash über Dateiinhalt des installierten Ordners"
+    },
+    "add-captions": {
+      "source": "dojocodinglabs/remotion-superpowers",
+      "commit": "970efd2d2f4ce2492231a31ee684c2ead883f4bc",
+      "sourceType": "github",
+      "skillPath": "skills/add-captions/SKILL.md",
+      "computedHash": "e990f4d3057952ac55113388ee487c61f0d3521e46546086ca84a8dc2a36f8f4",
+      "note": "nachträglich im Repo erfasst, Hash über Dateiinhalt des installierten Ordners"
+    },
+    "add-transitions": {
+      "source": "dojocodinglabs/remotion-superpowers",
+      "commit": "970efd2d2f4ce2492231a31ee684c2ead883f4bc",
+      "sourceType": "github",
+      "skillPath": "skills/add-transitions/SKILL.md",
+      "computedHash": "a93d09f97f0dbdaa910b8d75a26882c9fe09e1b236ee756bd1431387364c9601",
+      "note": "nachträglich im Repo erfasst, Hash über Dateiinhalt des installierten Ordners"
+    },
+    "create-short": {
+      "source": "dojocodinglabs/remotion-superpowers",
+      "commit": "970efd2d2f4ce2492231a31ee684c2ead883f4bc",
+      "sourceType": "github",
+      "skillPath": "skills/create-short/SKILL.md",
+      "computedHash": "e9f8e31d016db62f8644d4fdc25c6cd1093ac7418810351a43098a0de67cfe91",
+      "note": "nachträglich im Repo erfasst, Hash über Dateiinhalt des installierten Ordners"
+    },
+    "create-video": {
+      "source": "dojocodinglabs/remotion-superpowers",
+      "commit": "970efd2d2f4ce2492231a31ee684c2ead883f4bc",
+      "sourceType": "github",
+      "skillPath": "skills/create-video/SKILL.md",
+      "computedHash": "b53e5bb7218a2bb3c9c6c276acfbc3e2c9b9ad8c1e496e7af811061e2bc6d678",
+      "note": "nachträglich im Repo erfasst, Hash über Dateiinhalt des installierten Ordners"
+    },
+    "remotion-production": {
+      "source": "dojocodinglabs/remotion-superpowers",
+      "commit": "970efd2d2f4ce2492231a31ee684c2ead883f4bc",
+      "sourceType": "github",
+      "skillPath": "skills/remotion-production/SKILL.md",
+      "computedHash": "ad7fa4980c8c521bf9215ce8771fd3e6d713b19028d4cc5401e287ea338ee6a6",
+      "note": "nachträglich im Repo erfasst, Hash über Dateiinhalt des installierten Ordners"
+    },
+    "transcribe": {
+      "source": "dojocodinglabs/remotion-superpowers",
+      "commit": "970efd2d2f4ce2492231a31ee684c2ead883f4bc",
+      "sourceType": "github",
+      "skillPath": "skills/transcribe/SKILL.md",
+      "computedHash": "8e92c26e63b3f6224b3f9dd97c414336e6d32417cd2b75e586154eb499c9fa52",
+      "note": "nachträglich im Repo erfasst, Hash über Dateiinhalt des installierten Ordners"
+    },
+    "stick-figure": {
+      "source": "artemnovitckii/claude-animation-skills",
+      "commit": "86f70106c9aeae1334184467da5776c533ada3bc",
+      "sourceType": "github",
+      "skillPath": "skills/stick-figure/SKILL.md",
+      "computedHash": "9bd191f86e346a3139b240eaca320d3d70da1b35c142fc567582d0ca971c16d4",
+      "note": "nachträglich im Repo erfasst, Hash über Dateiinhalt des installierten Ordners"
+    },
+    "video-director": {
+      "source": "SallyRS/video-director",
+      "commit": "21efe30f930f0079fa03e34757370adc3de9da97",
+      "sourceType": "github",
+      "skillPath": "skills/video-director/SKILL.md",
+      "computedHash": "d8945b9fea997a668b830ca4cd699db9a10e9c8c66705bb185be53a1800acddb",
+      "note": "nachträglich im Repo erfasst, Hash über Dateiinhalt des installierten Ordners"
+    },
+    "video-production": {
+      "source": "Aaryan-Kapoor/video-production-skill",
+      "commit": "662738c012174788d860fdee9627239e23cffef6",
+      "sourceType": "github",
+      "skillPath": "skills/video-production/SKILL.md",
+      "computedHash": "690cf82059b9633754441feb25f353a7ca4d3aa487646cfe0ad90eb588b57ab4",
+      "note": "nachträglich im Repo erfasst, Hash über Dateiinhalt des installierten Ordners"
+    },
+    "viral-video-hooks-retention": {
+      "source": "josiahsiegel/claude-plugin-marketplace",
+      "commit": "5a1b1123b9e50aa9a66a61005ca6fe012cc7442d",
+      "sourceType": "github",
+      "skillPath": "plugins/viral-video-master/skills/viral-video-hooks-retention/SKILL.md",
+      "computedHash": "3d6673e44e840c5bd5a7e84541acceee1177ed8a2ac5bd786f46bde362d88e6f",
+      "note": "nachträglich im Repo erfasst, Hash über Dateiinhalt des installierten Ordners"
+    },
+    "viral-video-platform-algorithms": {
+      "source": "josiahsiegel/claude-plugin-marketplace",
+      "commit": "5a1b1123b9e50aa9a66a61005ca6fe012cc7442d",
+      "sourceType": "github",
+      "skillPath": "plugins/viral-video-master/skills/viral-video-platform-algorithms/SKILL.md",
+      "computedHash": "d422821ac6ee0150a569076585a936799191faf9077854474badd29fba675fdf",
+      "note": "nachträglich im Repo erfasst, Hash über Dateiinhalt des installierten Ordners"
+    },
+    "viral-video-short-form": {
+      "source": "josiahsiegel/claude-plugin-marketplace",
+      "commit": "5a1b1123b9e50aa9a66a61005ca6fe012cc7442d",
+      "sourceType": "github",
+      "skillPath": "plugins/viral-video-master/skills/viral-video-short-form/SKILL.md",
+      "computedHash": "c69724fa99658fef243e9bb085cbfb4fb191fdd9a1bbefe29d074b14e5976e36",
+      "note": "nachträglich im Repo erfasst, Hash über Dateiinhalt des installierten Ordners"
+    },
+    "zach-d-films": {
+      "source": "artemnovitckii/claude-animation-skills",
+      "commit": "86f70106c9aeae1334184467da5776c533ada3bc",
+      "sourceType": "github",
+      "skillPath": "skills/zach-d-films/SKILL.md",
+      "computedHash": "63a8f260e67b8760e5d786cc78cb49eb72c23197bdb6d1e61d962f7565f750a4",
+      "note": "nachträglich im Repo erfasst, Hash über Dateiinhalt des installierten Ordners"
     }
   }
 }

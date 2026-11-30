@@ -29,3 +29,7 @@ tools/short-video-maker/videos/
 
 # Erzeugte, rechnerspezifische Umgebungsdatei
 scripts/env.sh
+
+# Gerenderte Einzelbilder der Videoprojekte (groß, reproduzierbar aus szene.py)
+projects/*/renders/
+projects/*/renders-animatic/

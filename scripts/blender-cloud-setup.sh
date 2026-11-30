@@ -19,7 +19,7 @@ fi
 ADD="$HOME/.config/blender/${VER%.*}/scripts/addons"
 mkdir -p "$ADD"
 uvx --from mcp-for-blender mcp-for-blender install-addon --addons-dir "$ADD"
-if command -v claude >/dev/null 2>&1 && ! claude mcp list 2>/dev/null | grep -q '^blender:'; then
+if [ -z "${SKIP_MCP_ADD:-}" ] && command -v claude >/dev/null 2>&1 && ! claude mcp list 2>/dev/null | grep -q '^blender:'; then
   claude mcp add --scope user blender -- "$(command -v uvx)" mcp-for-blender
 fi
 echo "Fertig. Server starten: bash scripts/blender-xvfb.sh &   (Port 9876)"

@@ -51,3 +51,10 @@ Grenzen:
 - remotion-superpowers erwartet MCP-Server für Pexels, KIE und TwelveLabs. Sie sind nicht eingetragen, die Skills rs-find-footage, rs-generate-clip, rs-analyze-footage und rs-review-video laufen deshalb erst nach Einrichtung der Schlüssel in der .env.
 - OpenMontage, reelmimic und das AGNO-Team sind eigenständige Programme. Sie sind nicht eingerichtet, es wurde nichts installiert oder ausgeführt. Das AGNO-Team braucht eigene Modellzugänge.
 - hve-video-director und video-director arbeiten mit HyperFrames, video-production mit Manim.
+
+## Aufräumen und Lock-Datei
+
+- 61 Skills liegen in tools/skills-archiv und werden nicht geladen, Gründe und Wiederaktivierung stehen dort in der README.
+- skills-lock.json enthält jetzt alle geladenen Skills. Für die 50 nachträglich ergänzten Einträge stammt der Hash aus einem eigenen Verfahren (SHA-256 über Dateinamen und Inhalt des Skill-Ordners) und kann vom skills-CLI als geändert gemeldet werden.
+- Fehlende Verweisdateien der Skills aus digitalsamba, claude-repurpose, vargHQ und webgl-animation-skills wurden aus den Quell-Repos in die Skill-Ordner nachgeliefert (docs, examples, templates, scripts, references). Der Skill video_toolkit enthält jetzt auch die Dokumente des Toolkits.
+- In directing-stickman-videos habe ich nur Arbeitsdateien entfernt (assets/b6/hong-kong-v90/source/work, 33 MB). Die übrigen 100 MB sind freigegebene Stilbeispiele, die der Skill als Vorlagen nutzt.
