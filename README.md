@@ -2,7 +2,19 @@
 
 Arbeitsumgebung für KI-generierte TikTok-Videos mit Claude Code. Das Repo enthält Skills (.claude/skills), Plugin-Einstellungen (.claude/settings.json), MCP-Server (.mcp.json) und die Arbeitsanweisungen in CLAUDE.md.
 
-## Auf einem neuen Rechner einrichten
+## 3D-Videos erzeugen (kostenlos, ohne Key)
+
+Die Pipeline in src/ rendert aus einer scene.json ein fertiges MP4 (1080x1920, 30 fps, H.264/AAC) mit Toon-Figuren, Kamerafahrten, Hook, Untertiteln, Voiceover und Musik und prüft es anschließend.
+
+    npm install
+    npm run doctor
+    npm run make -- projects/2026-11-30-beispiel-neon-roboter --preview
+    npm run make -- projects/2026-11-30-beispiel-neon-roboter
+    npm test
+
+Unter Windows richtet scripts/setup-3d.ps1 alles ein. Voraussetzungen: Node ab 18 und ein Chrome, Edge oder Chromium. FFmpeg bringt npm mit. Referenz: docs/3D-PIPELINE.md. Welcher Skill wofür gilt: docs/SKILL-MAP.md.
+
+## Auf einem neuen Rechner einrichten (alle Werkzeuge)
 
 1. Klonen, inklusive Submodul MoneyPrinterTurbo:
    git clone --recurse-submodules https://github.com/tim23677/TikTok-Videos.git

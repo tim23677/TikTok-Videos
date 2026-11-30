@@ -21,6 +21,9 @@ __pycache__/
 !assets/music/
 !assets/music/**/*.wav
 !assets/music/**/*.mp3
+# Voiceover der Projekte (klein, macht Beispiele reproduzierbar)
+!projects/*/audio/
+!projects/*/audio/*.mp3
 
 # Lokale Arbeitsdaten von Tools und Plugins
 tools/short-video-maker/videos/

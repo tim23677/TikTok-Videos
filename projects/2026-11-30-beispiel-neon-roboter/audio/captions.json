@@ -1,0 +1,233 @@
+{
+  "duration": 24.0,
+  "captions": [
+    {
+      "start": 0.4,
+      "end": 2.7,
+      "text": "Ich sehe harmlos aus.",
+      "words": [
+        {
+          "start": 0.4,
+          "end": 0.6,
+          "text": "Ich"
+        },
+        {
+          "start": 0.613,
+          "end": 0.85,
+          "text": "sehe"
+        },
+        {
+          "start": 0.863,
+          "end": 1.375,
+          "text": "harmlos"
+        },
+        {
+          "start": 1.387,
+          "end": 1.725,
+          "text": "aus."
+        }
+      ],
+      "speaker": "robo"
+    },
+    {
+      "start": 3.3,
+      "end": 6.83,
+      "text": "Aber jede Nacht passiert hier etwas Seltsames.",
+      "words": [
+        {
+          "start": 3.3,
+          "end": 3.55,
+          "text": "Aber"
+        },
+        {
+          "start": 3.562,
+          "end": 3.825,
+          "text": "jede"
+        },
+        {
+          "start": 3.838,
+          "end": 4.1,
+          "text": "Nacht"
+        },
+        {
+          "start": 4.112,
+          "end": 4.55,
+          "text": "passiert"
+        },
+        {
+          "start": 4.562,
+          "end": 4.775,
+          "text": "hier"
+        },
+        {
+          "start": 4.787,
+          "end": 5.112,
+          "text": "etwas"
+        },
+        {
+          "start": 5.125,
+          "end": 5.85,
+          "text": "Seltsames."
+        }
+      ],
+      "speaker": "robo"
+    },
+    {
+      "start": 7.4,
+      "end": 10.47,
+      "text": "Dann kam ein Fremder und wollte es wissen.",
+      "words": [
+        {
+          "start": 7.4,
+          "end": 7.625,
+          "text": "Dann"
+        },
+        {
+          "start": 7.638,
+          "end": 7.85,
+          "text": "kam"
+        },
+        {
+          "start": 7.862,
+          "end": 7.987,
+          "text": "ein"
+        },
+        {
+          "start": 8.0,
+          "end": 8.412,
+          "text": "Fremder"
+        },
+        {
+          "start": 8.425,
+          "end": 8.575,
+          "text": "und"
+        },
+        {
+          "start": 8.588,
+          "end": 8.875,
+          "text": "wollte"
+        },
+        {
+          "start": 8.887,
+          "end": 9.012,
+          "text": "es"
+        },
+        {
+          "start": 9.025,
+          "end": 9.488,
+          "text": "wissen."
+        }
+      ],
+      "speaker": "robo"
+    },
+    {
+      "start": 11.3,
+      "end": 13.75,
+      "text": "Er hat mich sofort erkannt!",
+      "words": [
+        {
+          "start": 11.3,
+          "end": 11.45,
+          "text": "Er"
+        },
+        {
+          "start": 11.462,
+          "end": 11.65,
+          "text": "hat"
+        },
+        {
+          "start": 11.662,
+          "end": 11.812,
+          "text": "mich"
+        },
+        {
+          "start": 11.825,
+          "end": 12.237,
+          "text": "sofort"
+        },
+        {
+          "start": 12.25,
+          "end": 12.775,
+          "text": "erkannt!"
+        }
+      ],
+      "speaker": "robo"
+    },
+    {
+      "start": 15.3,
+      "end": 17.96,
+      "text": "Ich bin der Letzte meiner Art.",
+      "words": [
+        {
+          "start": 15.3,
+          "end": 15.475,
+          "text": "Ich"
+        },
+        {
+          "start": 15.487,
+          "end": 15.637,
+          "text": "bin"
+        },
+        {
+          "start": 15.65,
+          "end": 15.787,
+          "text": "der"
+        },
+        {
+          "start": 15.8,
+          "end": 16.125,
+          "text": "Letzte"
+        },
+        {
+          "start": 16.137,
+          "end": 16.412,
+          "text": "meiner"
+        },
+        {
+          "start": 16.425,
+          "end": 16.975,
+          "text": "Art."
+        }
+      ],
+      "speaker": "robo"
+    },
+    {
+      "start": 19.4,
+      "end": 22.26,
+      "text": "Gemeinsam sind wir nicht mehr allein!",
+      "words": [
+        {
+          "start": 19.4,
+          "end": 20.0,
+          "text": "Gemeinsam"
+        },
+        {
+          "start": 20.012,
+          "end": 20.2,
+          "text": "sind"
+        },
+        {
+          "start": 20.213,
+          "end": 20.325,
+          "text": "wir"
+        },
+        {
+          "start": 20.338,
+          "end": 20.575,
+          "text": "nicht"
+        },
+        {
+          "start": 20.588,
+          "end": 20.75,
+          "text": "mehr"
+        },
+        {
+          "start": 20.762,
+          "end": 21.288,
+          "text": "allein!"
+        }
+      ],
+      "speaker": "robo"
+    }
+  ]
+}

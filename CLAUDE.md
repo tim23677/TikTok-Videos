@@ -12,7 +12,23 @@ Das Zielformat ist MP4 (H.264, AAC), 1080x1920, 9:16, 30 fps, 20 bis 45 Sekunden
 
 Jedes Video bekommt einen Ordner projects/JJJJ-MM-TT-thema/ mit script.md, assets/ und notes.md. Wiederverwendbare Dateien (Logos, Schriften, Musik) liegen in assets/, Musik in assets/music/. Fertige Videos landen in output/ (nicht versioniert). Externe Tools liegen in tools/.
 
-## Standard-Ablauf pro Video
+Für 3D-Videos kommen im Projektordner scene.json, beats.json und audio/ (vo.mp3 und captions.json) dazu. Der Code der 3D-Pipeline liegt in src/, die Tests in tests/ (npm test), die Dokumentation in docs/ (3D-PIPELINE.md, SKILL-MAP.md). Die Vorlage ist projects/2026-11-30-beispiel-neon-roboter/.
+
+## Standard-Ablauf pro Video (3D, kostenlos, ohne Key)
+
+Das ist der Normalfall für 3D-Animationsvideos. Er braucht kein Blender, keine GPU und keine Bezahldienste. Die Details stehen in docs/3D-PIPELINE.md, der Skill heißt 3d-pipeline.
+
+1. Idee und Hook recherchieren (Skills siehe docs/SKILL-MAP.md). Projektordner anlegen, script.md und notes.md schreiben.
+2. beats.json mit Startzeit und Satz je Zeile festlegen. Hook in den ersten 2 Sekunden, 20 bis 45 Sekunden Gesamtlänge.
+3. Sprache und wortgenaue Untertitel erzeugen: uv run --with edge-tts python scripts/tts.py projects/<name>/beats.json --out projects/<name>/audio/vo.mp3 --captions projects/<name>/audio/captions.json --duration <s> --speaker <Figur>.
+4. scene.json schreiben und mit npm run validate prüfen. Schlüsselstellen vorher als Standbild ansehen (npm run render -- projects/<name> --still <s> --scale 0.4).
+5. Rendern und prüfen: npm run make -- projects/<name> --preview, dann npm run make -- projects/<name>. Der zweite Aufruf endet mit der Qualitätsprüfung (Format, Lautheit, Hook, schwarze Frames).
+6. Bei FAIL die Ursache beheben und neu rendern. Erst ein Video ohne FAIL zeige ich dir zur Freigabe.
+7. Posten nur nach meiner ausdrücklichen Freigabe mit dem Skill upload-post. Vorher zeige ich die Datei, Caption, Plattform und Zeit zur Bestätigung.
+
+## Alternativer Ablauf (Bezahldienste, Faceless-Videos)
+
+Nur auf ausdrücklichen Wunsch oder wenn die 3D-Pipeline nicht passt (zum Beispiel Videos mit echtem Stock-Footage). Kostenpflichtige Schritte kündige ich vorher mit Kosten an.
 
 1. Idee und Hook recherchieren. Skills: viral-tiktok-content, tiktok-marketing mit tt-trend-mapper und tt-hook-scripter.
 2. Skript schreiben, 9:16, 20 bis 45 Sekunden, Hook in den ersten 2 Sekunden. Skills: repurpose-tiktok, tt-hook-scripter, tt-caption-writer, tt-humanizer. Ergebnis in projects/.../script.md.
@@ -28,7 +44,7 @@ fal-official (https://mcp.fal.ai/mcp-relay, OAuth) ist der Standard für alle fa
 
 elevenlabs (https://api.elevenlabs.io/v1/mcp, OAuth) ist der gehostete ElevenLabs-Server. Der alte lokale Server elevenlabs-mcp ist veraltet und nicht eingerichtet.
 
-automated-video-generator (lokaler MCP-Server aus dem Submodul tools/automated-video-generator) erzeugt Faceless-Videos aus einem Skript mit Szenen, Stimme (Kokoro, Edge-TTS als Fallback), Untertiteln und Remotion-Rendering. Stock-Footage kommt ohne Pexels-Key von Wikimedia, Internet Archive, Openverse und NASA, oder aus eigenen Dateien in input/visuals/. Gefährliche Werkzeuge bleiben gesperrt (ALLOW_UNSAFE_MCP_TOOLS nicht setzen). Der Docker-Server short-video-maker (tools/short-video-maker) ist nicht eingetragen, weil er einen Pexels-Key braucht und Pexels keine neuen Keys vergibt.
+automated-video-generator (lokaler MCP-Server aus dem Submodul tools/automated-video-generator) erzeugt Faceless-Videos aus einem Skript mit Szenen, Stimme (Kokoro, Edge-TTS als Fallback), Untertiteln und Remotion-Rendering. Stock-Footage kommt ohne Pexels-Key von Wikimedia, Internet Archive, Openverse und NASA, oder aus eigenen Dateien in input/visuals/. Gefährliche Werkzeuge bleiben gesperrt (ALLOW_UNSAFE_MCP_TOOLS nicht setzen). Der frühere Docker-Server short-video-maker wurde entfernt, weil er einen Pexels-Key braucht und Pexels keine neuen Keys vergibt.
 
 Das Plugin fal-ai startet außerdem die Server playwright, memory, allpepper-memory-bank, sequential-thinking und fal-ai-docker aus der .mcp.json seines Quell-Repos. Sie sind für dieses Projekt nicht nötig.
 
@@ -43,6 +59,10 @@ Schnitt und Untertitel: Das Plugin makemyclip-editor schneidet Stille und Wieder
 Faceless-Videos ohne Videomodell: directing-stickman-videos (Strichmännchen) und video-shotcraft (Produktvideos mit Remotion).
 
 ## 3D und realistischere Optik (kostenlos)
+
+Eigene 3D-Pipeline (src/, Skill 3d-pipeline): Toon-Figuren mit Rig, vier Umgebungen, fünf Licht-Presets, programmierbare Kamera, Partikel, Hook-Titel, Untertitel mit Wort-Hervorhebung, Lippenbewegung nach der Voiceover-Lautstärke, Musik mit Ducking und Loudness-Normalisierung. Gerendert wird deterministisch in einem Headless-Browser, die Qualitätsprüfung steht in src/qc. Die Optik ist stilisiert, nicht fotorealistisch. Grenzen: ein Sprecher mit echter Lippenbewegung pro Video, keine importierten 3D-Modelle (glTF) bisher, in Claude Code Web noch nicht getestet.
+
+Die folgenden Werkzeuge ergänzen das für Sonderfälle.
 
 Blender: Das Plugin blender-agent-skills (28 Skills für Modellieren, Rigging, Licht, Materialien, Animation, Rendern) und der bereits vorhandene Skill blender steuern Blender 5.3. Der MCP-Server blenderwright (gepinnt auf 3.1.1) braucht ein laufendes Blender mit dem blenderwright-Addon, sonst bleibt er ohne Verbindung. Ohne GPU rendert Blender mit Cycles nur auf der CPU und braucht entsprechend lange. Für 9:16-Clips die Auflösung klein halten und wenig Samples verwenden.
 

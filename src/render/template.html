@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>3D Stage</title>
+<style>
+  html, body { margin: 0; background: #000; overflow: hidden; }
+  canvas { display: block; }
+</style>
+<script type="importmap">
+{ "imports": { "three": "/three/build/three.module.js", "three/addons/": "/three/examples/jsm/" } }
+</script>
+</head>
+<body>
+<canvas id="c"></canvas>
+<script type="module">
+  try {
+    const config = await (await fetch('/scene.json')).json();
+    const { createStage } = await import('/lib/stage.js');
+    const stage = await createStage(config, document.getElementById('c'));
+    window.renderFrame = (frame, type, quality) => {
+      stage.renderFrame(frame);
+      return stage.canvas.toDataURL(type || 'image/jpeg', quality ?? 0.95);
+    };
+    window.__size = [stage.width, stage.height];
+    window.__ready = true;
+  } catch (err) {
+    window.__error = String((err && err.stack) || err);
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+{
+  "name": "tiktok-videos-3d",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Deterministische 3D-Render-Pipeline für TikTok-Videos (Three.js, Headless-Browser, FFmpeg)",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "make": "node src/render/make.mjs",
+    "render": "node src/render/render.mjs",
+    "qc": "node src/qc/qc.mjs",
+    "validate": "node src/render/validate-cli.mjs",
+    "doctor": "node src/render/doctor.mjs",
+    "music": "node scripts/make-music.mjs",
+    "test": "node tests/run.mjs"
+  },
+  "dependencies": {
+    "ffmpeg-static": "5.2.0",
+    "ffprobe-static": "3.1.0",
+    "puppeteer-core": "23.11.1",
+    "three": "0.170.0"
+  }
+}

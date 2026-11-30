@@ -3,6 +3,10 @@
 # Idempotent: bereits Vorhandenes wird übersprungen. Keine Keys, keine sudo-Pflicht für den Normalfall.
 # Aufruf: bash scripts/setup-dev-env.sh   danach: source scripts/env.sh
 set -u
+case "$(uname -s)-$(uname -m)" in
+  Linux-x86_64) ;;
+  *) echo "Dieses Skript lädt Linux-x86_64-Binärdateien (Node, Blender). Unter Windows: powershell -ExecutionPolicy Bypass -File scripts/setup-3d.ps1 (nur die 3D-Pipeline). Abbruch."; exit 1 ;;
+esac
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 BIN="$HOME/.local/bin"; NODE24="$HOME/.local/node24"; WH="$HOME/.local/share/whisper"
 mkdir -p "$BIN" "$WH/models"
@@ -55,6 +59,11 @@ if [ ! -x "$BL/blender-5.3.0-linux-x64/blender" ]; then
   mkdir -p "$BL" && curl -sS -L https://download.blender.org/release/Blender5.3/blender-5.3.0-linux-x64.tar.xz | tar -xJ -C "$BL"
 fi
 [ -x "$BL/blender-5.3.0-linux-x64/blender" ] && ln -sf "$BL/blender-5.3.0-linux-x64/blender" "$BIN/blender"
+
+step "3D-Pipeline (Three.js, Headless-Browser, ffmpeg-static)"
+(cd "$ROOT" && npm install --no-audit --no-fund 2>&1 | tail -1)
+command -v chromium >/dev/null || command -v chromium-browser >/dev/null || command -v google-chrome >/dev/null   || echo "Hinweis: Kein Chromium gefunden. Installieren (z. B. apt install chromium) oder BROWSER_PATH setzen. Prüfung: npm run doctor"
+python3 -m pip install -q edge-tts 2>&1 | grep -vE "notice|WARNING" | tail -1
 
 step "Umgebungsdatei scripts/env.sh schreiben"
 cat > "$ROOT/scripts/env.sh" <<ENV
