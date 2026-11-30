@@ -26,6 +26,12 @@
       "args": [
         "mcp-for-blender"
       ]
+    },
+    "kinocut": {
+      "command": ".venv/bin/kino",
+      "args": [
+        "--mcp"
+      ]
     }
   }
 }

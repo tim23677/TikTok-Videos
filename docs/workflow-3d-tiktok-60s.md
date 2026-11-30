@@ -1,5 +1,7 @@
 # Workflow: 60-Sekunden-3D-Animationsvideo für TikTok, von der Idee bis zum fertigen Video
 
+Stand 30.11.2026: Dieser Ablauf beschreibt die Handarbeit. `python tiktok.py` automatisiert die Stufen Storyboard, Stimme, Untertitel, Render, Zusammenbau, QA und Export (siehe `docs/free-production-guide.md` und `docs/architecture.md`). Die Stimme kommt jetzt standardmäßig lokal von Piper (kostenlos), nicht mehr von ElevenLabs. ElevenLabs ist nur noch eine optionale Altlast, die nur auf ausdrücklichen Wunsch und mit `ALLOW_PAID_TOOLS=1` genutzt wird. Wo unten ElevenLabs steht, gilt das für diesen optionalen Fall.
+
 Dieser Ablauf ist die Arbeitsanweisung für Claude und für dich. Er hat Vorrang vor der Kurzfassung in der CLAUDE.md. Jeder Schritt nennt Eingabe, Werkzeug, Ergebnis und das Tor, das bestanden sein muss, bevor es weitergeht. Was ich in dieser Umgebung getestet habe und was nicht, steht in Abschnitt 14.
 
 Ein Hinweis vorweg: Kein Ablauf garantiert, dass ein Video viral geht. Der Ablauf sorgt dafür, dass das Video technisch sauber ist, einen starken Anfang hat, zur Plattform passt und dass jede Entscheidung nachvollziehbar ist.
@@ -13,7 +15,7 @@ Ergebnis: eine MP4-Datei (H.264, AAC, 1080x1920, 30 fps, 60 Sekunden, Lautheit e
 | 1 Idee | `idea.md` mit 3 Kandidaten | hitpop-scout, viral-video-expert | Du wählst eine Idee |
 | 2 Konzept | Stil, Figuren, Welt, 60-s-Dramaturgie | hitpop-creative, hitpop-planner | Du gibst das Konzept frei |
 | 3 Skript | `script.md` mit Szenenplan | hitpop-writer | hitpop-critic mindestens 20 von 30 |
-| 4 Stimme | `audio/voice.mp3` | ElevenLabs-Connector | Länge höchstens 58,5 s, Hörprobe ok |
+| 4 Stimme | `audio/voice.wav` | Piper (lokal, kostenlos) | Länge höchstens 58,5 s, Hörprobe ok |
 | 5 Shotliste und Animatic | `shotlist.md`, Animatic-Video | hitpop-planner, Blender | Timing stimmt mit der Stimme |
 | 6 3D-Produktion | PNG-Frames in `renders/` | Blender | Alle Frames da, Stichprobe geprüft |
 | 7 Zusammenbau | `output/<projekt>.mp4` | assemble.sh | Weiter zu 8 |
@@ -23,7 +25,7 @@ Ergebnis: eine MP4-Datei (H.264, AAC, 1080x1920, 30 fps, 60 Sekunden, Lautheit e
 
 Die Hauptsitzung koordiniert. Subagenten können keine weiteren Subagenten starten. Die Hauptsitzung ruft also jeden Agenten selbst auf, gibt ihm genau die Dateien mit, die er braucht, und speichert sein Ergebnis im Projektordner. Die Spielregeln dafür stehen in `tools/hitpop/MAIN-soul.md`.
 
-Grundregeln über alle Phasen: Stimme nur von ElevenLabs. Nichts wird gepostet ohne deine ausdrückliche Freigabe im aktuellen Chat. Kostenpflichtige Generierung wird vorher mit Menge und ungefährem Preis genannt, bei größeren Mengen wartet Claude auf deine Bestätigung. Keine Schlüssel im Repo. Zwischenstände liegen im Projektordner.
+Grundregeln über alle Phasen: Stimme standardmäßig lokal mit Piper, bezahlte Stimmen nur auf ausdrücklichen Wunsch. Nichts wird gepostet ohne deine ausdrückliche Freigabe im aktuellen Chat. Kostenpflichtige Generierung wird vorher mit Menge und ungefährem Preis genannt, bei größeren Mengen wartet Claude auf deine Bestätigung. Keine Schlüssel im Repo. Zwischenstände liegen im Projektordner.
 
 Zeitrahmen für einen ersten Durchlauf (Cloud, ohne Zeit zum Warten auf dich): Idee 30 Minuten, Konzept 20, Skript 30, Stimme 15, Shotliste und Animatic 45, 3D-Aufbau 2 bis 6 Stunden, Render 40 Minuten bis 3 Stunden, Zusammenbau 10, Abnahme 20.
 
@@ -37,7 +39,7 @@ Vor jedem Video:
 bash scripts/video/preflight.sh
 ```
 
-Das Skript prüft ffmpeg samt der nötigen Filter, Encoder, Schrift, yt-dlp, Node, Blender (Port und Version), Chromium und freien Speicher. Es muss mit "Vorprüfung bestanden" enden. Fehlt etwas, steht der Befehl zur Behebung in der Meldung. Zusätzlich manuell: Der ElevenLabs-Connector muss mit `creative_list_voices` (languages `["de"]`) Stimmen liefern. Ist er getrennt, den Connector in den claude.ai-Einstellungen wieder verbinden. Claude weicht dann nicht auf einen anderen Sprachdienst aus.
+Das Skript prüft ffmpeg samt der nötigen Filter, Encoder, Schrift, yt-dlp, Node, Blender (Port und Version), Chromium und freien Speicher. Es muss mit "Vorprüfung bestanden" enden. Fehlt etwas, steht der Befehl zur Behebung in der Meldung. Zusätzlich `python tiktok.py doctor`: prüft Piper-Stimmen und das mehrsprachige Whisper-Modell.
 
 Neues Projekt anlegen:
 
@@ -117,32 +119,26 @@ Vorgehen:
 1. hitpop-writer schreibt das Skript. Skills: tiktok-script, short-form-video-script, hook-writer, tt-hook-scripter, scripting-and-storyboarding. Der Hook wird zuerst geschrieben und kommt in 3 Varianten, du wählst.
 2. Sprache natürlich machen mit tt-humanizer. Kurze Sätze, gesprochenes Deutsch, keine Floskeln.
 3. Im Szenenplan jede Szene mit Zeitfenster, Bild und Kamera, Sprechtext, Text im Bild und Ton füllen. Summe der Zeitfenster ist 60 Sekunden.
-4. Sprechtext am Stück ans Ende von `script.md` schreiben. Das ist die Vorlage für ElevenLabs.
+4. Sprechtext am Stück ans Ende von `script.md` schreiben. Das ist die Vorlage für die Stimme.
 5. hitpop-critic bewertet nach IMPACT (mindestens 20 von 30 Punkten). Bei weniger Punkten kommt das Skript mit den Einwänden zurück zum Autor. Höchstens 3 Durchläufe, dann entscheidest du.
 
 Audio-Tags für eleven_v4 (zum Beispiel `[whispering]`, `[laughs softly]`) sparsam und nur dort, wo sie der Geschichte dienen.
 
 Tor: Skript steht, Critic mindestens 20 von 30, du hast den Sprechtext gelesen.
 
-## 5. Phase 4: Stimme mit ElevenLabs
+## 5. Phase 4: Stimme (lokal mit Piper)
 
-Die Stimme kommt immer von ElevenLabs über den claude.ai-Connector (Werkzeuge `mcp__ElevenLabs__creative_*`).
+Standard sind die deutschen CC0-Stimmen `de_DE-thorsten-high` (männlich) und `de_DE-kerstin-medium` (weiblich). Die CLI erzeugt sie automatisch (`python tiktok.py render <projekt>`), von Hand mit `tiktok/tts.py`.
 
-1. Stimme wählen: `creative_list_voices` mit `languages: ["de"]` und passenden Filtern (zum Beispiel `use_cases: ["narrative_story"]` oder `social_media`). Claude nennt dir die gewählte Stimme mit Namen und Beschreibung. Eine voice_id kommt nur aus dieser Liste oder von dir, nie aus dem Gedächtnis. Hörproben über die `preview_url` der Treffer.
-2. Kosten nennen: `creative_generate_speech` mit `estimate_only: true`. Das Konto hat im Tarif Starter 40.000 Zeichen pro Monat. Ein Skript mit 160 Wörtern hat rund 1000 Zeichen, ein Lauf mit den Standard-Varianten (2 Takes) verbraucht also rund 2000 Zeichen. Claude nennt dir die Zahl, bevor es erzeugt.
-3. Erzeugen: `creative_generate_speech`, Modell `eleven_v4`, Standardanzahl der Varianten. Nie denselben Aufruf wiederholen, um es erneut zu versuchen, das startet und bezahlt eine zweite Generierung. Fortschritt mit `creative_get_flow_run_status` abfragen, bis alles fertig ist.
-4. Auswählen: Du hörst die Varianten und wählst eine. Die gewählte Datei wird nach `projects/<projekt>/audio/voice.mp3` heruntergeladen (`curl -L -o ... "<URL aus dem Ergebnis>"`).
-5. Messen:
+1. Stimmen anzeigen: `python tiktok.py voices`. Andere Stimmen sind gesperrt, weil ihre Lizenz nicht geklärt oder nichtkommerziell ist.
+2. Erzeugen: Der Abschnitt `## Sprechtext` aus `script.md` wird vorbereitet (Prozent, Abkürzungen ausgeschrieben) und vertont. Tempo über `voice.length_scale` in `project.json` (1.0 normal).
+3. Messen: Länge höchstens 58,5 Sekunden bei 60-Sekunden-Videos. Ist sie länger, wird der Sprechtext gekürzt, nicht beschleunigt.
+4. Aussprache prüfen: Die erzeugte Stimme wird mit Whisper (mehrsprachig) transkribiert und mit dem Sprechtext verglichen. Unter 80 Prozent Übereinstimmung: Problemwörter umschreiben, neu erzeugen.
+5. Wortzeiten für die Untertitel: Whisper liefert sie direkt (`audio/words.json`). Die Untertitel zeigen den Originaltext des Skripts, ausgerichtet an diesen Zeiten.
 
-```
-ffprobe -v error -show_entries format=duration -of csv=p=0 projects/<projekt>/audio/voice.mp3
-```
+Optional und nur auf ausdrücklichen Wunsch: ElevenLabs über den claude.ai-Connector. Das ist kostenpflichtig (Zeichenkontingent des Kontos) und wird vom Hook gesperrt, solange `ALLOW_PAID_TOOLS=1` fehlt. Wer es nutzt, legt die Datei als `audio/voice.wav` ab und setzt `voice.engine` auf `elevenlabs`. Kosten vorher nennen.
 
-Die Länge darf höchstens 58,5 Sekunden betragen, denn `assemble.sh` hängt 0,5 Sekunden Nachlauf an. Ist sie länger, wird der Sprechtext gekürzt und neu erzeugt (nach Rückfrage wegen der Zeichen), nicht die Datei beschleunigt. Ist sie deutlich kürzer als 55 Sekunden, entweder Bildszenen straffen oder eine Szene ergänzen.
-
-6. Wortzeiten für Untertitel: Genau werden sie über eine Transkription der Sprachdatei mit dem Connector (`creative_attach_reference_file` für eine öffentliche URL der Datei, dann `creative_transcribe_audio`). Das Ergebnis als `audio/words.json` speichern im Format `[{"word":"Hallo","start":0.12,"end":0.48}]`. Ohne diese Datei verteilt `make-captions.py` die Zeiten nach Zeichenanzahl, das ist eine Näherung mit sichtbarer Abweichung bei langen Pausen.
-
-Tor: Länge im Rahmen, du hast die Stimme gehört und freigegeben.
+Tor: Länge im Rahmen, Aussprache-Rundlauf mindestens 80 Prozent, du hast die Stimme gehört und freigegeben.
 
 ## 6. Phase 5: Shotliste und Animatic
 
@@ -279,7 +275,7 @@ Aufruf immer mit klarer Aufgabe, den benötigten Dateien und dem erwarteten Ausg
 | Aufruf hängt lange | Ein früherer Render läuft noch, neue Befehle warten | Frames im Ordner zählen, warten oder Blender neu starten (`pkill -f blender-5.3.0`, dann Hook-Skript) |
 | Render viel langsamer als gedacht | EEVEE oder hohe Samples | Auf Workbench wechseln, Samples senken, auf Zweien rendern |
 | Render nach Abbruch fortsetzen | Frames fehlen | Dasselbe Skript noch einmal starten, vorhandene Frames werden übersprungen |
-| ElevenLabs-Werkzeuge fehlen | Connector getrennt | In claude.ai wieder verbinden, kein anderer Sprachdienst |
+| Piper-Stimme fehlt | Einrichtung nicht gelaufen | `bash scripts/setup-free-tools.sh` |
 | Sprachdatei länger als 58,5 s | Skript zu lang | Sprechtext kürzen, neu erzeugen nach Rückfrage |
 | Untertitel laufen der Stimme davon | Näherung ohne Wortzeiten | Transkription der Stimme verwenden (`words.json`) |
 | Untertitel fehlen im Video | Schrift fehlt oder Pfad mit Sonderzeichen | `--font` auf vorhandene Schrift, Pfad ohne Anführungszeichen |
@@ -290,6 +286,6 @@ Aufruf immer mit klarer Aufgabe, den benötigten Dateien und dem erwarteten Ausg
 
 ## 14. Was getestet ist und was nicht
 
-Getestet in dieser Cloud-Umgebung: Vorprüfung, Hook (zweimal laufen lassen, zweiter Lauf überspringt alles), Blender-Start und -Ausführung per Skript, Szenenvorlage mit mehreren Shots und globaler Frame-Zählung, Fortsetzen eines Renders, Renderzeiten, Zusammenbau mit Musik-Ducking und Untertiteln, Qualitätsprüfung inklusive Kontaktbogen, ElevenLabs-Stimmenliste.
+Getestet (Cloud, 30.11.2026): Vorprüfung, SessionStart-Hook (zweiter Lauf überspringt alles), Blender-Start und -Ausführung, alle acht Blender-Vorlagen als Renderprobe, alle fünf Three.js-Szenen als Renderprobe, Piper-Stimme mit Whisper-Rundlauf auf Deutsch, deutsche Untertitel mit Umlauten und ß samt Pixelprüfung der Sicherheitszone, vollständiger Durchlauf `python tiktok.py demo` (Stimme, Untertitel, 3D, Zusammenbau, QA 94,9, nach Auto-Korrektur 100, Export), Repurposing mit einem künstlichen langen Video, 23 automatische Tests, Kostenhook mit zehn Fällen.
 
-Nicht getestet: eine echte Sprachgenerierung samt Download und Transkription (kostet Zeichen), Remotion- und HyperFrames-Render, Three.js-Render mit Chromium, die Plugins in dieser Sitzung, die Vidiq-, Higgsfield- und Metricool-Werkzeuge, jede Form des Postens, EEVEE-Qualität auf einem echten Schlüssel-Shot. Diese Punkte beim ersten echten Video prüfen und Abweichungen hier eintragen.
+Nicht getestet: Remotion- und HyperFrames-Render, die Plugins in der Sitzung, die kinocut-Schnittwerkzeuge im Ablauf, Manim (in der Cloud nicht installierbar), EEVEE-Qualität eines echten Schlüssel-Shots, jede Form des Postens (wird bewusst nicht automatisiert), optionale Bezahldienste.

@@ -34,15 +34,15 @@ NOT_FREE = {"ai-video": "KI-generiertes Video braucht bezahlte Dienste und wird 
             "ugc": "UGC-Videos mit Menschen oder Avataren brauchen bezahlte Dienste. Ersatz: Faceless-Video mit Texttafeln."}
 
 KEYWORDS = [
-    ("repurpose", r"\b(shorts? aus|umwandeln|zerschneid|clips? aus|highlights?|langes video|podcast)\b"),
-    ("horror", r"\b(horror|grusel|mystery|unheimlich|geist|spuk|verschwunden|creepy|dunkel)\b"),
-    ("stickman", r"\b(stickman|strichm[aä]nn|strichfigur)\b"),
-    ("product", r"\b(produkt|gadget|review|unboxing|kaufen|test von)\b"),
-    ("typography", r"\b(zitat|typografie|spruch|text-video|kinetic)\b"),
-    ("cinematic", r"\b(cinematic|filmisch|trailer|kinoreif|blender)\b"),
-    ("threejs", r"\b(three\.?js|browser-3d|webgl)\b"),
-    ("faceless", r"\b(faceless|stock|nachrichten|liste|top ?\d+)\b"),
-    ("explainer3d", r"\b(warum|wie funktioniert|erkl[aä]r|wissenschaft|physik|weltraum|k[oö]rper|geschichte|fakten?)\b"),
+    ("repurpose", r"\b(shorts? aus|umwandeln|zerschneid|clips? aus|highlights?|langes video|podcast)"),
+    ("horror", r"\b(horror|grusel|mystery|unheimlich|geist|spuk|verschwunden|creepy|dunkel)"),
+    ("stickman", r"\b(stickman|strichm[aä]nn|strichfigur)"),
+    ("product", r"\b(produkt|gadget|review|unboxing|kaufen|test von)"),
+    ("typography", r"\b(zitat|typografie|spruch|text-video|kinetic)"),
+    ("cinematic", r"\b(cinematic|filmisch|trailer|kinoreif|blender)"),
+    ("threejs", r"\b(three\.?js|browser-3d|webgl)"),
+    ("faceless", r"\b(faceless|stock|nachrichten|liste|top ?\d+)"),
+    ("explainer3d", r"\b(warum|wie funktioniert|erkl[aä]r|wissenschaft|physik|weltraum|k[oö]rper|geschichte|fakten?)"),
 ]
 
 def select_mode(topic: str, hint: str | None = None) -> str:

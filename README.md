@@ -1,8 +1,34 @@
 # TikTok-Videos
 
-Arbeitsumgebung für KI-generierte TikTok-Videos mit Claude Code. Das Repo enthält Skills (.claude/skills), Plugin-Einstellungen (.claude/settings.json), MCP-Server (.mcp.json) und die Arbeitsanweisungen in CLAUDE.md.
+Kostenlose, lokale Produktionsumgebung für deutsche TikTok-Videos mit Claude Code, bevorzugt 3D-Animation. Aus einer Idee entstehen Skript, Stimme (Piper), Untertitel (Whisper), 3D-Szenen (Three.js oder Blender), Schnitt, Qualitätskontrolle und eine fertige 1080x1920-MP4. Es braucht keinen API-Schlüssel, kein Abonnement und keine Administratorrechte.
 
-## Auf einem neuen Rechner einrichten
+## Schnellstart
+
+```
+git clone --recurse-submodules https://github.com/tim23677/TikTok-Videos.git && cd TikTok-Videos
+bash scripts/setup-free-tools.sh      # .venv, deutsche CC0-Stimmen, Whisper, Three.js-Renderer
+python tiktok.py doctor               # Werkzeuge prüfen
+python tiktok.py demo                 # kostenloses deutsches Beispielvideo, Ergebnis in output/
+```
+
+Eigenes Video mit Claude Code: `claude --agent tiktok-video-director` und die Idee eingeben. Ohne Claude: `python tiktok.py create "Thema" --text "Sprechtext ..." --fix --export`.
+
+## Dokumentation
+
+- docs/free-production-guide.md: Einrichtung, Befehle, Profile, Renderzeiten, Kosten, Fehlerbehebung
+- docs/architecture.md: Aufbau, Agenten, Produktionsstufen, QA-Punkte, Auto-Korrekturen, Grenzen
+- docs/github-integrations.md: geprüfte Fremdprojekte mit Lizenz und Entscheidung
+- docs/workflow-3d-tiktok-60s.md: manueller Ablauf im Detail
+- docs/cost-audit.md: wo im Repo bezahlte Dienste erwähnt werden (automatisch erzeugt)
+- CLAUDE.md: Regeln für Claude Code in diesem Repo
+
+## Kostenregel
+
+Alles Neue ist kostenlos und lokal. Bezahlte Dienste (fal, ElevenLabs, Runway, HeyGen und ähnliche) sind nur optionale Altlast. Der Hook `.claude/hooks/block-paid-tools.sh` sperrt sie, bis du `ALLOW_PAID_TOOLS=1` setzt. Veröffentlicht wird nie automatisch.
+
+## Ältere Einrichtung (Rechner mit Administratorrechten)
+
+Die folgenden Schritte stammen aus der früheren Einrichtung und sind für die kostenlose Produktion nicht nötig:
 
 1. Klonen, inklusive Submodul MoneyPrinterTurbo:
    git clone --recurse-submodules https://github.com/tim23677/TikTok-Videos.git

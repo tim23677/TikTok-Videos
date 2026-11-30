@@ -1,6 +1,6 @@
 # Externe Skills und Kits
 
-Alle Quellen stehen unter der MIT-Lizenz. Vor dem Kopieren habe ich die Repos auf Schadmuster geprüft (Pipe-to-Shell, Zugriff auf Schlüsseldateien, Prompt-Injection), ohne Treffer. Demo-Videos, GIFs und WebP-Dateien habe ich weggelassen.
+Alle hier verbliebenen Quellen stehen unter der MIT-Lizenz (Lizenzdatei gelesen). Vor dem Kopieren habe ich die Repos auf Schadmuster geprüft (Pipe-to-Shell, Zugriff auf Schlüsseldateien, Prompt-Injection), ohne Treffer. Demo-Videos, GIFs und WebP-Dateien habe ich weggelassen.
 
 | Quelle | Commit | Installiert als |
 |---|---|---|
@@ -28,7 +28,7 @@ Nicht installiert: iart-ai/motion-skills (nur Verzeichnis ohne eigene Skills, di
 
 ## Agenten und Koordination (zweite Runde)
 
-Auch hier MIT-Lizenz, geprüft auf Schadmuster ohne Treffer. Medien-Demos wurden weggelassen. Die Hooks, Settings und MCP-Konfigurationen der Quell-Repos habe ich nicht übernommen.
+Lizenzdatei jeweils gelesen: MIT, mit den unten genannten Ausnahmen, die entfernt wurden. Geprüft auf Schadmuster ohne Treffer. Medien-Demos wurden weggelassen. Die Hooks, Settings und MCP-Konfigurationen der Quell-Repos habe ich nicht übernommen.
 
 | Quelle | Commit | Installiert als |
 |---|---|---|
@@ -40,16 +40,14 @@ Auch hier MIT-Lizenz, geprüft auf Schadmuster ohne Treffer. Medien-Demos wurden
 | nebrass/hve-spielberg | 2b1bac9 | Skill hve-video-director |
 | Aaryan-Kapoor/video-production-skill | 662738c | Skill video-production |
 | kangarooking/director-skills | 301e6e7 | fünf Skills (action-fight-prompt, cinematic-asset-prompts, emotion-performance-director, miora-video-studio, seedance-motion-studio), die beiden Reise-Skills ausgelassen |
-| OpenMontageInc/OpenMontage | 2e003e6 | tools/OpenMontage (eigenes Projekt mit Pipelines, 141 Skills, nicht in .claude/skills kopiert) |
 | edenfunf/reelmimic | 0c3bfa1 | tools/reelmimic (App mit eigenen Skills und Harness) |
-| WaiGenie/BlenderMCP-AI-AGNO-agent | 241c8cd | tools/blendermcp-agno-agent (Python mit dem AGNO-Framework) |
 
 Grenzen:
 
 - Subagenten können in Claude Code keine weiteren Subagenten starten. Die Koordination übernimmt die Hauptsitzung. Die Rolle Main von hitpop (tools/hitpop/MAIN-soul.md) dient deshalb als Spielanleitung für die Hauptsitzung und ist kein eigener Subagent.
 - hitpop-gen-image, hitpop-gen-video, hitpop-director und hitpop-consistency-check sind auf die Zhipu-API (eigener Schlüssel) ausgelegt, hitpop-voiceover nimmt standardmäßig GLM-TTS und Edge TTS. Es gilt die Regel Stimme: ElevenLabs.
 - remotion-superpowers erwartet MCP-Server für Pexels, KIE und TwelveLabs. Sie sind nicht eingetragen, die Skills rs-find-footage, rs-generate-clip, rs-analyze-footage und rs-review-video laufen deshalb erst nach Einrichtung der Schlüssel in der .env.
-- OpenMontage, reelmimic und das AGNO-Team sind eigenständige Programme. Sie sind nicht eingerichtet, es wurde nichts installiert oder ausgeführt. Das AGNO-Team braucht eigene Modellzugänge.
+- reelmimic ist ein eigenständiges Programm (MIT, ElevenLabs nur optional). Es ist nicht eingerichtet und nicht in die Pipeline eingebunden.
 - hve-video-director und video-director arbeiten mit HyperFrames, video-production mit Manim.
 
 ## Aufräumen und Lock-Datei
@@ -58,3 +56,7 @@ Grenzen:
 - skills-lock.json enthält jetzt alle geladenen Skills. Für die 50 nachträglich ergänzten Einträge stammt der Hash aus einem eigenen Verfahren (SHA-256 über Dateinamen und Inhalt des Skill-Ordners) und kann vom skills-CLI als geändert gemeldet werden.
 - Fehlende Verweisdateien der Skills aus digitalsamba, claude-repurpose, vargHQ und webgl-animation-skills wurden aus den Quell-Repos in die Skill-Ordner nachgeliefert (docs, examples, templates, scripts, references). Der Skill video_toolkit enthält jetzt auch die Dokumente des Toolkits.
 - In directing-stickman-videos habe ich nur Arbeitsdateien entfernt (assets/b6/hong-kong-v90/source/work, 33 MB). Die übrigen 100 MB sind freigegebene Stilbeispiele, die der Skill als Vorlagen nutzt.
+
+## Korrektur und Entfernung (30.11.2026)
+
+Bei der Lizenzprüfung nach dem Kostenauftrag zeigte sich: OpenMontage (tools/OpenMontage) steht unter AGPL-3.0, nicht unter MIT, wie hier zuvor behauptet. Es dupliziert außerdem die Architektur dieses Repos und setzt viele bezahlte Anbieter voraus. WaiGenie/BlenderMCP-AI-AGNO-agent hat keine Lizenzdatei und darf ohne Lizenz nicht weiterverwendet werden. Beide wurden aus dem Repo entfernt (Git-Verlauf bleibt). Wiederherstellen aus dem Commit d970926: `git checkout d970926 -- tools/OpenMontage` (nur nach eigener Prüfung der AGPL-Pflichten).

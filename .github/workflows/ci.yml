@@ -1,0 +1,23 @@
+name: CI
+# Kostenlose Struktur- und Kerntests. Keine Schlüssel, keine bezahlten Dienste, keine Modell-Downloads.
+on:
+  push:
+  pull_request:
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: ffmpeg, Schrift, Pakete
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
+          python -m pip install --quiet pytest jsonschema pillow numpy
+      - name: Shell-Syntax
+        run: for f in scripts/*.sh scripts/video/*.sh .claude/hooks/*.sh; do bash -n "$f"; done
+      - name: Tests (ohne langsame Modelltests)
+        run: python -m pytest -q -m "not slow"

@@ -27,13 +27,13 @@ fi
 step "yt-dlp: JS-Runtime eintragen"
 mkdir -p "$HOME/.config/yt-dlp"; printf -- "--js-runtimes node:%s/bin/node\n" "$NODE24" > "$HOME/.config/yt-dlp/config"
 
-step "whisper.cpp und Modell base.en"
+step "whisper.cpp und mehrsprachiges Modell small (Deutsch)"
 if [ ! -x "$WH/whisper.cpp/build/bin/whisper-cli" ]; then
   [ -d "$WH/whisper.cpp" ] || git clone -q --depth 1 https://github.com/ggml-org/whisper.cpp.git "$WH/whisper.cpp"
   (cd "$WH/whisper.cpp" && cmake -B build -DCMAKE_BUILD_TYPE=Release >/dev/null && cmake --build build -j"$(nproc)" --config Release 2>&1 | tail -1)
 fi
 ln -sf "$WH/whisper.cpp/build/bin/whisper-cli" "$BIN/whisper-cli"
-[ -s "$WH/models/ggml-base.en.bin" ] || curl -sS -L -o "$WH/models/ggml-base.en.bin" https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-base.en.bin
+[ -s "$WH/models/ggml-small.bin" ] || curl -sS -L -o "$WH/models/ggml-small.bin" https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-small.bin
 
 step "Python-Umgebung (.venv) mit moviepy, edge-tts, requests, kokoro-onnx"
 [ -d "$ROOT/.venv" ] || python3 -m venv "$ROOT/.venv"
@@ -62,7 +62,7 @@ cat > "$ROOT/scripts/env.sh" <<ENV
 export PATH="$NODE24/bin:$BIN:\$PATH"
 export MAKEMYCLIP_FFMPEG_PATH="\$(command -v ffmpeg)"
 export MAKEMYCLIP_WHISPER_PATH="$WH/whisper.cpp/build/bin/whisper-cli"
-export MAKEMYCLIP_WHISPER_MODEL="$WH/models/ggml-base.en.bin"
+export MAKEMYCLIP_WHISPER_MODEL="$WH/models/ggml-small.bin"
 export LD_LIBRARY_PATH="$WH/whisper.cpp/build/bin:\${LD_LIBRARY_PATH:-}"
 ENV
 echo "fertig. Danach: source scripts/env.sh"

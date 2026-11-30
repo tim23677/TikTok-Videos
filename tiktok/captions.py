@@ -61,7 +61,7 @@ def chunk(words: list[tuple[str, float, float, bool]], max_words: int = 3, max_c
         nxt = groups[i + 1][0][0].lower().strip(".,;:!?…")
         if len(groups[i]) > 1 and (last in STOP_END or (re.fullmatch(r"\d+([.,]\d+)?", last) and nxt in UNITS)):
             moved = groups[i][-1]
-            if fits(joined([moved] + groups[i + 1])):
+            if fits_min(joined([moved] + groups[i + 1])) and len(groups[i + 1]) < 4:
                 groups[i + 1].insert(0, groups[i].pop())
     # einzelnes Füllwort nicht allein stehen lassen: mit dem Folgenden verbinden, notfalls mit kleinerer Schrift
     i = 0
