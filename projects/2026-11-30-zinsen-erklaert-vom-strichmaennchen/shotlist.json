@@ -1,0 +1,84 @@
+{
+  "fps": 30,
+  "target_duration_s": 20.0,
+  "estimated_total_s": 13.46,
+  "shots": [
+    {
+      "id": "s01",
+      "start": 0.0,
+      "duration": 4.033333333333333,
+      "engine": "stickman",
+      "template": "stickman",
+      "text": "Siehst",
+      "narration": "Siehst du das? *Ein Strichmännchen* erklärt dir heute, wie Zinsen funktionieren.",
+      "transition": "cut",
+      "overlap": 0.0333,
+      "params": {
+        "title": "Siehst",
+        "color1": "#00e1ff",
+        "color2": "#ff3d81",
+        "bg": "#0a0a1a",
+        "seed": 1
+      },
+      "notes": ""
+    },
+    {
+      "id": "s02",
+      "start": 4.0333,
+      "duration": 4.033333333333333,
+      "engine": "stickman",
+      "template": "stickman",
+      "text": "anlegst kleines",
+      "narration": "Wenn du Geld anlegst, wächst es jedes Jahr ein kleines Stück.",
+      "transition": "wipe",
+      "overlap": 0.3,
+      "params": {
+        "title": "anlegst kleines",
+        "color1": "#ffd400",
+        "color2": "#ff6b00",
+        "bg": "#101820",
+        "seed": 2
+      },
+      "notes": ""
+    },
+    {
+      "id": "s03",
+      "start": 8.0667,
+      "duration": 3.3,
+      "engine": "stickman",
+      "template": "stickman",
+      "text": "nächsten Zuwachs",
+      "narration": "Und im nächsten Jahr wächst auch der Zuwachs mit.",
+      "transition": "cut",
+      "overlap": 0.0333,
+      "params": {
+        "title": "nächsten Zuwachs",
+        "color1": "#7cff6b",
+        "color2": "#00b3a4",
+        "bg": "#06130f",
+        "seed": 3
+      },
+      "notes": ""
+    },
+    {
+      "id": "s04",
+      "start": 11.3667,
+      "duration": 1.4666666666666666,
+      "engine": "stickman",
+      "template": "stickman",
+      "text": "nennt Zinseszins",
+      "narration": "Das nennt man Zinseszins.",
+      "transition": "cut",
+      "overlap": 0,
+      "params": {
+        "title": "nennt Zinseszins",
+        "color1": "#c77dff",
+        "color2": "#4cc9f0",
+        "bg": "#10002b",
+        "seed": 4
+      },
+      "notes": ""
+    }
+  ],
+  "total_s": 12.833
+}

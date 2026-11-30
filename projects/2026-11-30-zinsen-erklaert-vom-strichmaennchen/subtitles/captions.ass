@@ -1,0 +1,32 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,DejaVu Sans,80,&H00FFE100&,&H00FFFFFF&,&H00000000&,&H80000000&,-1,0,0,0,100,100,0,0,1,7,3,5,120,120,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:00.60,Default,,0,0,0,,{\an5\pos(540,1040)\fs80}{\1c&H00FFE100&\2c&H00FFFFFF&\k46}SIEHST {\1c&H00FFE100&\2c&H00FFFFFF&\k14}DU
+Dialogue: 0,0:00:00.60,0:00:01.52,Default,,0,0,0,,{\an5\pos(540,1040)\fs80}{\1c&H00FFE100&\2c&H00FFFFFF&\k14}DAS? {\1c&H0000D4FF&\2c&H0000D4FF&\k12}EIN
+Dialogue: 0,0:00:01.52,0:00:02.14,Default,,0,0,0,,{\an5\pos(540,1040)\fs69}{\1c&H0000D4FF&\2c&H0000D4FF&\k62}STRICHMÄNNCHEN
+Dialogue: 0,0:00:02.14,0:00:02.56,Default,,0,0,0,,{\an5\pos(540,1040)\fs80}{\1c&H00FFE100&\2c&H00FFFFFF&\k34}ERKLÄRT {\1c&H00FFE100&\2c&H00FFFFFF&\k8}DIR
+Dialogue: 0,0:00:02.56,0:00:02.94,Default,,0,0,0,,{\an5\pos(540,1040)\fs80}{\1c&H00FFE100&\2c&H00FFFFFF&\k30}HEUTE,
+Dialogue: 0,0:00:03.10,0:00:03.58,Default,,0,0,0,,{\an5\pos(540,1040)\fs80}{\1c&H00FFE100&\2c&H00FFFFFF&\k10}WIE {\1c&H00FFE100&\2c&H00FFFFFF&\k38}ZINSEN
+Dialogue: 0,0:00:03.58,0:00:04.26,Default,,0,0,0,,{\an5\pos(540,1040)\fs77}{\1c&H00FFE100&\2c&H00FFFFFF&\k60}FUNKTIONIEREN.
+Dialogue: 0,0:00:04.66,0:00:05.12,Default,,0,0,0,,{\an5\pos(540,1040)\fs80}{\1c&H00FFE100&\2c&H00FFFFFF&\k14}WENN {\1c&H00FFE100&\2c&H00FFFFFF&\k14}DU {\1c&H00FFE100&\2c&H00FFFFFF&\k18}GELD
+Dialogue: 0,0:00:05.12,0:00:05.82,Default,,0,0,0,,{\an5\pos(540,1040)\fs80}{\1c&H00FFE100&\2c&H00FFFFFF&\k62}ANLEGST,
+Dialogue: 0,0:00:05.86,0:00:06.28,Default,,0,0,0,,{\an5\pos(540,1040)\fs80}{\1c&H00FFE100&\2c&H00FFFFFF&\k24}WÄCHST {\1c&H00FFE100&\2c&H00FFFFFF&\k18}ES
+Dialogue: 0,0:00:06.28,0:00:06.66,Default,,0,0,0,,{\an5\pos(540,1040)\fs80}{\1c&H00FFE100&\2c&H00FFFFFF&\k16}JEDES {\1c&H00FFE100&\2c&H00FFFFFF&\k22}JAHR
+Dialogue: 0,0:00:06.66,0:00:07.42,Default,,0,0,0,,{\an5\pos(540,1040)\fs65}{\1c&H00FFE100&\2c&H00FFFFFF&\k14}EIN {\1c&H00FFE100&\2c&H00FFFFFF&\k32}KLEINES {\1c&H00FFE100&\2c&H00FFFFFF&\k22}STÜCK.
+Dialogue: 0,0:00:08.02,0:00:08.30,Default,,0,0,0,,{\an5\pos(540,1040)\fs80}{\1c&H00FFE100&\2c&H00FFFFFF&\k28}UND
+Dialogue: 0,0:00:08.30,0:00:09.04,Default,,0,0,0,,{\an5\pos(540,1040)\fs68}{\1c&H00FFE100&\2c&H00FFFFFF&\k20}IM {\1c&H00FFE100&\2c&H00FFFFFF&\k26}NÄCHSTEN {\1c&H00FFE100&\2c&H00FFFFFF&\k28}JAHR
+Dialogue: 0,0:00:09.04,0:00:09.58,Default,,0,0,0,,{\an5\pos(540,1040)\fs80}{\1c&H00FFE100&\2c&H00FFFFFF&\k28}WÄCHST {\1c&H00FFE100&\2c&H00FFFFFF&\k26}AUCH
+Dialogue: 0,0:00:09.58,0:00:10.22,Default,,0,0,0,,{\an5\pos(540,1040)\fs80}{\1c&H00FFE100&\2c&H00FFFFFF&\k20}DER {\1c&H00FFE100&\2c&H00FFFFFF&\k44}ZUWACHS
+Dialogue: 0,0:00:10.22,0:00:11.32,Default,,0,0,0,,{\an5\pos(540,1040)\fs80}{\1c&H00FFE100&\2c&H00FFFFFF&\k12}MIT. {\1c&H00FFE100&\2c&H00FFFFFF&\k18}DAS {\1c&H00FFE100&\2c&H00FFFFFF&\k32}NENNT
+Dialogue: 0,0:00:11.32,0:00:11.52,Default,,0,0,0,,{\an5\pos(540,1040)\fs80}{\1c&H00FFE100&\2c&H00FFFFFF&\k12}MAN
+Dialogue: 0,0:00:11.44,0:00:12.18,Default,,0,0,0,,{\an5\pos(540,1040)\fs80}{\1c&H00FFE100&\2c&H00FFFFFF&\k66}ZINSESZINS.

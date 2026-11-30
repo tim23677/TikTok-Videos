@@ -103,4 +103,5 @@ Die Korrekturen laufen höchstens dreimal und brechen ab, wenn die Punktzahl nic
 - Die kreativen Schritte (Idee, Skript, Szenenverfeinerung) macht Claude. Die CLI erzeugt ohne Skript nur Projekt und Brief.
 - Rendern ohne GPU: Three.js etwa 0,5 s pro Frame, Blender Workbench 1,2 s, EEVEE mit 16 Samples 20 s (1080x1920, 4 Kerne). Fotorealismus und Cycles sind nicht praktikabel.
 - Piper klingt natürlich, ist aber kein Sprecher aus Fleisch und Blut. Die Aussprache wird per Rundlauf geprüft, aber nicht von einem Menschen.
+- Vollständige Durchläufe bis zur exportierten MP4 sind für Three.js (`demo`, 33,7 s, QA 100 nach Auto-Korrektur) und Stickman (QA 100) getestet. Für Horror, Produkt und Cinematic (Blender) liegt nur die Renderprobe der Szenen vor. Ein Horror-Durchlauf mit 20 s lief über zehn Minuten ohne Ergebnis und wurde abgebrochen, die Ursache ist offen (vermutlich die CPU-Last der Nebel-Szene fog-corridor bei 1080x1920). Der Standardweg für Horror ist deshalb ungetestet.
 - Ungetestet: Remotion- und HyperFrames-Render, die Plugins in dieser Sitzung, Musik-Mischung mit echtem Musikstück im Gesamtdurchlauf, die kinocut-Schnittwerkzeuge im Ablauf, Manim.
