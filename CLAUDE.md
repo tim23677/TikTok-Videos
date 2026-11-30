@@ -16,7 +16,7 @@ Jedes Video bekommt einen Ordner projects/JJJJ-MM-TT-thema/ mit script.md, asset
 
 1. Idee und Hook recherchieren. Skills: viral-tiktok-content, tiktok-marketing mit tt-trend-mapper und tt-hook-scripter.
 2. Skript schreiben, 9:16, 20 bis 45 Sekunden, Hook in den ersten 2 Sekunden. Skills: repurpose-tiktok, tt-hook-scripter, tt-caption-writer, tt-humanizer. Ergebnis in projects/.../script.md.
-3. Voiceover erzeugen mit ElevenLabs (MCP-Server elevenlabs, Skill elevenlabs).
+3. Voiceover erzeugen mit ElevenLabs (claude.ai-Connector ElevenLabs, Tools mcp__ElevenLabs__creative_*, sonst MCP-Server elevenlabs oder Skill elevenlabs). Siehe Abschnitt Stimme.
 4. Bilder und Clips erzeugen mit fal (MCP-Server fal-official). Weitere Generatoren: Skills ugc-video-generation, tiktok-ad-creative-generation, ltx2.
 5. Video mit Untertiteln zusammensetzen mit HyperFrames (Plugin hyperframes) oder Remotion (Plugin remotion). Für schnelle Faceless-Videos alternativ automated-video-generator (MCP-Server, siehe unten) oder MoneyPrinterTurbo (siehe tools/moneyprinter-setup.md).
 6. Nachbearbeitung und Export als MP4 1080x1920 mit dem Plugin ffmpeg-skill und dem Skill ffmpeg. Einen Skill video-edit von HeyGen gibt es im Quell-Repo heygen-com/skills nicht, er ist deshalb nicht installiert.
@@ -26,7 +26,13 @@ Jedes Video bekommt einen Ordner projects/JJJJ-MM-TT-thema/ mit script.md, asset
 
 fal-official (https://mcp.fal.ai/mcp-relay, OAuth) ist der Standard für alle fal-Aufgaben. Das Plugin fal-ai bringt zusätzlich einen lokalen fal-Server mit (erscheint als plugin:fal-ai:fal-ai, hier fal-plugin genannt, braucht FAL_KEY). Nur verwenden, wenn fal-official etwas nicht kann.
 
-elevenlabs (https://api.elevenlabs.io/v1/mcp, OAuth) ist der gehostete ElevenLabs-Server. Der alte lokale Server elevenlabs-mcp ist veraltet und nicht eingerichtet.
+Der ElevenLabs-Connector in claude.ai (Tools mcp__ElevenLabs__creative_generate_speech, creative_list_voices, creative_design_voice und weitere) ist der Standard für alle ElevenLabs-Aufgaben. Er braucht keinen Key im Repo und muss in den claude.ai-Connector-Einstellungen verbunden bleiben.
+
+elevenlabs (https://api.elevenlabs.io/v1/mcp, OAuth) ist der gehostete ElevenLabs-Server aus der .mcp.json und nur der Ersatz, wenn der Connector fehlt. Der alte lokale Server elevenlabs-mcp ist veraltet und nicht eingerichtet.
+
+## Stimme
+
+Für jede gesprochene Stimme (Voiceover, Erzähler, Dialog) wird immer ElevenLabs verwendet. Keine anderen TTS-Dienste wie Kokoro, Edge-TTS, Runway-Speech, HeyGen-Speech oder Higgsfield-Audio einsetzen, auch nicht in den Faceless-Werkzeugen. Der Weg: Voice mit creative_list_voices wählen (nur eine ID aus dieser Liste oder von mir, nie aus dem Gedächtnis), Sprache mit creative_generate_speech erzeugen, Modell eleven_v4, falls ich nichts anderes sage. Ich nenne vorher kurz, welche Stimme ich nehme. Fehlt der Connector, sage ich das und weiche nicht stillschweigend auf einen anderen Dienst aus. Der API-Key steht nie im Repo.
 
 automated-video-generator (lokaler MCP-Server aus dem Submodul tools/automated-video-generator) erzeugt Faceless-Videos aus einem Skript mit Szenen, Stimme (Kokoro, Edge-TTS als Fallback), Untertiteln und Remotion-Rendering. Stock-Footage kommt ohne Pexels-Key von Wikimedia, Internet Archive, Openverse und NASA, oder aus eigenen Dateien in input/visuals/. Gefährliche Werkzeuge bleiben gesperrt (ALLOW_UNSAFE_MCP_TOOLS nicht setzen). Der Docker-Server short-video-maker (tools/short-video-maker) ist nicht eingetragen, weil er einen Pexels-Key braucht und Pexels keine neuen Keys vergibt.
 
